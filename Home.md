@@ -10,9 +10,12 @@ This wiki is the one place for documentation on all three OurHome projects: the 
 
 | Project | What it is | Docs | Code |
 | --- | --- | --- | --- |
-| ⚡ **OurHome** (web) | The app everyone uses in the browser, and the API the phone app talks to | [Web app](#-using-ourhome) | [Repo](https://github.com/EOSOClub/OurHome) |
-| 📱 **OurHomeApp** | Android companion: NFC tag scanning and instant phone alerts | [Android app](#-android-app) | [Repo](https://github.com/EOSOClub/OurHomeApp) |
-| 🧰 **OurHomeServices** | What OurHome runs on: MongoDB, Paperless-ngx, Proton Mail Bridge | [Services](#-services) | [Repo](https://github.com/EOSOClub/OurHomeServices) |
+| ⚡ **OurHome** (web) | The website everyone in the house uses, on any phone, tablet or computer | [Web app](#-using-ourhome) | [Repo](https://github.com/EOSOClub/OurHome) |
+| 📱 **OurHomeApp** | The Android phone app: tap NFC tags to update stock, and get alerts instantly | [Android app](#-android-app) | [Repo](https://github.com/EOSOClub/OurHomeApp) |
+| 🧰 **OurHomeServices** | The behind-the-scenes programs OurHome needs: its database, and optional bill collection | [Services](#-services) | [Repo](https://github.com/EOSOClub/OurHomeServices) |
+
+> [!TIP]
+> **Just using OurHome?** You only need the [Getting Started](Getting-Started) guide and the pages under [Using OurHome](#-using-ourhome). Everything from [Self-hosting](#-self-hosting) down is for whoever sets it up.
 
 ```mermaid
 flowchart LR
@@ -70,36 +73,38 @@ For admins and anyone managing members.
 
 ## 🐳 Self-hosting
 
-Order matters: the services come first, then the web app.
+Running OurHome on your own computer or home server. Set things up in this order: the services first, then the web app.
 
 - [Self-hosting Overview](Self-hosting-Overview): what runs where, and in what order
-- [Requirements](Requirements): hardware, Docker, and what's optional
+- [Requirements](Requirements): what you need before you start, and what's optional
 
 ### 🧰 Services
 
-- [MongoDB](MongoDB): the replica set OurHome needs (**required**)
-- [Paperless-ngx](Paperless-ngx): collecting and archiving bills (optional)
-- [Proton Mail Bridge](Proton-Mail-Bridge): bills by email if you use Proton (optional)
+- [MongoDB](MongoDB): the database where OurHome keeps everything (**required**)
+- [Paperless-ngx](Paperless-ngx): collects and files your bills (optional)
+- [Proton Mail Bridge](Proton-Mail-Bridge): lets Paperless read bills from a Proton Mail inbox (optional)
 
 ### ⚡ Web app
 
-- [Installation](Installation): deploying with Docker
-- [Configuration](Configuration): every setting in `settings.yml` and `.env`
-- [Remote Access & HTTPS](Remote-Access): tunnels and reverse proxies
+- [Installation](Installation): getting OurHome up and running
+- [Configuration](Configuration): every setting explained
+- [Remote Access & HTTPS](Remote-Access): reaching OurHome safely when you're away from home
 - [Updating](Updating)
 - [Backups & Restore](Backups-and-Restore)
 
 ## 🔌 Integrations
 
-- [Paperless Bill Import](Paperless-Import): turning tagged documents into bills and payments
-- [Home Assistant](Home-Assistant): inventory on your dashboard
-- [NFC Tags](NFC-Tags): setting up tags for inventory items
-- [Instant Phone Alerts](Push-Notifications): Firebase setup for the Android app
-- [Email](Email): SMTP, password resets, contact form
+- [Paperless Bill Import](Paperless-Import): bills you scan or receive by email show up in OurHome automatically
+- [Home Assistant](Home-Assistant): show your stock levels on a Home Assistant dashboard
+- [NFC Tags](NFC-Tags): stickers you tap with your phone to update stock
+- [Instant Phone Alerts](Push-Notifications): turning on alerts for the Android app
+- [Email](Email): password-reset emails, reminders and the contact form
 
 ---
 
 ## 💻 Development
+
+For people changing OurHome's code.
 
 - [Web App Development](Web-App-Development): local setup and scripts
 - [Android App Development](Android-App-Development)
