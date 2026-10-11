@@ -43,9 +43,9 @@ Each notification has a coloured label so you can spot urgent ones quickly:
 | Label | What triggers it | Who gets it | Colour |
 | --- | --- | --- | --- |
 | 🚨 **Overdue** | A task is past its due date. | Whoever it's assigned to, whoever created it, and anyone who can edit everyone's tasks (by default the Head of House) | Red |
-| 📦 **Low stock** | An inventory item dropped to or below its **Low at** number. | Whoever added the item, and anyone who can edit everyone's stock (by default Head of House, Managers, Members) | Amber |
+| 📦 **Low stock** | An inventory item dropped to or below its **Low at** number. | Whoever added the item, and anyone who can edit everyone's stock (by default Head of House, Managers, Adults) | Amber |
 | ⏰ **Reminder** | An inventory item is predicted to run out within 3 days. | Same as Low stock | Blue |
-| 🧾 **Bill due** | An unpaid bill is due within 3 days, or is past its due date. | Whoever is responsible for it, whoever added it, and anyone who can edit everyone's bills (by default Head of House, Managers, Members) | Amber |
+| 🧾 **Bill due** | An unpaid bill is due within 3 days, or is past its due date. | Whoever is responsible for it, whoever added it, and anyone who can edit everyone's bills (by default Head of House, Managers, Adults) | Amber |
 | 📋 **Your turn** | A task became yours to do: someone assigned it to you, it's your turn in a rotation, or a repeating task came back round. | Just you | Blue |
 | 🐛 **Bug report** | Someone used **Report a bug**. | The Head of House | Red |
 | ℹ️ **System** | For example, a new version of the Android app is available. | Everyone | Grey |

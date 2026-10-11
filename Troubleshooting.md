@@ -96,7 +96,7 @@ The Settings page is only for the **Head of House** and **Managers**. Everyone e
 ### I'm not getting notifications
 
 - Notifications appear under the **bell** 🔔 at the top of the page. Check there first.
-- You're told about things that involve **you**: tasks assigned to you, bills you're responsible for, and so on. You're also told about things you look after: if your role lets you edit everyone's bills or stock (by default the Head of House, Managers and Members), you hear about every bill coming due and everything running low.
+- You're told about things that involve **you**: tasks assigned to you, bills you're responsible for, and so on. You're also told about things you look after: if your role lets you edit everyone's bills or stock (by default the Head of House, Managers and Adults), you hear about every bill coming due and everything running low.
 - Getting **too many**? Ask your Head of House: what you're allowed to edit on each page decides which reminders reach you.
 - For alerts **on your phone**, you need the [Android app](Android-App). Without extra setup it checks for new notifications about once an hour; for **instant** alerts, whoever runs your server needs to turn on push alerts. See [Phone Notifications](Phone-Notifications).
 - A feature your household doesn't use (for example Bills) sends no notifications, and its old ones disappear from the bell.

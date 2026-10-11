@@ -68,7 +68,7 @@ It's read-only: everyone changes their own details. There are no phone numbers o
 ![The Account, Edit profile and Change password cards on the Profile page](images/profile-edit-security.png)
 
 ### 1. Account
-Shows your email, username, role (*Head of House*, *Manager*, *Member*, etc.), household name, and the date you joined (**Member since**).
+Shows your email, username, role (*Head of House*, *Manager*, *Adult*, etc.), household name, and the date you joined (**Member since**).
 
 If your email looks like *yourname@household.local*, that's a placeholder: your account was created without an email. Add a real one below so you can reset your password yourself.
 

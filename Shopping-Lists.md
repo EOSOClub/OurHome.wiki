@@ -98,7 +98,7 @@ These are the defaults. The Head of House can change them for everyone, or for o
 
 | | Tick things off | Add items | Edit and remove items | Create, rename and delete lists |
 | --- | :-: | :-: | :-: | :-: |
-| **Head of House, Manager, Member** | ✅ | ✅ | ✅ Anyone's | ✅ |
+| **Head of House, Manager, Adult** | ✅ | ✅ | ✅ Anyone's | ✅ |
 | **Teen** | ✅ | ✅ | Only their own | ❌ |
 | **Child** | ✅ | ✅ | ❌ | ❌ |
 | **Guest** | ❌ | ❌ | ❌ | ❌ |

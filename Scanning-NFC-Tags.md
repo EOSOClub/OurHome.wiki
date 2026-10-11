@@ -12,7 +12,7 @@ This page is about using tags day to day. Buying tags, setting them up from the 
 | --- | --- |
 | **What a tag is for** | An **inventory item** (to use up or restock it) or a **room** (to open that room's tasks). |
 | **What a scan does** | For item tags you choose: **Open the app** (a scan screen) or **Quick notification** (buttons in a notification). |
-| **Who can set up tags** | In the app, anyone allowed to use Inventory (by default the Head of House, Managers, Members and Teens). |
+| **Who can set up tags** | In the app, anyone allowed to use Inventory (by default the Head of House, Managers, Adults and Teens). |
 | **Locked phone** | Every change needs the phone unlocked, and item details are hidden while it's locked. |
 | **Which tags to buy** | Ordinary NTAG213 stickers are fine. See [Buying tags](NFC-Tags#buying-tags). |
 

@@ -117,7 +117,7 @@ Adding, editing and deleting rooms and floors is part of looking after **Setting
 | --- | :-: | :-: | :-: | :-: |
 | **Head of House** | ✅ | ✅ | ✅ | ✅ |
 | **Manager** | ✅ | ❌ | ✅ | ✅ |
-| **Member** | ✅ | ❌ | ✅ | ❌ |
+| **Adult** | ✅ | ❌ | ✅ | ❌ |
 | **Teen** | ✅ | ❌ | ✅ *(their own items)* | ❌ |
 | **Child** | ✅ | ❌ | ❌ | ❌ |
 | **Guest** | ✅ | ❌ | ❌ | ❌ |

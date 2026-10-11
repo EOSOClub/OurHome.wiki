@@ -103,8 +103,8 @@ What you can see and change depends on your **role** in the household. You'll se
 | Role | In short |
 | --- | --- |
 | **Head of House** | Can do everything, and decides what everyone else can do. There is only one. |
-| **Manager** | Like a Member, plus: manages the members below them, looks after settings, and marks movie/TV requests as added |
-| **Member** | Can add, change and delete things on Calendar, Shopping, Inventory and Bills, and tick off tasks |
+| **Manager** | Like an Adult, plus: manages the members below them, looks after settings, and marks movie/TV requests as added |
+| **Adult** | Can add, change and delete things on Calendar, Shopping, Inventory and Bills, and tick off tasks |
 | **Teen** | Can tick off tasks, add things to Calendar, Shopping and Inventory, and change or delete only what they added themselves. Can't make or rename shopping lists |
 | **Child** | Can tick off tasks and add to the shopping list |
 | **Guest** | Someone from outside the household, for example a cleaner or a babysitter. Can tick off tasks given to them, and nothing else |

@@ -111,7 +111,7 @@ These are the default permissions. The Head of House can customize them in **Hou
 | --- | :-: | :-: | :-: |
 | **Head of House** | ✅ | ✅ | ✅ Anyone's |
 | **Manager** | ✅ | ✅ | ✅ Anyone's |
-| **Member** | ✅ | ✅ | ✅ Anyone's |
+| **Adult** | ✅ | ✅ | ✅ Anyone's |
 | **Teen** | ✅ | ✅ | Only their own |
 | **Child** | ✅ | ❌ | ❌ |
 | **Guest** | ✅ | ❌ | ❌ |

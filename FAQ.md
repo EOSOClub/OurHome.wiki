@@ -75,7 +75,7 @@ If you don't add one, your account still works. You'll still see every reminder 
 
 ### Why can't I do something someone else can?
 
-Everyone has a **role** (Head of House, Manager, Member, Teen, Child or Guest), and each role can do different things. The Head of House can also give or take away permissions for one person. See [Members & Roles](Members-and-Roles).
+Everyone has a **role** (Head of House, Manager, Adult, Teen, Child or Guest), and each role can do different things. The Head of House can also give or take away permissions for one person. See [Members & Roles](Members-and-Roles).
 
 ### Who can see my things?
 

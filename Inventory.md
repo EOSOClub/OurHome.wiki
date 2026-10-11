@@ -105,7 +105,7 @@ Categories organize items into distinct groups with customizable color dots.
 When an item's count drops to or below its **Low at** number (and that number is more than 0):
 1. It gets an orange **Low** badge.
 2. It moves to the top of its group.
-3. A **Low stock** notification goes to whoever added the item and to everyone allowed to edit everyone's stock (by default the Head of House, Managers and Members). OurHome checks every 15 minutes. If email is set up, they're emailed the first time too.
+3. A **Low stock** notification goes to whoever added the item and to everyone allowed to edit everyone's stock (by default the Head of House, Managers and Adults). OurHome checks every 15 minutes. If email is set up, they're emailed the first time too.
 4. A **shopping cart button** appears on the item (if you're allowed to add shopping items).
 
 The notification goes away by itself once the item is restocked above its **Low at** number.
@@ -178,7 +178,7 @@ These are the default permissions. The Head of House can customize them in **Hou
 | --- | :-: | :-: | :-: | :-: | :-: |
 | **Head of House** | ✅ | ✅ | ✅ Anyone's | ✅ | ✅ |
 | **Manager** | ✅ | ✅ | ✅ Anyone's | ✅ | ✅ |
-| **Member** | ✅ | ✅ | ✅ Anyone's | ✅ | ✅ |
+| **Adult** | ✅ | ✅ | ✅ Anyone's | ✅ | ✅ |
 | **Teen** | ✅ | ✅ | Only their own | ✅ | ❌ |
 | **Child** | ❌ | ❌ | ❌ | ❌ | ❌ |
 | **Guest** | ❌ | ❌ | ❌ | ❌ | ❌ |

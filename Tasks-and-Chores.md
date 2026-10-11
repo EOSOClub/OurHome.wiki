@@ -173,7 +173,7 @@ These are the defaults. The Head of House can change them for everyone, or for o
 | | Tick off tasks and steps | Add, edit and delete tasks |
 | --- | :-: | :-: |
 | **Head of House** | ✅ | ✅ |
-| **Manager, Member, Teen, Child** | ✅ | ❌ |
+| **Manager, Adult, Teen, Child** | ✅ | ❌ |
 | **Guest** | Only tasks assigned to them | ❌ |
 
 More detail: [Members & Roles](Members-and-Roles).

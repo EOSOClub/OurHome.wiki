@@ -111,7 +111,7 @@ Open `http://localhost:3000` (on the server) or `http://<server-ip>:3000` (from 
 
 ### 2. Onboard household members
 Next, **Add your household** (optional):
-* For each person, enter a **Username**, a **Starting password**, an optional **Email**, and a **Role** (**Member**, **Manager**, **Teen**, **Child** or **Guest**). Their display name starts as their username; they can change it in their Profile.
+* For each person, enter a **Username**, a **Starting password**, an optional **Email**, and a **Role** (**Adult**, **Manager**, **Teen**, **Child** or **Guest**). Their display name starts as their username; they can change it in their Profile.
 * They must choose their own password the first time they sign in.
 * Tap **Finish** when done, or **Skip for now** and add people later from **Household members** (see [Members & Roles](Members-and-Roles)).
 

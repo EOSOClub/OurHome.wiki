@@ -8,7 +8,7 @@ The **Household members** page is the control room for your household. The Head 
 
 | Feature | How it works |
 | --- | --- |
-| **Six household roles** | Clear roles tailored for families: Head, Manager, Member, Teen, Child, and Guest. |
+| **Six household roles** | Clear roles tailored for families: Head, Manager, Adult, Teen, Child, and Guest. |
 | **One Head of House** | Exactly one primary admin at all times. Leadership can be transferred cleanly. |
 | **Easy onboarding** | Create accounts with a temporary password; people must choose their own the first time they sign in. |
 | **Detailed permissions** | Choose what each role, or one particular person, can add, edit and delete on every page. |
@@ -38,14 +38,14 @@ OurHome provides six distinct roles designed around real household dynamics:
 flowchart TD
     Head["👑 Head of House<br/>(Full ownership & settings)"]
     Manager["🛡️ Manager<br/>(Admin & member management)"]
-    Member["👤 Member<br/>(Everyday adult access)"]
+    Adult["👤 Adult<br/>(Everyday adult access)"]
     Teen["🎒 Teen<br/>(Own items & calendar)"]
     Child["🧸 Child<br/>(Chores & shopping list add)"]
     Guest["🤝 Guest<br/>(Assigned chores only)"]
 
     Head --> Manager
-    Manager --> Member
-    Member --> Teen
+    Manager --> Adult
+    Adult --> Teen
     Teen --> Child
     Child --> Guest
 ```
@@ -54,7 +54,7 @@ flowchart TD
 | --- | --- | --- |
 | 👑 **Head of House** | The primary household owner *(exactly one)* | Everything, always: every page, Settings, permissions, renaming the household, and getting bug reports. Can't be limited. |
 | 🛡️ **Manager** | Co-parents or household co-leads | Adds and manages members below Manager, looks after **Settings**, has full access to Calendar, Shopping, Inventory and Bills, and marks movie/TV requests added. |
-| 👤 **Member** | Standard adult household members | Full access to Calendar, Shopping, Inventory and Bills. Can't manage members or Settings. |
+| 👤 **Adult** | Standard adult household members | Full access to Calendar, Shopping, Inventory and Bills. Can't manage members or Settings. |
 | 🎒 **Teen** | Older kids & teenagers | Adds to Calendar, Shopping and Inventory, and edits or deletes only their **own** entries there. Can update stock counts. |
 | 🧸 **Child** | Younger children | Adds things to the shopping list and ticks off the list. |
 | 🤝 **Guest** | Visitors, sitters, cleaners | Nothing beyond the basics below; ticks off only tasks assigned to them. |
@@ -89,7 +89,7 @@ flowchart TD
 
 ## Managing existing members
 
-Tap the **gear** (Manage) button next to a person to open their controls. What you see depends on who you are: the Head of House can manage everyone; a Manager can only manage Members, Teens, Children and Guests.
+Tap the **gear** (Manage) button next to a person to open their controls. What you see depends on who you are: the Head of House can manage everyone; a Manager can only manage Adults, Teens, Children and Guests.
 
 - **Edit details**: Change their **Name**, **Username** and **Email**, then tap **Save profile**.
 - **Change role**: Pick a new **Role** and confirm. Managers can only give roles below Manager, so only the Head of House can make someone a Manager. You can't change your own role.
@@ -111,7 +111,7 @@ Only the **Head of House** sees the **Permissions** card. It sets what each role
 
 ### How permissions work
 1. Scroll down to the **Permissions** card.
-2. Under **Editing**, pick a **role default** (e.g. *All Members (default)*) or an **individual member** (e.g. *Sam (Teen) · custom*). A role default applies to everyone with that role who doesn't have custom permissions.
+2. Under **Editing**, pick a **role default** (e.g. *All Adults (default)*) or an **individual member** (e.g. *Sam (Teen) · custom*). A role default applies to everyone with that role who doesn't have custom permissions.
 3. Tick or untick the boxes. The rows are the pages: **Tasks**, **Calendar**, **Shopping items**, **Shopping lists** (creating, renaming and deleting the lists themselves), **Inventory**, **Bills** and **Requests**. Pages for features your household doesn't use aren't shown.
 4. Tap **Save** (or **Discard changes**).
 
