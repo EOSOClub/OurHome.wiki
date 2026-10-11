@@ -1,6 +1,6 @@
 # 🏠 Rooms & Floors
 
-**Rooms & Floors** represent the physical layout of your home. They tie together your household's daily activities—giving tasks a specific place, organizing where inventory items are kept, and enabling one-tap NFC room scanning from the Android app.
+**Rooms & Floors** represent the physical layout of your home. They tie together your household's daily activities: giving tasks a specific place, organizing where inventory items are kept, and enabling one-tap NFC room scanning from the Android app.
 
 ---
 
@@ -46,7 +46,7 @@ Add every space where chores happen or items are stored (e.g. *Kitchen*, *Living
 
 ## Moving and reordering
 
-The order you set in Settings is the **exact order** used everywhere else in OurHome—in task filters, inventory lists, dropdown pickers, and the mobile app.
+The order you set in Settings is the **exact order** used everywhere else in OurHome (in task filters, inventory lists, dropdown pickers, and the mobile app).
 
 - **Reorder floors:** Use the **▲** (move up) and **▼** (move down) arrow buttons next to a floor.
 - **Reorder rooms:** Use the **▲** and **▼** arrows next to a room to change its order within its floor.

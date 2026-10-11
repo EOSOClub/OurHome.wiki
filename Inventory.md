@@ -1,6 +1,6 @@
 # 📦 Inventory
 
-The **Inventory** page tracks everyday household essentials—from pantry staples and freezer goods to cleaning supplies and toiletries. It helps everyone in the house know what’s in stock, alerts you when things run low, and lets you add items straight onto the shopping list with a single tap.
+The **Inventory** page tracks everyday household essentials, from pantry staples and freezer goods to cleaning supplies and toiletries. It helps everyone in the house know what’s in stock, alerts you when things run low, and lets you add items straight onto the shopping list with a single tap.
 
 ---
 

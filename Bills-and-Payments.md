@@ -88,7 +88,7 @@ Many utility portals charge a processing surcharge (e.g. `$2.50` card fee).
 
 ## Repeating & Recurring bills
 
-Bills that repeat—such as rent, streaming services, or monthly utilities—use recurrence schedules.
+Bills that repeat, such as rent, streaming services, or monthly utilities, use recurrence schedules.
 
 When you record a payment on a recurring bill:
 1. The payment is recorded in the household ledger.

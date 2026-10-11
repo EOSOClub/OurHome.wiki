@@ -1,6 +1,6 @@
 # 📬 Requests
 
-The **Requests** page is the household request desk. Anyone in the family can ask for something—whether it's asking a family member to fix something around the house (**Maintenance**) or asking to download or acquire a movie or TV show (**Media**).
+The **Requests** page is the household request desk. Anyone in the family can ask for something, whether it's asking a family member to fix something around the house (**Maintenance**) or asking to download or acquire a movie or TV show (**Media**).
 
 ---
 

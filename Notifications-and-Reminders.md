@@ -1,6 +1,6 @@
 # 🔔 Notifications & Reminders
 
-**Notifications & Reminders** keep your household running smoothly without requiring anyone to micromanage. OurHome automatically monitors chore deadlines, stock levels, and upcoming bills—alerting the right people at the right time across the web dashboard, Android app, and email.
+**Notifications & Reminders** keep your household running smoothly without requiring anyone to micromanage. OurHome automatically monitors chore deadlines, stock levels, and upcoming bills, alerting the right people at the right time across the web dashboard, Android app, and email.
 
 ---
 
