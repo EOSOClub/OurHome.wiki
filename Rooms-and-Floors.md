@@ -96,7 +96,7 @@ With the [Android app](Android-App), you can put NFC tags on door frames or ligh
 
 ### Creating a location tag
 1. Stick an NFC tag near the entrance of a room (e.g., on the doorframe of the *Laundry Room*).
-2. Tap the tag with your phone. For a new tag, the app asks **"New tag — what is it for?"**
+2. Tap the tag with your phone. For a new tag, the app asks **"New tag - what is it for?"**
 3. Choose **Room**, then pick the room.
 4. Tap **Link tag to room**.
 

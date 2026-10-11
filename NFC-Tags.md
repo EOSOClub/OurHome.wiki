@@ -29,7 +29,7 @@ This page is for whoever sets tags up: which tags to buy, registering tags witho
 
 | Tag | Memory | Good for |
 | --- | :---: | --- |
-| **NTAG213** | 144 bytes | **Recommended.** Cheap, and plenty for OurHome: a tag written by the app needs about 75–95 bytes. |
+| **NTAG213** | 144 bytes | **Recommended.** Cheap, and plenty for OurHome: a tag written by the app needs about 75-95 bytes. |
 | **NTAG215** | 504 bytes | Fine too. More room than OurHome needs. |
 | **NTAG216** | 888 bytes | Works, but you're paying for space you won't use. |
 | **MIFARE Classic** | | **Avoid.** Many Android phones can't read them. |

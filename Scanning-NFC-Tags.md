@@ -77,14 +77,14 @@ Every button asks you to unlock your phone first.
 ## Setting up a tag
 
 1. Hold a blank NFC tag against the back of your phone. (For a blank tag, Android may ask which app to use: pick **Our Home**. Or open the app first, then scan.)
-2. The app asks **New tag — what is it for?**
+2. The app asks **New tag - what is it for?**
 3. Choose:
    - **New item**: enter the **Item name**, **Unit (optional)**, how many you have (**On hand now**), **Low at**, and where it's **Kept in**. Creating a new item also needs permission to add items.
    - **Existing item**: pick the **Inventory item**.
    - **Room**: pick a room to make it a room tag (only offered if your household has [rooms](Rooms-and-Floors)).
 4. For item tags, choose what happens **When scanned with the app closed** (see above).
 5. Tap **Create item & link tag**, **Link tag**, or **Link tag to room**.
-6. Tap **Write tag for Our Home** and hold the tag to the back of your phone again. Keep it still until the screen says *Tag written — it now opens Our Home.* From then on, scanning it always opens Our Home without Android asking which app to use.
+6. Tap **Write tag for Our Home** and hold the tag to the back of your phone again. Keep it still until the screen says *Tag written - it now opens Our Home.* From then on, scanning it always opens Our Home without Android asking which app to use.
 
 To change a tag later, scan it and use **Change item for this tag** (or **Use this tag for an item instead** on a room tag).
 
@@ -92,7 +92,7 @@ To change a tag later, scan it and use **Change item for this tag** (or **Use th
 
 | Message | What to do |
 | --- | --- |
-| *Couldn't write — hold the tag still against the phone and try again.* | Try again, keeping the tag flat and still. |
+| *Couldn't write - hold the tag still against the phone and try again.* | Try again, keeping the tag flat and still. |
 | *This tag is locked (read-only).* | The tag can't be changed. Use a new one. |
 | *This tag type can't be written.* | It's not a kind of tag the app can write. See [Buying tags](NFC-Tags#buying-tags). |
 | *This tag is too small (N bytes).* | Use a tag with more memory, such as NTAG215. |

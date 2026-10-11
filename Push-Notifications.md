@@ -41,7 +41,7 @@ The simplest way. In the web app's `docker/` folder (see [Installation](Installa
 On Windows PowerShell: `.\deploy.ps1 -Setup`.
 
 Answer **yes** to **Set up instant phone alerts?** The script:
-1. Asks for your app id. It offers `com.<name>.ourhome`, where you choose `<name>` (2–30 lowercase letters, numbers or `_`, starting with a letter).
+1. Asks for your app id. It offers `com.<name>.ourhome`, where you choose `<name>` (2-30 lowercase letters, numbers or `_`, starting with a letter).
 2. Links each Firebase page you need, and waits while you create the project and register the app.
 3. Takes the server key file, checks it, and stores it in `.env`.
 4. If it's also building the Android app for you, builds it with Firebase included. Otherwise it prints what to put in the app's settings.

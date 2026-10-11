@@ -42,7 +42,7 @@ Tap **More options** to add extra details (**Hide options** folds them away agai
 | **Link** | A web address for the exact product |
 
 > [!TIP]
-> **Paste a product link and tap Fetch details.** OurHome visits the page and tries to find the name, price and a picture. It only fills in the name and price if you've left them empty, but a picture it finds replaces any picture already there. Many shop sites work, but some, **Amazon in particular**, often block it. If nothing comes back, you'll see *Couldn't read that link — fill the details in manually.* The link is still saved. If you save an item with a link but no picture, OurHome tries once more to find a picture for it.
+> **Paste a product link and tap Fetch details.** OurHome visits the page and tries to find the name, price and a picture. It only fills in the name and price if you've left them empty, but a picture it finds replaces any picture already there. Many shop sites work, but some, **Amazon in particular**, often block it. If nothing comes back, you'll see *Couldn't read that link - fill the details in manually.* The link is still saved. If you save an item with a link but no picture, OurHome tries once more to find a picture for it.
 
 ---
 
