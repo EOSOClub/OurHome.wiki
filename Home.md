@@ -114,7 +114,7 @@ For people changing OurHome's code.
 ## 🆘 Help
 
 - [Troubleshooting](Troubleshooting) and [FAQ](FAQ)
-- Found a bug? Use **Report a bug** in the app's user menu, or open an issue on the right repo: [web](https://github.com/EOSOClub/OurHome/issues) · [Android](https://github.com/EOSOClub/OurHomeApp/issues) · [services](https://github.com/EOSOClub/OurHomeServices/issues)
+- **Found a bug?** Use **Report a bug** in your account menu. It goes to your Head of House, who can pass it on to [GitHub Issues](https://github.com/EOSOClub/OurHome/issues). [More on reporting bugs](Getting-Started#something-not-working).
 
 ---
 

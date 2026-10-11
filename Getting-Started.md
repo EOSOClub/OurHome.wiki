@@ -47,7 +47,7 @@ Tap your **emoji or initials** in the top-right corner to open your account menu
 - See **Points** and **Activity** (what's been happening around the house)
 - Open **Settings**
 - Switch between **light and dark theme**
-- **Report a bug** if something isn't working
+- **Report a bug** if something isn't working (see [below](#something-not-working))
 - **Sign out**
 
 ### Notifications
@@ -93,6 +93,17 @@ What you can see and change depends on your **role** in the household. You'll se
 | **Guest** | Someone from outside the household, for example a cleaner or a babysitter |
 
 The Head of House can change these defaults for the whole household or for one person. If you can't do something you need to, ask them. More detail: [Members & Roles](Members-and-Roles).
+
+---
+
+## Something not working?
+
+Use **Report a bug** in your account menu. Say what you were doing and what went wrong. The more detail, the better.
+
+Your report goes to your **Head of House**. It shows up in their notifications, and on their phone if they use the [Android app](Android-App). They can then check it out and, if it's a real problem with OurHome, report it to the people who make it on **[GitHub Issues](https://github.com/EOSOClub/OurHome/issues)**.
+
+> [!NOTE]
+> **Head of House:** when you pass a bug on, include what the person was doing, what they expected, and what happened instead. Screenshots help a lot.
 
 ---
 
