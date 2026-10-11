@@ -19,8 +19,10 @@ Something not behaving? Start here. These are the common fixes that solve most p
 
 Password reset emails only work if:
 
-- your account has an **email address** saved in your Profile, **and**
-- your household has **email turned on**.
+- your account has a real **email address** saved in your Profile, **and**
+- whoever runs your OurHome server has **set up email** for it.
+
+The reset link in the email only works for **1 hour**. Using it signs you out everywhere else, so you'll need to sign in again on your other devices.
 
 If either is missing, ask your Head of House to reset your password for you. Once you're back in, add your email in your Profile so you can reset it yourself next time.
 
@@ -52,14 +54,16 @@ The person who runs the OurHome server has switched your household off. Nothing 
 
 This is usually on purpose. Either:
 
-- your household has that **feature turned off**, or
-- your **role** doesn't include that page.
+- the person who runs your OurHome server has turned that **feature off** for your household (Points also disappears when Tasks is off), or
+- it's an admin page: **Household members** only shows for the Head of House and Managers, and **Server** only for the person who runs the server.
 
-On a phone, also check under **More** in the bottom bar. Some pages, like **Points** and **Activity**, are in your account menu (tap your emoji or initials).
+Your role never hides Tasks, Calendar, Shopping, Inventory, Bills or Requests; it only limits what you can change on them.
+
+On a phone, also check under **More** in the bottom bar. On a computer, **Points** and **Activity** are in your account menu (tap your emoji or initials).
 
 ### I can see something but can't add, change or delete it
 
-What you can do on each page depends on your **role**. For example, you may be able to edit things *you* added but not things someone else added. If you need to do more, ask your Head of House. They can change what you're allowed to do. See [Members & Roles](Members-and-Roles).
+What you can do on each page depends on your **role**. For example, you may be able to edit things *you* added but not things someone else added. Out of the box, only the Head of House can create or edit **tasks**. If you need to do more, ask your Head of House. They can change what you're allowed to do. See [Members & Roles](Members-and-Roles).
 
 ### I ticked off a task by mistake
 
@@ -71,7 +75,11 @@ Refresh the page. If it still doesn't appear, check you're looking at the right 
 
 ### Dates or times look wrong
 
-OurHome shows all dates and times in your **household's time zone**, not your device's. If they're off for everyone, your Head of House can fix the time zone in **Settings**.
+OurHome shows all dates and times in your **household's time zone**, not your device's. If they're off for everyone, your Head of House can fix it in **Settings → Task points → Time zone** (for example `Europe/London` or `America/Chicago`). Days, weeks and repeating tasks all start at midnight in that time zone.
+
+### Settings only shows a short message
+
+The Settings page is only for the **Head of House** and **Managers**. Everyone else sees a note saying so. Your own name, password and so on are in your **Profile** instead.
 
 ---
 
@@ -81,7 +89,8 @@ OurHome shows all dates and times in your **household's time zone**, not your de
 
 - Notifications appear under the **bell** 🔔 at the top of the page. Check there first.
 - You're only told about things that involve **you**: tasks assigned to you, bills you're responsible for, and so on. You won't hear about everything in the house.
-- For **instant alerts on your phone**, you need the [Android app](Android-App), and your household needs phone alerts turned on. See [Phone Notifications](Phone-Notifications).
+- For alerts **on your phone**, you need the [Android app](Android-App). Without extra setup it checks for new notifications about once an hour; for **instant** alerts, whoever runs your server needs to turn on push alerts. See [Phone Notifications](Phone-Notifications).
+- A feature your household doesn't use (for example Bills) sends no notifications, and its old ones disappear from the bell.
 
 ---
 

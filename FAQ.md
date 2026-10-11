@@ -20,7 +20,7 @@ A few **optional** extras do involve outside services, depending on how your hou
 | --- | --- | --- |
 | **Instant phone alerts** (Android app) | Google (Firebase) | Only a "something changed, check for updates" signal. No task names, bills or other details. Your phone then fetches those directly from your own server. |
 | **Reaching OurHome from outside the house** | Often Cloudflare, or another tunnel or proxy service | Your OurHome traffic passes through their network on its way to you |
-| **Emails** (password resets, reminders, bug reports) | Your household's email provider | The emails it sends |
+| **Emails** (password resets, reminders, copies of bug reports, the sign-in page contact form) | The email service your server is set up to send through | The emails it sends |
 | **Contact form spam check** | Cloudflare (Turnstile) | That someone is filling in the form |
 | **Fetch details** on a shopping link | The shop's website (for example Amazon) | A normal visit to that product page from your server |
 
@@ -63,7 +63,11 @@ Tap your emoji or initials in the top-right corner, then open your **Profile**.
 
 ### Why should I add my email address?
 
-So you can reset your password yourself if you forget it. Your household may also send some reminders by email.
+So you can reset your password yourself if you forget it.
+
+If whoever runs your server has set up email, you'll also get an email the **first time** a reminder about you appears: a task of yours goes overdue, something you look after runs low, or a bill is due soon. Repeats of the same reminder don't send more emails.
+
+If you don't add one, your account still works. You'll still see every reminder under the bell, and you'll need your Head of House to reset your password if you forget it.
 
 ---
 
@@ -75,12 +79,16 @@ Everyone has a **role** (Head of House, Manager, Member, Teen, Child or Guest), 
 
 ### Who can see my things?
 
-Everyone in your household can see the shared pages, such as tasks, the shopping list and the calendar. That's the point: it's one shared view of the house. *Changing* things depends on each person's role.
+Everyone in your household can see everything on the shared pages: tasks, the shopping list, inventory, the calendar, bills and requests. That's the point: it's one shared view of the house. There are no private items.
+
+This includes **Guests**. A Guest can't change anything, apart from ticking off tasks given to them, but they can see every page your household uses, Bills included. Bear that in mind before giving an account to someone from outside the house.
+
+*Changing* things depends on each person's role.
 
 ### What's the difference between the Head of House and the server admin?
 
 - The **Head of House** runs your household inside OurHome: members, roles and settings.
-- The **server admin** runs the computer OurHome lives on. One server can host more than one household. The server admin can turn features on or off for a household. Being server admin doesn't give them access to your household's pages *in OurHome*. But because the server is theirs, they can technically see the stored data directly. See [Who can see my information?](#who-can-see-my-information)
+- The **server admin** runs the computer OurHome lives on. One server can host more than one household. From the **Server** page, the server admin can add households, turn features on or off for a household, switch a whole household off, and reset a Head of House's password if they're locked out. Being server admin doesn't give them access to your household's pages *in OurHome*. But because the server is theirs, they can technically see the stored data directly. See [Who can see my information?](#who-can-see-my-information)
 
 Often both are the same person.
 
@@ -90,11 +98,11 @@ Often both are the same person.
 
 ### What are points?
 
-Tasks are worth **points**, based on how long they take. Do the task and you earn its points. Your weekly total and how you rank in the house show on your Home screen, with more detail on the **Points** page. It's a friendly way to see who's pitching in.
+Tasks are worth **points**, based on how long they're expected to take (the Head of House sets how many minutes of work make one point). Do the task and you earn its points. Your weekly total and how you rank in the house show on your Home screen, with more detail on the **Points** page. It's a friendly way to see who's pitching in.
 
 ### Why don't I see Bills, Inventory or another page?
 
-Your household may have that feature turned off, or your role may not include it. See [Troubleshooting](Troubleshooting#a-page-is-missing-from-my-menu).
+The person who runs your OurHome server may have turned that feature off for your household. Roles don't hide these pages. See [Troubleshooting](Troubleshooting#a-page-is-missing-from-my-menu).
 
 ### Something's wrong. Who do I tell?
 

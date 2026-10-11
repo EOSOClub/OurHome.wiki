@@ -9,17 +9,25 @@ The **Tasks** page is the household's to-do list: one-off jobs, chores that repe
 
 ## Finding your tasks
 
-Open **Tasks** from the menu. You'll see every active task, with the soonest-due first. Finished tasks are tucked away in a **Completed** section at the bottom.
+Open **Tasks** from the menu. The page is called **Tasks & Chores**, and the top shows how many tasks are active and completed. You'll see every active task, with the soonest-due first (tasks with no due date go last). Finished tasks are tucked away in a **Completed** section at the bottom: tap it to open it.
 
 Use the bar at the top to narrow things down:
 
 | Control | What it does |
 | --- | --- |
 | **Search** | Find a task by its title or notes |
-| **Status** | Show only tasks in a certain state, like *in progress* or *completed* |
-| **Type** | Show only one kind of task, like *Recurring* |
-| **Assignee** | Show only one person's tasks |
-| **Sort** | Order by **Due date**, **Priority** or **Newest**, or group them **By room** (if your household has set up [rooms and floors](Rooms-and-Floors)) |
+| **Status** | **All active** (the default), or only **To do**, **In progress**, **Completed** or **Archived** tasks |
+| **Type** | Show only one kind of task: **One-time**, **Recurring**, **Maintenance** or **Inventory** |
+| **Assignee** | Show only one person's tasks (**Anyone** shows everyone's) |
+| **Sort** | Order by **Due date**, **Priority** or **Newest**, or group them **By room** (only offered if your household has set up [rooms and floors](Rooms-and-Floors)) |
+
+Your search, filters and sort are kept in the page address, so you can bookmark a view (for example *my tasks, by room*) and come back to it.
+
+### Grouping by room
+
+With **Sort** set to **By room**, tasks are grouped under each floor and then each room, in your household's order. Tasks for a whole floor sit under the floor's name, rooms without a floor are under **Other rooms**, and tasks with no place are under **Whole house**. Tap a heading to fold it away.
+
+If you're allowed to edit everyone's tasks, you'll also see **up and down arrows** on each task here, to put the tasks in a room in the order you do them. The arrows only show when no search or filter is on.
 
 > [!TIP]
 > **Just want your own jobs?** Set **Assignee** to your name. Your [Home screen](Getting-Started#3-your-home-screen) also lists what's due for you today.
@@ -30,11 +38,12 @@ Use the bar at the top to narrow things down:
 
 Each task shows:
 
-- **Its title**, with a coloured dot for its category, and a badge if it's high priority or urgent
+- **Its title**, with a coloured dot for its category, and its **priority** (Low, Medium, High or Urgent; High is orange and Urgent red)
+- Its **notes**, if it has any
 - **When it's due**: for example *Due today*, *Due in 3 days*, or **Overdue by 2 days** in red
 - **Who it's for**: a person's name, or *Sam's turn* for chores people take turns on
 - **Where** it is (the room), how long it takes, and how many **points** it's worth
-- **How often it repeats**, for example *weekly*
+- **How often it repeats**, for example *weekly* or *every 2 weeks, ends Mar 1*. A task that doesn't repeat shows its type instead, like *One-time*
 
 A task with **no one assigned** is up for grabs. Anyone in the house can do it.
 
@@ -46,43 +55,49 @@ Tap **Details** to open a task. If it has a checklist, this button shows your pr
 
 Tap the **round button** next to a task to mark it complete. That's it: the points are yours.
 
-**Did it by mistake?** A message pops up with an **Undo** button. You can also undo it yourself from the task's **History** for **10 minutes** afterwards. After that, ask your Head of House.
+You can't tick off an **archived** task; restore it first.
+
+**Did it by mistake?** A message pops up with an **Undo** button. You can also undo it yourself from the task's **History** for **10 minutes** afterwards. Undoing puts the task back as it was and takes the points back. After 10 minutes, ask your Head of House, who can undo it at any time.
+
+Undo only works on a task's **latest** completion, and only if nothing else has been done on the task since. If it's too late for that, the Head of House can instead cancel the points themselves on the **Points** page.
 
 ### Tasks with a checklist
 
-Some tasks are broken into steps, like *Clean the bathroom: sink, mirror, floor*. Open the task with **Details** and tick each step as you go.
+Some tasks are broken into steps, like *Clean the bathroom: sink, mirror, floor*. Open the task with **Details** and tick each step as you go. Anyone who can tick off the task can tick its steps.
 
-- Different people can tick different steps. When the task is finished, **each person gets the points for the steps they did**, and whoever finishes the task gets the rest.
-- Points are only handed out once the **whole task** is complete. Until then, you'll see them as *queued*.
-- Some steps reset on their own schedule (for example *daily*), even if the whole task doesn't.
+- Different people can tick different steps. When the task is finished, **each person gets the points for the steps they did**, and whoever finishes the task gets the points for any steps left unticked.
+- Points are only handed out once the **whole task** is complete. Until then, you'll see them as *queued* (for example on your Home screen: "*3 waiting on unfinished tasks*").
+- Unticking a step you ticked drops its queued points. Ticking it again doesn't earn twice.
+- Some steps **reset** on their own schedule (for example every day), even if the whole task doesn't. When a step resets and you tick it again, you get that step's points **straight away**.
 
 ### History
 
-Inside **Details**, **History** shows every time the task was done: when, by whom, and the points earned. It also shows times it was **missed**.
+Inside **Details**, tap **History** to see every time the task was done: when, by whom, and the points earned. It also shows times it was **missed** (*missed (cycle ran out)*) and completions that were **undone** (crossed out). The latest 10 are shown. An **Undo** link appears next to a completion while you're still allowed to undo it.
 
 ---
 
 ## Chores that repeat
 
-A **recurring** task comes back on a schedule: daily, weekly, monthly or every few days.
+A **recurring** task comes back on a schedule: daily, weekly, monthly or every few days. You can also make it repeat every 2 weeks, every 3 months and so on.
 
 When you complete it:
 
 1. It's recorded in the history and you get your points.
-2. The next due date is set.
+2. The next due date is set: the next date on the schedule after today, or after the old due date if you finished early. If the task has reached its **Ends on** date, it's finished for good instead.
 3. Any checklist steps are cleared, ready for next time.
 4. If people **take turns**, it passes to the next person.
 
 ### Taking turns
 
-A repeating chore can rotate between two or more people. The task shows whose turn it is now and who's next, and the person whose turn it becomes gets a notification.
+A repeating chore can rotate between two or more people. The task shows *Sam's turn* and *next Alex*, and the person whose turn it becomes gets a notification. Only **recurring** tasks can take turns.
 
 ### "Runs in cycles"
 
-Some repeating chores run in **cycles**, for example one per week starting on Monday. These work a little differently:
+Some repeating chores run in **cycles**: a fixed window of time with the due date inside it, for example one week starting every Monday. A new cycle starts at midnight (in your household's time zone). These work a little differently:
 
-- When you complete it, it shows **Done this cycle**, and the date it reopens.
-- If a cycle ends and nobody did it, it's marked **missed** in the history and moves on to the next person anyway.
+- When you complete it, it shows **Done this cycle · reopens** and the date. Done early, it simply waits for the next cycle.
+- If a cycle ends and nobody did it, it's marked **missed** in the history, any ticked steps are cleared and their queued points are dropped, and it moves on to the next person anyway.
+- While a task is archived, its cycles stop, so nothing is marked missed.
 
 Without cycles, a late chore simply stays **overdue** until someone does it.
 
@@ -90,16 +105,18 @@ Without cycles, a late chore simply stays **overdue** until someone does it.
 
 ## Points
 
-Every task is worth **points**, based on how long it takes. By default you get **1 point for every 10 minutes**. A 30-minute chore earns 3 points.
+Every task is worth **points**, based on how long it takes. By default you get **1 point for every 10 minutes**, so a 30-minute chore earns 3 points. The Head of House can change this rate in **Settings → Task points**; tasks that already exist keep their points.
 
-Your points for the week, and how you rank in the house, show on your **Home screen**. Tap **Points** at the top of the Tasks page for the full picture.
+Points are paid when the task is **completed**, not when it's created. Your points for the week, and how you rank in the house, show on your **Home screen**. Tap **Points** at the top of the Tasks page for the full picture.
+
+If your household has Points turned off, tasks still work; you just don't see any points.
 
 ---
 
 ## Notifications
 
-- **Your turn:** when a task becomes yours, you get a notification. It clears once the task is done.
-- **Overdue:** if a task goes overdue, a reminder goes to the person it's assigned to, whoever created it, and the Head of House.
+- **Your turn:** when a task becomes yours (someone assigns it to you, it's your turn in a rotation, or a repeating task comes back round), you get a notification. You only ever have one per task, and it clears once the task is done, archived or deleted. You aren't notified about changes you made yourself.
+- **Overdue:** if a task goes overdue, a reminder goes to the person it's assigned to, whoever created it, and anyone allowed to edit everyone's tasks (by default, the Head of House). OurHome checks for overdue tasks every 15 minutes. A task with a due date but no time counts as overdue from the next day.
 
 Notifications show under the 🔔 bell, and on your phone if you use the [Android app](Android-App).
 
@@ -107,27 +124,27 @@ Notifications show under the 🔔 bell, and on your phone if you use the [Androi
 
 ## Adding and editing tasks
 
-*If you're allowed to:* tap **+ New task**. Only the **Title** is required. Everything else is optional.
+*If you're allowed to:* tap **+ New task**, fill in the form, then tap **Add task**. Only the **Title** is required. Everything else is optional.
 
 | Field | What it's for |
 | --- | --- |
 | **Title** | What needs doing, for example *Take the trash out* |
 | **Notes** | Any extra details |
-| **Type** | **One-time**, **Recurring** (repeats), **Maintenance** or **Inventory** |
-| **Priority** | Low, Medium, High or Urgent |
-| **Due date** / **Due time** | When it's due. Leave the time empty for "any time that day" |
+| **Type** | **One-time** (the default), **Recurring** (repeats), **Maintenance** or **Inventory**. Only **Recurring** changes how the task behaves; the other three are labels to help you filter |
+| **Priority** | Low, Medium (the default), High or Urgent |
+| **Due date** / **Due time** | When it's due. Pick a date first; the time box unlocks after. Leave the time empty for "any time that day" |
 | **Assignee** | Who it's for. Leave as **Unassigned** so anyone can do it |
 | **Category** | A coloured label. Your household sets these up in **Settings → Categories** |
-| **Location** | Which room or floor (only if your household uses [rooms and floors](Rooms-and-Floors)) |
-| **Time to complete** / **Points** | How long it takes and what it's worth. Points are worked out from the time automatically, unless you type your own |
-| **Checklist** | Optional steps, each with its own time and points |
+| **Location** | Which room or floor, or **Whole house** (only shown if your household uses [rooms and floors](Rooms-and-Floors)) |
+| **Time to complete (min)** / **Points** | How long it takes and what it's worth. Points are worked out from the time automatically. If you type your own points, they stop following the time |
+| **Checklist** | Optional steps. Each step has its own **Minutes** and **Points** (the task's time and points are split between the steps), and can **Reset** on its own every few days |
 
 **For a recurring task**, you also choose:
 
-- **Repeats**: daily, weekly, monthly or every few days, and on which days
+- **Repeats**: **Daily**, **Weekly**, **Monthly** or **Every N days**, how often (for example every 2 weeks), and optionally which days. Weekly has quick **Weekdays** and **Weekend** buttons
 - **Ends on**: when it should stop repeating (optional)
-- **Take turns**: tap people in the order they take turns (at least two)
-- **Runs in cycles**: see [above](#runs-in-cycles)
+- **Take turns**: tap people in the order they take turns (at least two). A number shows each person's place in the order, and **Clear turns** removes them all. The **Assignee** box then becomes **Whose turn now**
+- **Runs in cycles**: see [above](#runs-in-cycles). For weekly and monthly tasks, also pick the day(s) a new cycle starts. Days 29 to 31 start on the last day of shorter months
 
 To change a task, tap the **pencil**. To delete it, tap the **bin**. Deleting also removes its checklist and history, so you'll be asked to confirm.
 
@@ -142,7 +159,7 @@ Not needed right now, but don't want to lose it? For example, *Clean the pool* o
 
 ## Who can do what
 
-These are the defaults. The Head of House can change them for everyone, or for one person, in **Members → Permissions**.
+These are the defaults. The Head of House can change them for everyone, or for one person, in **Household members → Permissions** (in your account menu). There are separate switches for **Add**, **Edit own**, **Delete own**, **Edit others'** and **Delete others'**, where "own" means tasks you created.
 
 | | Tick off tasks and steps | Add, edit and delete tasks |
 | --- | :-: | :-: |

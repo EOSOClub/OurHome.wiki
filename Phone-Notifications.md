@@ -1,6 +1,9 @@
 # 🔔 Phone Notifications
 
-OurHome keeps you informed about tasks, requests, low inventory, and bills on your Android device. It uses a privacy-first push architecture that delivers alerts within seconds while keeping your private household data entirely off third-party servers.
+The [Android app](Android-App) tells you about tasks, requests, low stock and bills on your phone. Out of the box it checks your server about once an hour. If whoever runs your server sets up instant alerts (free, using Google's Firebase), alerts arrive within seconds instead, and your household's details still never pass through Google.
+
+> [!NOTE]
+> **Just using OurHome?** You only need the first few sections. Everything from [Setting up instant push alerts](#setting-up-instant-push-alerts-firebase) down is for whoever runs the server.
 
 ---
 
@@ -11,8 +14,8 @@ OurHome keeps you informed about tasks, requests, low inventory, and bills on yo
 | **Delivery methods** | Instant push via Firebase Cloud Messaging (FCM) or hourly WorkManager background check. |
 | **Privacy guarantee** | Google receives zero task names, amounts, or personal data. Push payloads are content-free wake-up signals. |
 | **Lock-screen safety** | Details are hidden on locked devices; actions modifying data require fingerprint or PIN unlock. |
-| **Android channels** | Granular system channels for Requests, Tag scans, Household reminders, Deadlines, Bugs, and Updates. |
-| **Battery footprint** | Zero persistent background sockets; negligible battery impact. |
+| **Android channels** | Separate notification types for Requests, Tag scans, Household reminders, Maintenance deadlines, Bug reports and App updates, each switchable in Android's settings. |
+| **Battery footprint** | No always-on connection; the app wakes up briefly to check. |
 
 ---
 
@@ -57,7 +60,9 @@ flowchart TD
 Out of the box without any third-party configuration, the Android companion app schedules an hourly background job using Android WorkManager. Once an hour, the app checks your server for unread reminders, awaiting requests, or approaching deadlines and updates your notification shade.
 
 ### 2. Instant push alerts (Firebase Cloud Messaging)
-When Firebase is enabled, notifications arrive within seconds. Whenever someone assigns you a task, accepts a maintenance request, logs a bug report, or the server's 15-minute sweep generates an overdue reminder, the server pushes an immediate wake-up signal to your phone.
+When Firebase is set up, notifications arrive within seconds. The server sends a wake-up signal when a task becomes yours, a request is made, changed, accepted, finished or withdrawn, a bug report comes in, a new app version is ready, or the 15-minute check creates a new reminder (overdue task, low or running-out stock, bill due). Your phone then checks straight away and alerts you if there's something new for you.
+
+The hourly check keeps running too, as a backup and to repeat reminders about requests still waiting for you.
 
 ---
 
@@ -80,7 +85,7 @@ Unlike most cloud services that send message contents, usernames, and sensitive 
 All notifications created by OurHome adhere to strict device security standards:
 
 - **Private visibility**: Notifications are configured with `VISIBILITY_PRIVATE`. When your phone is locked with a PIN, pattern, or biometrics, Android displays only generic titles such as `Household reminder` or `A request is waiting for you` alongside `Unlock to see details`.
-- **Protected actions**: Every interactive button that mutates data (such as deducting stock from an NFC scan or completing a task) requires device authentication (`setAuthenticationRequired(true)`). Tapping an action on a locked screen prompts you to unlock your phone before the request is processed.
+- **Protected actions**: The only notification buttons that change anything are the NFC [quick notification](Scanning-NFC-Tags#2-quick-notification-notify) buttons (**−1**, **Amount…**, **Add to list**), and each one asks you to unlock your phone first.
 - **No lock bypass**: Tapping any notification opens the app normally and requires your device lock credentials first.
 
 ---
@@ -95,12 +100,14 @@ OurHome registers separate Android Notification Channels, giving you complete co
 
 | Channel ID | Channel Name | Importance | Description |
 | --- | --- | --- | --- |
-| `requests` | **Requests** | Default | Reminders while a household request is waiting for you to accept or review. |
-| `tag_scans` | **Tag scans** | High (Heads-up) | Instant action notification when scanning an inventory NFC tag configured for quick actions. |
-| `household_reminders` | **Household reminders** | Default | Overdue tasks, low stock warnings, and bills coming due from the server's 15-minute automated sweep. |
-| `deadlines` | **Maintenance deadlines** | Default | Alerts as an assigned maintenance request's committed due date approaches or becomes overdue. |
-| `bug_reports` | **Bug reports** | Default | Alerts for household administrators when a member submits a new bug report. |
-| `app_updates` | **App updates** | Default | Notifies household members when a newer APK build is available on the server. |
+| `requests` | **Requests** | Default | A request is waiting for you to accept (or, if you have Approve, to mark added). Repeats about once an hour until you've dealt with it. |
+| `tag_scans` | **Tag scans** | High (pops up) | The quick-action notification after scanning an NFC tag set to **Quick notification**. |
+| `household_reminders` | **Household reminders** | Default | Everything under your bell: overdue tasks, **Your turn**, low or running-out stock, and bills coming due. Alerts once per new reminder. |
+| `deadlines` | **Maintenance deadlines** | Default | For a maintenance request you accepted: when it's due tomorrow, due today, then once a day while overdue. The person who asked gets one alert when it goes overdue. |
+| `bug_reports` | **Bug reports** | Default | For the Head of House, when someone sends a bug report. |
+| `app_updates` | **App updates** | Default | A newer version of the app is ready on your server. |
+
+To turn a type off or make it silent: Android **Settings → Apps → Our Home → Notifications**.
 
 ---
 
@@ -109,11 +116,13 @@ OurHome registers separate Android Notification Channels, giving you complete co
 Setting up Firebase Cloud Messaging is optional, free, and does not require a paid Google Cloud account.
 
 ### Automated setup via deploy script
-The simplest way to configure instant alerts is using the deployment setup script in the web repository:
+The simplest way to configure instant alerts is the deploy script's settings walkthrough, run in the web app's `docker/` folder (see [Installation](Installation)):
 ```bash
 ./deploy.sh -s
 ```
-Select **yes** when prompted for instant alerts. The script guides you through creating your Firebase project, prompts for your custom app package name, and configures the credentials automatically.
+On Windows PowerShell: `.\deploy.ps1 -Setup`.
+
+Answer **yes** when asked about instant alerts. The script asks for your app id, links each Firebase page you need, waits while you create things, takes the server key file, checks it, and stores it. If the deploy script also builds the Android app for you, it builds it with Firebase included; otherwise it prints what to put in the app's settings.
 
 ---
 
@@ -163,8 +172,10 @@ In the OurHomeApp project:
 
 Once configured, verify the connection:
 1. Open the OurHome app on your phone and sign in. The app registers its device token with your server.
-2. From another device or browser, create a request or assign a task to your account.
-3. Your phone should alert within a few seconds.
+2. From another account, send that person a maintenance request (or make a movie request, if they're the Head of House).
+3. Their phone should alert within a few seconds. The server log shows a line like `[push] sync (request): 1/1 device(s) reached`.
+
+Signing out of the app removes that phone from the server. If someone else signs in on the same phone, it moves to their account.
 
 ### Server log diagnostic table
 
@@ -184,9 +195,9 @@ Once configured, verify the connection:
 
 Certain phone manufacturers (such as Samsung, Xiaomi, and OnePlus) employ aggressive battery optimization engines that can kill background processes and delay incoming push wake-ups:
 
-- **Unrestricted battery setting**: Open Android **Settings → Apps → OurHome → Battery**, and select **Unrestricted**.
-- **Background data**: Ensure **Allow background data usage** is enabled in the app's data settings.
-- **Doze recovery**: If a push is slightly delayed during deep Doze, the high-priority FCM flag wakes the phone as soon as device movement or screen activity is detected.
+- **Unrestricted battery setting**: Open Android **Settings → Apps → Our Home → Battery**, and select **Unrestricted**. This also helps the hourly check run on time.
+- **Background data**: Make sure background data is allowed for the app.
+- **Still late?** Without instant alerts, the hourly check can be held back for a while when the phone is idle (Android's power saving). Instant alerts are the fix.
 
 ---
 

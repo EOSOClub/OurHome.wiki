@@ -1,6 +1,6 @@
 # 📱 Android App
 
-**OurHomeApp** is the native Android companion for your self-hosted OurHome server. It puts your entire household into your pocket, featuring physical NFC tag scanning, instant push notifications, and a responsive Material 3 mobile design.
+**Our Home** (the OurHomeApp project) is the Android app for your OurHome server. It puts your household in your pocket, and adds two things the website can't do: tapping NFC tags, and notifications on your phone.
 
 ---
 
@@ -8,12 +8,11 @@
 
 | Feature | How it works |
 | --- | --- |
-| **Full mobile command center** | Tasks with checklists, shopping lists, inventory stock, bills, and requests. |
-| **Physical NFC tag scanning** | Tap adhesive NFC stickers on pantry shelves or doors to adjust stock or open rooms. |
-| **Instant push notifications** | Real-time alerts via Firebase Cloud Messaging without battery drain. |
-| **Lock-screen privacy** | Notification contents hide on lock screens; data changes require unlocking the phone. |
-| **Optimistic mobile sync** | Buttons and steppers respond instantly, syncing with the server in the background. |
-| **Dark by default** | Sleek dark theme styled with Material You dynamic color palettes. |
+| **Your household on your phone** | Home screen, tasks with checklists, shopping lists, inventory, bills, requests, notifications, points and activity. |
+| **NFC tag scanning** | Tap NFC stickers on pantry shelves or doorways to update stock or open a room. |
+| **Phone notifications** | Reminders on your phone: about once an hour by default, or instantly if your server has [instant alerts](Phone-Notifications) turned on. |
+| **Lock-screen privacy** | Notification details are hidden on a locked phone, and anything that changes data needs the phone unlocked. |
+| **Dark by default** | A dark theme using your phone's colours (Material You). You can switch to Light or follow your phone's setting. |
 
 ---
 
@@ -23,9 +22,13 @@
 > 📷 **Image Placeholder: `android-app-overview.png`**  
 > *The Android app Home screen showing bottom navigation tabs, task cards with checklist badges, and quick-action buttons.*
 
-OurHomeApp is built with Kotlin and Jetpack Compose, designed specifically for one-handed thumb navigation:
-- **Bottom navigation bar**: Quick access to **Home**, **Tasks**, **Shopping**, **Inventory**, **Bills**, and **Requests**.
-- **Role-aware interface**: The app automatically hides actions your household role cannot perform, keeping the screen clean and focused.
+The app is designed for one-handed use:
+- **Bottom bar**: **Home**, **Tasks**, **Shop**, **Stock** (inventory), **Bills** and **Requests**. Tabs for features your household doesn't use are hidden.
+- **Top bar**: the **bell** opens your notifications, and the **⋮** menu has **Profile**, **Points**, **Activity**, **Settings** (Head of House and Managers), **Report a bug**, the theme (**Dark**, **Light** or **System default**) and **Sign out**.
+- **Your role counts**: buttons for things your role can't do are hidden, just like on the website.
+
+> [!NOTE]
+> There's no **Calendar** in the app yet. Use the website for the calendar.
 
 ---
 
@@ -33,20 +36,23 @@ OurHomeApp is built with Kotlin and Jetpack Compose, designed specifically for o
 
 <!-- IMAGE PLACEHOLDER: android-app-install-qr.png -->
 > 📷 **Image Placeholder: `android-app-install-qr.png`**  
-> *The Android App card on the web Profile page showing the Download APK button and mobile QR code.*
+> *The Android app card on the web Profile page showing the Download for Android button.*
 
 ### System requirements
-- Android 12 (API level 31) or newer.
-- An existing user account on your household's OurHome server.
-- Optional: An NFC-capable phone for physical tag scanning.
+- Android 12 or newer.
+- An account on your household's OurHome server (your Head of House creates it).
+- Optional: a phone with NFC, for tag scanning.
+- The app isn't in the Play Store. Whoever runs your server builds it, and you download it from your own OurHome site.
 
 ### Installing the APK
-1. Open your OurHome website in your mobile browser.
-2. Open your account menu and tap **Profile**.
-3. Scroll to the **Android app** card and tap **Download APK** (or scan the QR code with your phone camera).
-4. Tap the downloaded `.apk` file to install it. If prompted by Android, allow installation from your browser.
-5. Launch the **OurHome** app.
-6. Enter your server address (e.g. `https://home.example.com`) if it was not pre-configured, and sign in with your username and password.
+1. On your phone, open your OurHome website in the browser and sign in.
+2. Open your account menu and tap your name (**Profile**).
+3. Scroll to the **Android app** card and tap **Download for Android**. (No card? Your server hasn't built the app yet; ask whoever runs it.)
+4. Open the downloaded file to install it. Android asks once to allow installs from your browser.
+5. Open the **Our Home** app.
+6. Sign in with your **Username** and **Password**. If the app doesn't already know your server's address, a **Server** box appears: type your OurHome address (e.g. `https://home.example.com`). You can change it later from the sign-in screen.
+
+If you still have a temporary password, the app takes you to your Profile to choose your own first.
 
 ---
 
@@ -59,9 +65,11 @@ One of the biggest advantages of the mobile companion app is physical NFC intera
 > *The NFC Scan bottom sheet appearing on an Android phone, displaying item details and quantity adjustment buttons.*
 
 Stick inexpensive NFC tags around your home:
-- **Pantry & Fridge tags**: Tap a tag on a shelf to instantly deduct a consumed unit, restock items, or send them to the shopping list.
-- **Doorway location tags**: Place a tag near a room entrance. Tapping it opens that specific room's chore checklist and supplies.
-- **Writing tags**: The app can program blank tags or adopt existing Home Assistant tag IDs.
+- **Pantry & fridge tags**: Tap a tag on a shelf to use some up, restock, or add the item to the shopping list.
+- **Doorway location tags**: Put a tag near a room's entrance. Tapping it opens that room's tasks.
+- **Setting up tags**: Tap a new tag and the app asks what it's for. It can also write blank tags, and works with tags you already set up in Home Assistant.
+
+Tags only work while your household uses Inventory.
 
 For a complete step-by-step tutorial on buying, placing, and programming tags, see [Scanning NFC Tags](Scanning-NFC-Tags).
 
@@ -69,10 +77,11 @@ For a complete step-by-step tutorial on buying, placing, and programming tags, s
 
 ## Instant phone notifications
 
-Stay in the loop without battery-draining polling:
-- **Instant push alerts**: When tasks become overdue, bills come due, or someone assigns you a maintenance request, your phone alerts you immediately.
-- **Privacy first**: Push payloads carry no private personal data. The notification acts as a secure wake-up signal, prompting your phone to fetch details directly from your private server.
-- **Lock-screen safety**: Notification details are hidden while your phone is locked. Any action that changes data requires device unlock.
+Your phone tells you about the things that need you:
+- **What you're told about**: requests waiting for you, tasks that become yours or go overdue, stock running low, bills coming due, bug reports (Head of House), and new app versions.
+- **How fast**: the app checks about **once an hour** in the background. If whoever runs your server has turned on instant alerts (Firebase), it alerts you **straight away** instead.
+- **Privacy first**: even with instant alerts, Google only passes on a "something changed" signal. Your phone then fetches the details from your own server.
+- **Lock-screen safety**: notification details are hidden while your phone is locked, and anything that changes data needs the phone unlocked.
 
 For setup details on Google Firebase Cloud Messaging, see [Phone Notifications](Phone-Notifications).
 
@@ -80,10 +89,12 @@ For setup details on Google Firebase Cloud Messaging, see [Phone Notifications](
 
 ## Updating the app
 
-When a new version of OurHomeApp is compiled on your server:
-1. You will receive an in-app system notification on the web and phone.
-2. Visit **Profile → Android app** and download the new APK.
-3. Tap the file to install the update directly over your existing installation. Your login session and settings are preserved.
+When whoever runs your server builds a new version:
+1. Everyone gets a notification (*"Android app … is ready"*) on the website and on their phone.
+2. In the app, open **⋮ → Profile** and find the **Android app** section. Tap **Download and install**. The first time, Android asks you to **Allow installs from Our Home**.
+3. Confirm the install. It goes over the old version, so you stay signed in and keep your settings.
+
+You can also download the new version from **Profile → Android app** on the website, as when you first installed it.
 
 ---
 

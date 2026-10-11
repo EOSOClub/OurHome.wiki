@@ -1,6 +1,6 @@
 # 👤 Profile & Account
 
-The **Profile** page is where you manage your personal identity in OurHome. Customize your avatar emoji and theme color, share your bio and birthday with the household, track your personal chore statistics, change your password, and download the latest Android companion app APK.
+The **Profile** page is where you manage how you appear in OurHome. Pick your avatar emoji and colour, share a short bio and your birthday with the household, see a few of your own numbers, change your name, username, email or password, and download the Android app.
 
 ---
 
@@ -8,11 +8,11 @@ The **Profile** page is where you manage your personal identity in OurHome. Cust
 
 | Feature | How it works |
 | --- | --- |
-| **Personalized avatar** | Pick any emoji and color palette for your avatar, or use your initials. |
-| **Household directory** | View family bios, birthdays, and contact details in a shared card. |
-| **Personal task stats** | Track your lifetime completed chores, currently assigned jobs, and purchases. |
-| **Security & credentials** | Update your display name, username, email, or change your password. |
-| **Android APK download** | Download the latest server-built Android companion app directly to your phone. |
+| **Your avatar** | Pick an emoji and a colour, or just use your initials. |
+| **Household directory** | See everyone's emoji, role, bio and birthday. |
+| **Your numbers** | Tasks you've completed, tasks waiting for you, and shopping items you've ticked off. |
+| **Account & password** | Change your display name, username, email or password. |
+| **Android app** | Download the Android app your server has built. |
 
 ---
 
@@ -22,13 +22,13 @@ The **Profile** page is where you manage your personal identity in OurHome. Cust
 > 📷 **Image Placeholder: `profile-overview.png`**  
 > *The Profile dashboard header showing the user's custom avatar, role badge, lifetime stat cards, and the About Me card.*
 
-Open your profile anytime by clicking your avatar in the top-right corner of the navigation bar and selecting **Profile**, or by navigating to `/profile`.
+Open your profile by tapping your emoji or initials in the top-right corner and choosing the first item (your name, with *Profile* under it).
 
-### Lifetime contribution stats
-Quick stat cards at the top show your personal activity across the household:
-- **Tasks completed**: Total chores and checklist jobs you've finished.
-- **Open assigned tasks**: Jobs currently assigned to you waiting to be done.
-- **Purchases logged**: Shopping items and supplies you've logged or purchased.
+### Your numbers
+Three cards at the top show your own activity. Tap one to go to that page.
+- **Tasks completed**: Every time you've completed a task (undone ones don't count).
+- **Open assigned tasks**: Tasks assigned to you that aren't done yet.
+- **Purchases logged**: How many times you've ticked something off as bought on the shopping list.
 
 ---
 
@@ -40,24 +40,30 @@ Make your profile recognizable to the rest of the household.
 > 📷 **Image Placeholder: `profile-about-me-card.png`**  
 > *The About Me card showing the emoji picker with presets, color palette swatches, bio text area, and birthday selectors.*
 
+Fill in the **About me** card and tap **Save**. Everyone in your household can see it.
+
 | Field | Purpose | Example |
 | --- | --- | --- |
-| **Avatar emoji** | Emoji displayed on your avatar circle | 🦊, 🎸, 🚀, or type any emoji |
-| **Colour** | Accent background color for your avatar | Emerald, Sky, Rose, Violet, etc. |
-| **Bio** | Short personal note visible to the family | *"Always down for pizza night."* |
-| **Birthday** | Month and day (year is never required) | *July 14* |
+| **Avatar emoji** | One emoji shown in your avatar circle. Tap one of the quick picks, or type your own | 🦊, 🎸, 🚀 |
+| **Colour** | The colour of your avatar circle. Tap it again to remove it | Slate, red, orange, amber, green, teal, blue, violet or pink |
+| **Birthday** | Month and day only, no year. Pick both, or neither | *July 14* |
+| **About me** | A short note, up to 500 characters | *"Always down for pizza night."* |
+
+Your emoji and colour show next to your name across OurHome, including on tasks, so others can spot what's yours.
 
 > [!TIP]
-> **Prefer initials?** Click **Use initials** under the emoji picker to show your name's initials on your profile color circle instead of an emoji.
+> **Prefer initials?** Click **Use initials** next to the emoji box (it appears once you've picked an emoji) to show your initials in your avatar circle instead.
 
 ---
 
 ## Household directory
 
-If your household has multiple members, the **Household** card lists everyone living in the home.
+If your household has more than one member, the **Household** card lists everyone, including you.
 
-- See family members' roles, avatar emojis, and bios at a glance.
-- Keep track of upcoming family birthdays so you never forget to celebrate.
+- See each person's avatar, role and bio.
+- See their birthday, if they've added one.
+
+It's read-only: everyone changes their own details. There are no phone numbers or email addresses here.
 
 ---
 
@@ -67,38 +73,50 @@ If your household has multiple members, the **Household** card lists everyone li
 > 📷 **Image Placeholder: `profile-edit-security.png`**  
 > *The Account overview card alongside the Edit Profile form and Change Password card.*
 
-### 1. Account overview
-Displays your registered email, username, household role (*Head of House*, *Manager*, *Member*, etc.), household name, and the date you joined.
+### 1. Account
+Shows your email, username, role (*Head of House*, *Manager*, *Member*, etc.), household name, and the date you joined (**Member since**).
 
-### 2. Editing profile details
-You can update your **Display Name**, **Username**, and **Email address**.
-- If changing your email address, you must enter your **Current password** to verify ownership before the change takes effect.
+If your email looks like *yourname@household.local*, that's a placeholder: your account was created without an email. Add a real one below so you can reset your password yourself.
 
-### 3. Changing your password
-To update your password:
-1. Enter your current password.
-2. Enter your new password (minimum 8 characters).
-3. Confirm the new password and click **Change password**.
+### 2. Edit profile
+You can change your **Display name**, **Username** (at least 3 characters, and not already taken) and **Email**, then tap **Save changes**.
+- To change your email, you must also enter your **Current password**, because password reset emails go there.
+- You sign in with your **username**, so remember it if you change it.
+
+### 3. Change password
+1. Enter your **Current password**.
+2. Enter a **New password** (at least 8 characters, and not one you use anywhere else).
+3. Type it again in **Confirm new password**.
+4. Leave **Sign out of other devices** ticked to sign out everywhere else (recommended if you think someone else knows your old password).
+5. Tap **Update password**.
+
+When your account is new or the Head of House has reset your password, OurHome makes you choose a new one before you can do anything else.
 
 ---
 
 ## Android companion app download
 
-If your self-hosted server has built an APK release, an **Android App** card appears on your profile page.
+If whoever runs your server has built the Android app, an **Android app** card appears on your profile page.
 
 <!-- IMAGE PLACEHOLDER: profile-android-download.png -->
 > 📷 **Image Placeholder: `profile-android-download.png`**  
-> *The Android App download card displaying the release version, build date, Download APK button, and a QR code for mobile scanning.*
+> *The Android app download card displaying the version, size, build date and the Download for Android button.*
 
-- **Download APK**: Download the installer file straight to your Android phone.
-- **QR Code**: Scan the QR code with your phone camera to download the APK instantly without typing the server URL.
-- When a new APK version is compiled, an in-app system notification will alert you to update.
+- It shows the version, file size, build date, and whether this build has instant alerts.
+- Open your Profile **on your phone** and tap **Download for Android**, then open the downloaded file. Android asks once to allow installs from your browser.
+- Updates install over the old version, so you stay signed in.
+- The app either connects to your server by itself, or asks for your OurHome address on first start (the card tells you which).
+- When a new version is built, everyone gets a **System** notification that taps through to this card.
+
+More: [Android App](Android-App).
 
 ---
 
 ## Who can do what
 
-Every household member, regardless of role, has full control over their own profile, about-me details, and password.
+Every household member, whatever their role, can change their own profile, about-me details and password. Nobody can change someone else's About me.
+
+The Head of House (and Managers, for the people below them) can also change your name, username, email and role, and reset your password, from **Household members**.
 
 For information on how managers oversee other members, see [Members & Roles](Members-and-Roles).
 

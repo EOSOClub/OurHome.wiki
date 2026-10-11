@@ -27,7 +27,7 @@ That's it, you're in.
 ### The menu
 
 - **On a computer**, the pages are listed along the top of the screen.
-- **On a phone**, the main pages are in a bar along the bottom. Tap **More** to see the rest.
+- **On a phone**, four pages sit in a bar along the bottom (usually Home, Tasks, Shop and Stock). Tap **More** to see the rest, including Points and Activity.
 
 | Page | What it's for |
 | --- | --- |
@@ -40,15 +40,17 @@ That's it, you're in.
 | 📨 **Requests** | Ask for a movie or show, or report something that needs fixing |
 
 > [!TIP]
-> **Don't see one of these pages?** That's normal. Your household may have turned some features off, or your role may not include that page.
+> **Don't see one of these pages?** That's normal. Whoever runs your OurHome server can turn whole features off for a household (for example Bills or Requests), and those pages then disappear for everyone. Your role doesn't hide pages: it decides what you can add or change on them.
 
 ### Your account menu
 
 Tap your **emoji or initials** in the top-right corner to open your account menu. From here you can:
 
 - Open your **Profile**: change your name, emoji, colour, birthday, email and password
-- See **Points** and **Activity** (what's been happening around the house)
+- See **Activity** (what's been happening around the house) and **Points**
+- Open **Household members**, if your role lets you manage members
 - Open **Settings**
+- Open **Server**, if you're the person who runs the OurHome server
 - Switch between **light and dark theme**
 - **Report a bug** if something isn't working (see [below](#something-not-working))
 - **Sign out**
@@ -63,10 +65,14 @@ The **bell** 🔔 next to your emoji shows your notifications: tasks that are yo
 
 Home is the first thing you see after signing in. It shows what matters to **you** today.
 
-- **Needs you:** tasks due today, requests waiting on you, jobs that anyone can pick up, and what's coming later this week. If you see **"You're all caught up"**, there's nothing waiting on you.
-- **Coming up:** upcoming calendar events and unpaid bills, soonest first.
-- **This week:** your points so far and how you rank in the house.
-- **Around the house:** quick counts of overdue tasks, low stock, things to buy and bills due soon. Tap any of them to jump to that page.
+At the top you'll see a greeting, how many tasks the house has ticked off today, and shortcut buttons such as **New task**, **Add item**, **Log payment**, **New event** and **New request**. You only see the buttons for things your role lets you add.
+
+- **Needs you:** your tasks due today (and any that are overdue), requests waiting on you, tasks that anyone can pick up (**Open to anyone**), and your tasks **Later this week**. If you see **"You're all caught up"**, there's nothing waiting on you.
+- **Coming up:** this week's calendar events and unpaid bills, soonest first (up to 8).
+- **This week:** your points so far this week, how you rank in the house, and the leaderboard.
+- **Around the house:** quick counts of overdue tasks, low stock, things to buy, and bills due in the next 7 days. Tap any of them to jump to that page.
+
+Cards for features your household doesn't use are hidden.
 
 Tap anything on the Home screen to go straight to it.
 
@@ -88,22 +94,24 @@ What you can see and change depends on your **role** in the household. You'll se
 
 | Role | In short |
 | --- | --- |
-| **Head of House** | Can do everything, and decides what everyone else can do |
-| **Manager** | Helps run the house and can manage the members below them |
-| **Member** | A regular household member |
-| **Teen** | A member with a few more limits by default |
+| **Head of House** | Can do everything, and decides what everyone else can do. There is only one. |
+| **Manager** | Like a Member, plus: manages the members below them, looks after settings, and marks movie/TV requests as added |
+| **Member** | Can add, change and delete things on Calendar, Shopping, Inventory and Bills, and tick off tasks |
+| **Teen** | Can add things to Calendar, Shopping and Inventory, and change or delete only what they added themselves |
 | **Child** | Can tick off their tasks and add to the shopping list |
-| **Guest** | Someone from outside the household, for example a cleaner or a babysitter |
+| **Guest** | Someone from outside the household, for example a cleaner or a babysitter. Can tick off tasks given to them, and nothing else |
 
-The Head of House can change these defaults for the whole household or for one person. If you can't do something you need to, ask them. More detail: [Members & Roles](Members-and-Roles).
+Everyone can send a [request](Requests) and report a bug. **Out of the box, only the Head of House can create and edit tasks**; everyone else ticks them off.
+
+These are only the starting point: the Head of House can change them for the whole household or for one person. If you can't do something you need to, ask them. More detail: [Members & Roles](Members-and-Roles).
 
 ---
 
 ## Something not working?
 
-Use **Report a bug** in your account menu. Say what you were doing and what went wrong. The more detail, the better.
+Use **Report a bug** in your account menu. Fill in **What's wrong?** and **Details**: what you did, what you expected, and what happened instead. The page you were on is added for you.
 
-Your report goes to your **Head of House**. It shows up in their notifications, and on their phone if they use the [Android app](Android-App). They can then check it out and, if it's a real problem with OurHome, report it to the people who make it on **[GitHub Issues](https://github.com/EOSOClub/OurHome/issues)**.
+Your report goes to your **Head of House**. It shows up in their notifications, and on their phone if they use the [Android app](Android-App). If whoever runs your server has set up a bug report email address, a copy is emailed there too. They can then check it out and, if it's a real problem with OurHome, report it to the people who make it on **[GitHub Issues](https://github.com/EOSOClub/OurHome/issues)**.
 
 > [!NOTE]
 > **Head of House:** when you pass a bug on, include what the person was doing, what they expected, and what happened instead. Screenshots help a lot.
@@ -112,7 +120,10 @@ Your report goes to your **Head of House**. It shows up in their notifications, 
 
 ## Keyboard shortcuts (computers)
 
-Press **?** anywhere in OurHome to see the list of shortcuts. For example, press **g** and then a letter to jump to a page.
+Press **?** anywhere in OurHome to see the list of shortcuts. They don't work while you're typing in a box.
+
+- **g** then a letter jumps to a page: **d** Home, **t** Tasks, **s** Shopping, **i** Inventory, **b** Bills, **c** Calendar, **r** Requests, **p** Points, **a** Activity, **n** Notifications.
+- **Ctrl + K** (**⌘ + K** on a Mac) opens a search box: type a page name or an action like "new task" and press Enter.
 
 ---
 

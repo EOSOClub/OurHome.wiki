@@ -76,7 +76,7 @@ For admins and anyone managing members.
 Running OurHome on your own computer or home server. Set things up in this order: the services first, then the web app.
 
 - [Self-hosting Overview](Self-hosting-Overview): what runs where, and in what order
-- [Requirements](Requirements): what you need before you start, and what's optional
+- [System requirements](Self-hosting-Overview#system-requirements): what you need before you start, and what's optional
 
 ### 🧰 Services
 
@@ -88,17 +88,17 @@ Running OurHome on your own computer or home server. Set things up in this order
 
 - [Installation](Installation): getting OurHome up and running
 - [Configuration](Configuration): every setting explained
-- [Remote Access & HTTPS](Remote-Access): reaching OurHome safely when you're away from home
-- [Updating](Updating)
-- [Backups & Restore](Backups-and-Restore)
+- [Remote Access & HTTPS](Installation#reaching-ourhome-from-outside-the-house): reaching OurHome safely when you're away from home
+- [Updating](Installation#updating-ourhome): run the deploy script again
+- [Backups & Restore](MongoDB#backups--restoration): everything lives in the database, so backing it up backs up OurHome
 
 ## 🔌 Integrations
 
 - [Paperless Bill Import](Paperless-Import): bills you scan or receive by email show up in OurHome automatically
 - [Home Assistant](Home-Assistant): show your stock levels on a Home Assistant dashboard
 - [NFC Tags](NFC-Tags): stickers you tap with your phone to update stock
-- [Instant Phone Alerts](Push-Notifications): turning on alerts for the Android app
-- [Email](Email): password-reset emails, reminders and the contact form
+- [Instant Phone Alerts](Push-Notifications): turning on instant alerts for the Android app
+- [Email](Configuration#3-outbound-email-smtp-contact-bug_report): password-reset emails, reminder emails, bug report copies and the contact form
 
 ---
 

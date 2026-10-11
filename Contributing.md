@@ -19,7 +19,7 @@ We welcome contributions to OurHome! Whether you are fixing a bug, adding a new 
 
 <!-- IMAGE PLACEHOLDER: contributing-pr-workflow.png -->
 > 📷 **Image Placeholder: `contributing-pr-workflow.png`**  
-> *GitHub Pull Request workflow diagram showing branch creation, local test execution, and CI status checks.*
+> *GitHub Pull Request workflow diagram showing branch creation, local test execution, and review.*
 
 ```mermaid
 flowchart LR
@@ -30,7 +30,7 @@ flowchart LR
 ```
 
 ### 1. Reporting bugs
-- **In-app reporting**: If you are using OurHome, open the account menu (tap your emoji or initials) and tap **Report a bug**. This notifies your household administrator.
+- **In-app reporting**: If you are using OurHome, open the account menu (tap your emoji or initials; in the Android app, the **⋮** menu) and tap **Report a bug**. This notifies your **Head of House**, who passes real problems on to GitHub.
 - **GitHub Issues**: If you have verified a bug in the code, open an issue on the [OurHome Issue Tracker](https://github.com/EOSOClub/OurHome/issues). Include your environment details (browser, Android version, Docker setup), reproduction steps, expected outcome, and relevant server log excerpts.
 
 ### 2. Suggesting enhancements
@@ -40,7 +40,7 @@ Feature requests and architectural ideas are discussed in GitHub Issues. Before 
 1. Fork or clone the relevant repository.
 2. Create a focused topic branch (e.g., `git checkout -b feature/calendar-export` or `git checkout -b fix/recurrence-calc`).
 3. Follow the code standards below.
-4. Run all automated test suites and type checkers.
+4. Run the checks below yourself. There's no automated CI on the repositories yet, so nothing runs them for you.
 5. Submit a pull request against the `main` branch with a clear description of the problem and solution.
 
 ---
@@ -50,6 +50,7 @@ Feature requests and architectural ideas are discussed in GitHub Issues. Before 
 To maintain stability across the ecosystem, all contributions must follow these core principles:
 
 ### Web application rules
+- **This isn't the Next.js you may know**: the web app uses **Next.js 16**, which has breaking changes from older versions (for example, middleware is now `src/proxy.ts`). Read the relevant guide in `node_modules/next/dist/docs/` before writing code, and heed deprecation notices.
 - **Strict layering**: Never write business logic or database queries inside route handlers (`src/app/api/**`). Route handlers must only parse input and delegate to domain services (`src/server/services/**`).
 - **Scoped multi-tenancy**: Every database query affecting household data must filter by `householdId`. The household ID must be resolved exclusively from the authenticated user's session (`requireUser` or `withAuth`), never accepted from client-supplied URL queries or request bodies.
 - **Schema validation**: Validate all incoming API payloads using strict Zod schemas (`src/lib/validation/**`).
@@ -57,7 +58,19 @@ To maintain stability across the ecosystem, all contributions must follow these 
 - **Pure engines**: Keep calculation engines (such as recurrence scheduling and points formulas) pure with zero I/O or database dependencies, ensuring they can be unit-tested thoroughly.
 
 ### Synchronization with the Android app
-- **Permission matrix parity**: The role access matrix in `src/lib/permissions.ts` (Web) and `data/Permissions.kt` (Android) must stay in exact sync. If you modify role permissions, update both repositories.
+- **Keep the mirrored rules in sync**: several pure rule files exist in both repositories and must change together:
+
+  | Web (`src/lib/`) | Android (`data/`) |
+  | --- | --- |
+  | `permissions.ts` | `Permissions.kt` |
+  | `features.ts` | `Features.kt` |
+  | `places.ts` | `Places.kt` |
+  | `taskPoints.ts` | `TaskPoints.kt` |
+  | `profile.ts` | `ProfileStyle.kt` |
+  | `requestAttention.ts` | `RequestAttention.kt` |
+
+  If you change one side, update the other in the same piece of work.
+- **Old app versions keep running**: phones update when people choose to, so the API should keep accepting what older app builds send (the code has several examples, such as media requests that still call the old "accept" step).
 - **Privacy-preserving push**: Push notifications sent via Google Firebase Cloud Messaging must remain content-free wake-up pings (`{ type: "sync", reason }`). Never include personal names, tasks, or financial amounts in external push payloads.
 
 ---
@@ -82,11 +95,21 @@ Run Gradle checks from the Android project root:
 
 ---
 
+## Improving this wiki
+
+The wiki is the one documentation hub for all three projects, and it's written for **household members first**, not developers:
+- Use plain words and explain any technical term the first time it appears.
+- Prefer short step-by-step lists, and match the labels people actually see on screen.
+- Keep developer detail on the Self-hosting and Development pages.
+- Link pages as `[Text](Page-Name)`; the shared navigation is in `_Sidebar.md`.
+- End each page with "**Next:** [page] · Back to [Home](Home)", following the sidebar order.
+
 ## Development guides
 
 For detailed, step-by-step instructions on setting up your local environment and running scripts, see:
 
 - [Web App Development](Web-App-Development): Setting up Next.js, local MongoDB replica sets, Prisma commands, and test runners.
+- [Android App Development](Android-App-Development): Building and running the Android app.
 - [Architecture](Architecture): Comprehensive deep dive into the platform design, data models, and services.
 - [Self-hosting Overview](Self-hosting-Overview): Understanding Docker container topology and microservice orchestration.
 

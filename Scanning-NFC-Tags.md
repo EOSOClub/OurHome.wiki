@@ -1,6 +1,6 @@
 # 🏷️ Scanning NFC Tags
 
-OurHome integrates physical NFC tags with your Android phone to make pantry tracking, stock management, and room navigation as effortless as tapping a sticker.
+OurHome works with NFC tags (small stickers your phone can read when you hold it close) and the [Android app](Android-App), so updating stock or opening a room is as easy as tapping a sticker. Tags belong to the Inventory feature, so they only work while your household uses Inventory.
 
 ---
 
@@ -9,11 +9,11 @@ OurHome integrates physical NFC tags with your Android phone to make pantry trac
 | Feature | Details |
 | --- | --- |
 | **Supported tag types** | Standard NTAG213, NTAG215, or NTAG216 adhesive stickers and key fobs. |
-| **Tag representations** | **Consumable** (bound to an inventory item) or **Location** (bound to a room). |
-| **Scan actions** | **Open the app** (full bottom sheet) or **Quick notification** (heads-up action card). |
-| **Tag URI format** | `ourhome://tag/<id>` bundled with an Android Application Record (AAR). |
-| **Home Assistant support** | Adopts existing `https://www.home-assistant.io/tag/<id>` tags seamlessly. |
-| **Lock-screen security** | Actions require device authentication (PIN or biometric unlock); private data is hidden when locked. |
+| **What a tag is for** | An **inventory item** (to use up or restock it) or a **room** (to open that room's tasks). |
+| **What a scan does** | For item tags: **Open the app** (a scan screen) or **Quick notification** (buttons in a notification). |
+| **What gets written on the tag** | `ourhome://tag/<id>`, plus a marker so Android always opens Our Home. |
+| **Home Assistant tags** | Tags you already set up in Home Assistant keep working. |
+| **Lock-screen security** | Every change needs the phone unlocked; item details are hidden while it's locked. |
 
 ---
 
@@ -23,45 +23,51 @@ OurHome integrates physical NFC tags with your Android phone to make pantry trac
 > 📷 **Image Placeholder: `nfc-tag-pantry-door.png`**  
 > *Adhesive NFC tags placed on a kitchen pantry shelf near cereal boxes and on a laundry room doorframe.*
 
-Instead of unlocking your phone, opening an app, and typing to search for an item, NFC tags let you interact with your physical home directly:
-- **Pantry shelves & fridge doors**: Tap a tag under the coffee bean jar or milk carton to log consumption, restock items, or push low items straight to the grocery list.
-- **Room entrances**: Tap a tag on a bedroom or laundry room doorway to jump straight to that room's chore checklist and supply inventory.
-- **Toolboxes & storage bins**: Tap a tag on a storage tote in the attic or garage to view its recorded contents before opening it.
+Instead of opening the app and searching for an item, you just tap the sticker where the item lives:
+- **Pantry shelves & fridge doors**: Tap a tag by the coffee beans or the milk to log what you used, restock, or add it to the shopping list.
+- **Room entrances**: Tap a tag on a bedroom or laundry room doorway to jump straight to that room's tasks.
 
 ---
 
 ## Tag types & behaviors
 
-When you scan a tag, OurHome evaluates its registered role and triggers the corresponding action:
+When you scan a tag, what happens depends on what it's linked to:
 
-| Tag type | Target | What happens on scan |
+| Tag type | Linked to | What happens on scan |
 | --- | --- | --- |
-| **Consumable tag** | Single inventory item | Shows item details and current stock count. Lets you deduct used amounts, restock, or add to a shopping list. |
-| **Location tag** | Household room | Opens the mobile app directly to that room, displaying active chores and localized inventory supplies. |
+| **Item tag** | One inventory item | Shows the item and how many you have, and lets you use some up, restock, or add it to a shopping list. (Or a quick notification; see below.) |
+| **Location tag** | One room | Opens the app's **Tasks** tab on that room's tasks (or the room's stock, if your household doesn't use Tasks). |
+| **New tag** | Nothing yet | Asks what the tag is for, if you're allowed to set up tags. Otherwise it says the tag isn't set up yet. |
+
+On the website, the **Represents** list also offers *Action*, *Maintenance point* and *Process*. These are labels only: such tags behave exactly like item tags.
 
 ---
 
 ## Scan actions: App vs. Quick notification
 
-For consumable tags, you can configure how the Android app responds when you scan the tag while your phone is on the home screen or inside another app:
+For item tags, you choose what happens when you scan the tag **while the app is closed** (when the app is already open, it always shows the scan screen). The choice is made in the app, under **When scanned with the app closed**, when you set up or change the tag:
 
 <!-- IMAGE PLACEHOLDER: nfc-scan-bottom-sheet.png -->
 > 📷 **Image Placeholder: `nfc-scan-bottom-sheet.png`**  
 > *The Scan Sheet bottom modal displaying item stock steppers, custom amount input, and scan action configuration.*
 
 ### 1. Open the app (`open`)
-Tapping the tag brings up the **Scan Sheet** bottom modal inside OurHome:
-- **Quick steppers**: One-tap buttons for `−1 Use one` and `+1 Add one`.
-- **Custom quantity**: Text field to enter fractional or bulk amounts (e.g., `0.5` or `3`).
-- **Stock feedback**: Displays current quantity, measurement unit, and running low status warnings.
-- **Shopping list shortcut**: Quickly route depleted items to your preferred shopping list.
+Tapping the tag opens the app on a **Tag scanned** screen for the item:
+- **Big buttons**: **−1 Use one** and **+1 Add one**.
+- **Other amount**: type an amount (e.g. `2` or `0.5`) and tap **Use** or **Restock**.
+- **Afterwards**: it shows the new count, and *Now running low* if it is.
+- **Change item for this tag**: point the tag at a different item (if you're allowed to).
+
+If you can see stock but not change it, the screen says so and the buttons are hidden.
 
 ### 2. Quick notification (`notify`)
-Scanning the tag triggers a high-priority heads-up notification without opening the app:
-- **Instant buttons**: Tap `−1` to log a consumed unit in the background.
-- **Typed amount**: Tap `Amount…` to type custom counts (e.g., `-2` used or `5` restocked).
-- **Add to list**: Tap `Add to list` to place the item onto your primary grocery list.
-- **Self-dismissing confirmation**: After an action runs, the notification quietly updates with the new quantity on hand and auto-dismisses after 15 seconds.
+Scanning the tag pops up a notification instead of opening the app:
+- **−1**: logs one used.
+- **Amount…**: type an amount, e.g. `-2` (used) or `3` (restocked).
+- **Add to list**: adds the item to the shopping list you picked when setting up the tag (**"Add to list" uses**). If it's already there, it says so.
+- **Confirmation**: after a button runs, the notification shows the result (e.g. *Used 1*) and the new count, then disappears after 15 seconds.
+
+Every button asks you to unlock your phone first.
 
 <!-- IMAGE PLACEHOLDER: nfc-quick-notification-actions.png -->
 > 📷 **Image Placeholder: `nfc-quick-notification-actions.png`**  
@@ -71,27 +77,30 @@ Scanning the tag triggers a high-priority heads-up notification without opening 
 
 ## Setting up and programming tags
 
-You can configure blank tags using the Android app or map existing hardware IDs through the web interface.
+You can set up tags in the Android app (easiest) or type a tag's id in on the website. In the app, anyone with any Inventory permission can set up tags (by default the Head of House, Managers, Members and Teens; creating a *new* item also needs permission to add items). On the website, only the Head of House and Managers can.
 
 ### Method A: Writing tags using the Android app (Recommended)
-1. Hold a blank or unwritten NFC tag against the back of your phone.
-2. The OurHome app catches the tap and opens the **New tag** setup sheet.
-3. Choose your tag configuration:
-   - **New item**: Enter the item name, unit, initial quantity, low threshold, and assigned room.
-   - **Existing item**: Select an existing inventory item from your household database.
-   - **Room**: Choose an existing room to turn the sticker into a location tag.
-4. Tap **Link tag** (or **Create item & link tag**).
-5. If the card displays **Write tag for Our Home**, tap the button and hold the tag to your phone again. The app writes the `ourhome://tag/<id>` URI and an Android Application Record (AAR), ensuring future scans open OurHome immediately without an Android app chooser dialog.
+1. Hold a blank NFC tag against the back of your phone. (For a blank tag, Android may ask which app to use: pick Our Home. Or open the app first, then scan.)
+2. The app asks **"New tag — what is it for?"**
+3. Choose:
+   - **New item**: enter the **Item name**, **Unit** (optional), how many you have (**On hand now**), **Low at**, and where it's kept.
+   - **Existing item**: pick an item you already have in Inventory.
+   - **Room**: pick a room to make it a location tag (only offered if you have rooms).
+4. For item tags, choose what happens **When scanned with the app closed** (see above).
+5. Tap **Create item & link tag**, **Link tag**, or **Link tag to room**.
+6. Tap **Write tag for Our Home** and hold the tag to your phone again until the screen changes. This writes `ourhome://tag/<id>` to the tag plus a marker, so future scans always open Our Home without Android asking which app to use.
 
 ### Method B: Registering tags via the Web dashboard
-1. Go to **Settings → NFC tags** in your web browser.
-2. Enter the **Tag ID** (such as a custom slug or hardware UID hex string).
-3. Enter a friendly **Label** (e.g., `Coffee Shelf` or `Pantry Pasta`).
-4. Select whether the tag represents a **Consumable** or a **Location**.
-5. Pick the corresponding inventory item or room, then click **Register tag**.
+1. Go to **Settings → NFC tags** on the website (Head of House and Managers).
+2. Enter the **Tag id** (for example the id Home Assistant reports, or your own like `pantry_coffee`).
+3. Enter a friendly **Label** (e.g. `Coffee shelf`).
+4. Choose what it **Represents**: **Location** for a room, or **Consumable** (or another label) for an item.
+5. Pick the **Inventory item**, or for a location tag the room under **Opens room**, then click **Map tag**.
+
+Tags added this way don't choose a scan action; they open the app until someone changes them in the app.
 
 > [!TIP]
-> **Adopting Home Assistant tags:** If you already wrote tags using Home Assistant (`https://www.home-assistant.io/tag/<uuid>`), OurHome recognizes them automatically! You can either leave them as-is or tap **Write tag for Our Home** in the Android app to convert them while retaining the exact same tag identifier.
+> **Tags from Home Assistant:** If you already set up tags with Home Assistant, Our Home recognises them and keeps their links. **Open the Our Home app first** (otherwise Home Assistant's app grabs the scan), scan the tag, and tap **Write tag for Our Home** to convert it. It keeps the same id, so its item stays linked; afterwards it always opens Our Home, and Home Assistant no longer sees it.
 
 ---
 
@@ -99,9 +108,9 @@ You can configure blank tags using the Android app or map existing hardware IDs 
 
 OurHome enforces strict lock-screen protections to safeguard your household data:
 
-- **No lock bypass**: The app never displays full interactive sheets or sensitive item counts over a locked device keyguard.
-- **Authentication required**: Every interactive notification action (`−1`, custom amount, or shopping list addition) uses Android device authentication (`setAuthenticationRequired(true)`). Tapping any button prompts for your fingerprint, face unlock, or PIN before applying the change.
-- **Private notifications**: On secure lock screens, notification content displays generic text like `Tag scanned` and `Unlock to see details`.
+- **No getting past the lock screen**: the app never opens on top of a locked phone. Android always asks for your PIN, fingerprint or face first.
+- **Unlock to act**: every quick-notification button (**−1**, **Amount…**, **Add to list**) asks you to unlock before it does anything.
+- **Private notifications**: on a locked phone (with a PIN, pattern or biometric lock), the notification only says *Tag scanned* and *Unlock to see details*.
 
 ---
 
@@ -115,9 +124,9 @@ OurHome enforces strict lock-screen protections to safeguard your household data
 
 ## Scan activity history
 
-Every scan and configuration event is recorded in the household audit log:
-- **Mobile scan history**: Open the Android app to view recent scans, showing who scanned the tag, quantity deltas (e.g., `Coffee Beans −1 → 3`), and whether the action came from the app or an external integration.
-- **Web activity log**: Household managers and heads can audit all tag registrations, deletions, and inventory adjustments under household activity.
+Scans are recorded so you can see what happened:
+- **In the app**: open **Stock** and tap **Recent scans** to see what was scanned, when, by whom, the change, and whether it came from the app or Home Assistant.
+- **On the website**: every stock change, from a scan or not, shows on the household **Activity** page, which everyone can see.
 
 ---
 

@@ -8,11 +8,11 @@ OurHomeApp is the native Android companion for OurHome, developed with Kotlin an
 
 | Attribute | Specification | Notes |
 | --- | --- | --- |
-| **Language & Tooling** | Kotlin 2.4, Gradle 9 | Built-in AGP Kotlin compilation. |
+| **Language & Tooling** | Kotlin 2.4, Gradle 9.8, Android Gradle Plugin 9.4 | Versions in `gradle/libs.versions.toml`. |
 | **UI Framework** | Jetpack Compose (Material 3) | Modern declarative UI, dynamic Material You theming. |
 | **Minimum SDK** | API 31 (Android 12) | Required for runtime notification authentication locks. |
 | **Target SDK** | API 37 | Latest Android platform capabilities. |
-| **Networking** | OkHttp 4, kotlinx.serialization | Session authentication, JSON parsing. |
+| **Networking** | OkHttp 5, kotlinx.serialization | Session cookies (kept in a persistent cookie jar), JSON parsing. |
 | **Background Work** | Android WorkManager | Hourly reminder poll and expedited push-sync execution. |
 | **Instant Alerts** | Firebase Cloud Messaging (FCM) | Optional content-free push notification triggers. |
 
@@ -27,7 +27,10 @@ OurHomeApp is the native Android companion for OurHome, developed with Kotlin an
 ### Prerequisites
 1. **Android Studio**: Install the latest stable version of Android Studio (includes JDK 17 and the Android SDK).
 2. **Physical test device**: Recommended for testing NFC tag interactions (the Android Emulator cannot read or write physical NFC stickers).
-3. **Running OurHome server**: An active development or production instance of OurHomeWeb.
+3. **Running OurHome server**: a development or production OurHomeWeb, and an account on it. The app only talks to the server's API.
+
+> [!TIP]
+> **Just want the app on your phones?** You don't need Android Studio: the web server's deploy script can build it for you (answer yes to **"Build the Android app here?"**) and everyone downloads it from **Profile → Android app**. See [Installation](Installation#the-android-app). This page is for changing the app's code.
 
 ### Step 1: Clone the repository
 ```bash
@@ -42,17 +45,21 @@ The app uses a gitignored `settings.yml` file to store private local defaults. C
 cp settings.example.yml settings.yml
 ```
 
-Edit `settings.yml` to specify your development server address:
+Edit `settings.yml` (the build reads it, so rebuild after a change):
 ```yaml
-app:
-  # The installed package name. Matches Firebase if testing push alerts.
-  id: com.eosoclub.ourhome
-
 server:
-  # Default address pre-filled on the sign-in screen.
-  # Can be a local LAN address or public domain.
+  # Your OurHomeWeb server, built in as the default address. Blank = the
+  # sign-in screen asks for it (it can always be changed there under Server).
   url: http://192.168.1.50:3000
+
+app:
+  # The installed app id (Android package name). Blank = com.eosoclub.ourhome.
+  # For instant alerts it must match the package name in your Firebase project.
+  # Changing it installs a separate app: uninstall the old one, sign in again.
+  id:
 ```
+
+Only the installed id changes with `app.id`; the source code stays in the `com.eosoclub.ourhome` package.
 
 > [!TIP]
 > **Automatic HTTP security configuration**: If `server.url` uses an unencrypted `http://` address (for home-network testing), Gradle dynamically generates a `network_security_config.xml` that permits cleartext traffic strictly for that specific hostname while keeping all other traffic secure.
@@ -60,7 +67,7 @@ server:
 ### Step 3: Optional Firebase push setup
 If testing instant push notifications:
 1. Set `app.id` in `settings.yml` to match the package name registered in your Firebase project.
-2. Place your downloaded `google-services.json` inside the module directory:
+2. Place your downloaded `google-services.json` inside the module directory (without it the app still builds and works, just without instant alerts):
    ```text
    OurHomeApp/
    ├── settings.yml
@@ -77,12 +84,12 @@ If testing instant push notifications:
 flowchart TD
     subgraph UI["UI Layer (Jetpack Compose)"]
         Nav["Navigation & Tabs"]
-        Screens["HomeScreen, TasksScreen, BillsScreen"]
-        Sheets["ScanSheet, TaskEditorDialog"]
+        Screens["HomeScreen, DashboardScreen, TasksScreen, BillsScreen, …"]
+        Sheets["ScanSheet, TaskEditor"]
     end
 
     subgraph ViewModel["State Layer (Lifecycle & Coroutines)"]
-        VMs["HomeViewModel, ScanViewModel, TasksViewModel"]
+        VMs["DashboardViewModel, TasksViewModel, ScanViewModel, …"]
         StateFlow["StateFlow & UiState"]
     end
 
@@ -92,8 +99,8 @@ flowchart TD
     end
 
     subgraph Hardware["System & Hardware Services"]
-        Nfc["NfcScans & TagWriter"]
-        Push["PushMessagingService (FCM)"]
+        Nfc["NfcScans (incl. TagWriter)"]
+        Push["PushMessagingService (Push.kt, FCM)"]
         Work["RequestReminders (WorkManager)"]
         Notifications["QuickScanNotifier & LockScreen Rules"]
     end
@@ -109,10 +116,12 @@ All source code lives under `OurHomeApp/src/main/java/com/eosoclub/ourhome/`:
 
 | Package | Purpose |
 | --- | --- |
-| `ui/` | Composable screens, reusable Material 3 components, theme palettes, and ViewModels. |
-| `data/` | Data classes, DTOs, API client interfaces, and permission matrices. |
-| `nfc/` | NFC tag reading (`NfcScans`), tag writing (`TagWriter`), and dispatch handlers (`QuickScanActivity`). |
-| `notifications/` | WorkManager workers (`RequestReminders`), FCM listener (`PushMessagingService`), and lock-screen guards (`LockScreen.kt`). |
+| `ui/` | Composable screens (each with its ViewModel), shared components (`Common.kt`, `Editors.kt`) and the theme. |
+| `data/` | `ApiClient`, models, session and cookies, app settings, in-app updates, and the rules mirrored from the web (`Permissions.kt`, `Features.kt`, `Places.kt`, `TaskPoints.kt`, `ProfileStyle.kt`, `RequestAttention.kt`). |
+| `nfc/` | Tag reading and writing (`NfcScans.kt`, with `TagWriter` inside), tag ids (`TagIds.kt`), and `QuickScanActivity` (handles scans with the app closed). |
+| `notifications/` | The hourly WorkManager check (`RequestReminders`, which also drives the deadline, household, bug-report and app-update alerts), the FCM listener (`Push.kt`), the quick-scan notification, and the lock-screen rules (`LockScreen.kt`). |
+
+Unit tests live in `OurHomeApp/src/test/` (`data`, `nfc`, `ui`).
 
 ---
 
@@ -137,7 +146,7 @@ You can compile and test the app using the Gradle wrapper without opening Androi
 ```
 
 ### Testing NFC tag dispatch with ADB
-If you do not have physical NFC tags available, you can simulate tag dispatch intents using the Android Debug Bridge (ADB):
+If you don't have NFC tags to hand, you can send the same intent with the Android Debug Bridge (ADB). The app falls back to the intent's URI when there's no real tag, so this exercises the scan flow (not tag writing):
 
 ```bash
 # Simulate scanning an inventory consumable tag
@@ -151,22 +160,25 @@ adb shell am start -a android.nfc.action.NDEF_DISCOVERED -d "https://www.home-as
 
 ## Critical development rules
 
-### 1. Permission matrix synchronization
-The permission matrix in `data/Permissions.kt` must remain in exact synchronization with `src/lib/permissions.ts` in the web application repository. When adding new roles, actions, or default access rules, ensure both files are updated together.
+### 1. Keep the mirrored rules in sync
+`data/Permissions.kt` mirrors `src/lib/permissions.ts` in the web repository, and the same goes for `Features.kt`, `Places.kt`, `TaskPoints.kt`, `ProfileStyle.kt` and `RequestAttention.kt` (see [Contributing](Contributing#synchronization-with-the-android-app)). The app only uses them to hide controls and show numbers; the server enforces the real rules. Change both sides together.
+
+Remember that people update the app when they choose to, so the server must keep working with older app builds.
 
 ### 2. Lock-screen safety guarantees
 Every notification displayed by OurHomeApp must uphold user privacy:
 - Notifications must be created with `lockScreenSafe(...)`, masking private titles and hiding details behind "Unlock to see details".
-- Any notification action that mutates server data (such as `-1`, custom amount entry, or task completion) must set `.setAuthenticationRequired(true)` so it cannot be invoked from a locked device without biometric or PIN verification.
+- Any notification action that changes server data (today: the quick-scan **−1**, **Amount…** and **Add to list**) must set `.setAuthenticationRequired(true)` so it can't run from a locked device.
+- Tapping a notification opens `MainActivity`, which must never use `showWhenLocked`, `turnScreenOn` or `requestDismissKeyguard`.
 
 ### 3. Release builds and signing
-Production release APKs compiled by the web server's deployment script are signed using environment variables:
+Release APKs built by the web server's deploy script (in Docker, `docker.example/android/Dockerfile`) are signed using these environment variables. Without `OURHOME_KEYSTORE`, a release build is unsigned:
 - `OURHOME_KEYSTORE`: Path to the release `.jks` keystore.
 - `OURHOME_KEYSTORE_PASSWORD`: Keystore password.
 - `OURHOME_KEY_ALIAS`: Key alias name (defaults to `ourhome`).
-- `OURHOME_KEY_PASSWORD`: Key password.
-- `OURHOME_VERSION_CODE` and `OURHOME_VERSION_NAME`: Incremented build metadata.
+- `OURHOME_KEY_PASSWORD`: Key password (defaults to the keystore password).
+- `OURHOME_VERSION_CODE` and `OURHOME_VERSION_NAME`: the version (defaults `1` and `0.1.0`). Android only installs an update with a higher version code, signed with the same key.
 
 ---
 
-**Next:** [MongoDB](MongoDB) · Back to [Home](Home)
+Back to [Home](Home)
