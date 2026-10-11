@@ -12,7 +12,28 @@ A shared place for running your home. Your household uses it to keep track of ch
 
 ### Who runs it? Is my information sent to a company?
 
-No. OurHome is **self-hosted**: someone in or close to your household runs it on their own computer or server. Your household's information stays there. It isn't stored by an outside company.
+No. OurHome is **self-hosted**: someone in or close to your household runs it on their own computer or server. Your household's information is stored there, not by an outside company.
+
+A few **optional** extras do involve outside services, depending on how your household set things up:
+
+| Extra | Outside service | What it sees |
+| --- | --- | --- |
+| **Instant phone alerts** (Android app) | Google (Firebase) | Only a "something changed, check for updates" signal. No task names, bills or other details. Your phone then fetches those directly from your own server. |
+| **Reaching OurHome from outside the house** | Often Cloudflare, or another tunnel or proxy service | Your OurHome traffic passes through their network on its way to you |
+| **Emails** (password resets, reminders, bug reports) | Your household's email provider | The emails it sends |
+| **Contact form spam check** | Cloudflare (Turnstile) | That someone is filling in the form |
+| **Fetch details** on a shopping link | The shop's website (for example Amazon) | A normal visit to that product page from your server |
+
+If you're not sure which of these your household uses, ask whoever set it up.
+
+### Who can see my information?
+
+- **Inside OurHome**, it depends on your role. See [Who can see my things?](#who-can-see-my-things)
+- **Whoever runs the server** can, technically, look at the database directly, because it's on their computer. That includes everything stored in OurHome. Your password is stored scrambled, so it can't simply be read. Only use OurHome with a server run by someone you trust.
+
+### Should my OurHome password be the same as my other passwords?
+
+**No. Use a password you don't use anywhere else.** OurHome is run by a person, not a big company with a security team. If your OurHome password ever leaked, a unique password means nothing else of yours is at risk. A password manager makes this easy.
 
 ### Do I need to install anything?
 
@@ -59,7 +80,7 @@ Everyone in your household can see the shared pages, such as tasks, the shopping
 ### What's the difference between the Head of House and the server admin?
 
 - The **Head of House** runs your household inside OurHome: members, roles and settings.
-- The **server admin** runs the computer OurHome lives on. One server can host more than one household. The server admin can turn features on or off for a household. Being server admin doesn't give them access to your household's pages in OurHome.
+- The **server admin** runs the computer OurHome lives on. One server can host more than one household. The server admin can turn features on or off for a household. Being server admin doesn't give them access to your household's pages *in OurHome*. But because the server is theirs, they can technically see the stored data directly. See [Who can see my information?](#who-can-see-my-information)
 
 Often both are the same person.
 
