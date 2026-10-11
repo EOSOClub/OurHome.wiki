@@ -24,10 +24,6 @@ Before self-hosting OurHome, review the hardware, operating system, and containe
 
 ## Service stacks & memory footprint
 
-<!-- IMAGE PLACEHOLDER: requirements-hardware-footprint.png -->
-> 📷 **Image Placeholder: `requirements-hardware-footprint.png`**  
-> *Resource monitor graph comparing the RAM and CPU utilization of the Core web stack versus the full Paperless document processing pipeline.*
-
 OurHome separates functionality into modular Docker containers. You only allocate resources to the services your household chooses to run:
 
 ```mermaid
@@ -90,10 +86,6 @@ OurHome is built on your machine from base images that exist for both main kinds
 | **NAS OS (unRAID, TrueNAS SCALE)** | Untested | Needs a shell where you can run `deploy.sh`, or run the stacks by hand. |
 
 ### Required software dependencies
-
-<!-- IMAGE PLACEHOLDER: requirements-docker-engine-check.png -->
-> 📷 **Image Placeholder: `requirements-docker-engine-check.png`**  
-> *Terminal command output demonstrating version verification for Docker Engine, Docker Compose v2, and Git.*
 
 Before running the deployment script, verify the following tools are installed on your host system:
 

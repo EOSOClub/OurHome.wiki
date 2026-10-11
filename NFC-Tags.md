@@ -46,9 +46,7 @@ The app only runs out of room on an NTAG213 if a tag's id is very long (about 85
 
 If you know a tag's id, you can link it without the phone, under **Settings → NFC tags**. That card is on the website and in the app (**⋮ → Settings → NFC tags**), for the Head of House and Managers, while Inventory is on.
 
-<!-- IMAGE PLACEHOLDER: nfc-web-admin-tag-registry.png -->
-> 📷 **Image Placeholder: `nfc-web-admin-tag-registry.png`**  
-> *Web administration interface under Settings showing registered NFC tags, assigned labels, bound inventory items, and action modes.*
+![The NFC tags card in Settings: the form to map a tag, and the tags already mapped](images/nfc-web-admin-tag-registry.png)
 
 1. **Tag id**: the tag's id, for example the id Home Assistant reports, or one you choose like `pantry_coffee`.
 2. **Label**: a friendly name, e.g. `Coffee shelf`.

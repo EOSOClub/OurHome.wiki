@@ -95,10 +95,6 @@ In your copy of the `OurHomeApp` code:
 
 ## Checking it works
 
-<!-- IMAGE PLACEHOLDER: fcm-server-log-diagnostics.png -->
-> 📷 **Image Placeholder: `fcm-server-log-diagnostics.png`**  
-> *Docker container logs showing successful push dispatch messages and token cleanup notices.*
-
 1. Sign in to the Android app on a phone. The phone registers itself with your server.
 2. On the website, check that person's **Profile** page: the **Android app** card should say *Built for this server, with instant alerts.*
 3. From **another account**, assign them a task or send them a maintenance request. (Nobody is alerted about their own changes.)

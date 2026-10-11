@@ -17,9 +17,7 @@ The **Household members** page is the control room for your household. The Head 
 
 ## The Members screen
 
-<!-- IMAGE PLACEHOLDER: members-overview.png -->
-> 📷 **Image Placeholder: `members-overview.png`**  
-> *The Household Members page showing the household title, member roster cards with role badges, action buttons, and the Add Member card.*
+![The Members page: the household name, everyone's role, and the Add a member and Permissions cards](images/members-overview.png)
 
 Open your account menu (your emoji or initials, top right) and choose **Household members**.
 
@@ -72,9 +70,7 @@ flowchart TD
 
 ## Adding members & Temporary passwords
 
-<!-- IMAGE PLACEHOLDER: members-add-card.png -->
-> 📷 **Image Placeholder: `members-add-card.png`**  
-> *The Add a member card showing name, username, email, role, temporary password with Generate and Copy buttons.*
+![The Add a member form: name, username, email, role and a temporary password](images/members-add-card.png)
 
 ### Adding a new member
 1. On the **Add a member** card, tap **New member**.
@@ -111,9 +107,7 @@ If the **Head of House** is locked out, the person who runs the server can reset
 
 Only the **Head of House** sees the **Permissions** card. It sets what each role, or one particular person, can do on each page.
 
-<!-- IMAGE PLACEHOLDER: members-permissions-grid.png -->
-> 📷 **Image Placeholder: `members-permissions-grid.png`**  
-> *The Permissions editor card showing the target selector dropdown and the interactive matrix of pages and actions.*
+![The Permissions card: a grid of pages and what each role may add, edit, delete or approve](images/members-permissions-grid.png)
 
 ### How permissions work
 1. Scroll down to the **Permissions** card.

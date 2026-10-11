@@ -17,10 +17,6 @@ We welcome contributions to OurHome! Whether you are fixing a bug, adding a new 
 
 ## How to contribute
 
-<!-- IMAGE PLACEHOLDER: contributing-pr-workflow.png -->
-> 📷 **Image Placeholder: `contributing-pr-workflow.png`**  
-> *GitHub Pull Request workflow diagram showing branch creation, local test execution, and review.*
-
 ```mermaid
 flowchart LR
     Fork["1. Fork / Branch<br/>git checkout -b feature/xyz"] --> Code["2. Develop & Test<br/>npm run test<br/>npm run typecheck"]
@@ -104,6 +100,7 @@ The wiki is the one documentation hub for all three projects, and it's written f
 - Link pages as `[Text](Page-Name)`. The shared navigation is in `_Sidebar.md`, and `_Footer.md` is shown at the bottom of every page. A new page goes in **both** the sidebar and [Home](Home).
 - End each page with "**Next:** [page] · Back to [Home](Home)", following the sidebar order.
 - Give any page longer than a couple of screens an **On this page** list of its sections, just under the introduction.
+- **Screenshots** go in the `images/` folder and are linked as `![What the picture shows](images/name.png)`. Use the app's default (dark) look and a made-up demo household, **never real names, bills or addresses**. A picture still to be taken is marked with an `IMAGE PLACEHOLDER` comment giving its file name; replace the whole placeholder block when you add it.
 
 ## Development guides
 

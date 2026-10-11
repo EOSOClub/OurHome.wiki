@@ -18,9 +18,7 @@
 
 ## The Notifications screen
 
-<!-- IMAGE PLACEHOLDER: notifications-page-view.png -->
-> 📷 **Image Placeholder: `notifications-page-view.png`**  
-> *The Notifications page showing the Unread / Read / All filter pills, "Mark all read" button, and color-coded notification cards with relative timestamps.*
+![The Notifications page with Unread, Read and All filters and a Mark all read button](images/notifications-page-view.png)
 
 Tap the **🔔 bell** next to your emoji in the top corner. A red number on it shows how many unread notifications you have; it checks for new ones every minute.
 

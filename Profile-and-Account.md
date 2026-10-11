@@ -18,9 +18,7 @@ The **Profile** page is where you manage how you appear in OurHome. Pick your av
 
 ## The Profile screen
 
-<!-- IMAGE PLACEHOLDER: profile-overview.png -->
-> 📷 **Image Placeholder: `profile-overview.png`**  
-> *The Profile dashboard header showing the user's custom avatar, role badge, lifetime stat cards, and the About Me card.*
+![The top of the Profile page: stats and the About me card](images/profile-overview.png)
 
 Open your profile by tapping your emoji or initials in the top-right corner and choosing the first item (your name, with *Profile* under it).
 
@@ -36,9 +34,7 @@ Three cards at the top show your own activity. Tap one to go to that page.
 
 Make your profile recognizable to the rest of the household.
 
-<!-- IMAGE PLACEHOLDER: profile-about-me-card.png -->
-> 📷 **Image Placeholder: `profile-about-me-card.png`**  
-> *The About Me card showing the emoji picker with presets, color palette swatches, bio text area, and birthday selectors.*
+![The About me card: avatar emoji, colour, birthday and a short bio](images/profile-about-me-card.png)
 
 Fill in the **About me** card and tap **Save**. Everyone in your household can see it.
 
@@ -69,9 +65,7 @@ It's read-only: everyone changes their own details. There are no phone numbers o
 
 ## Account details & Security
 
-<!-- IMAGE PLACEHOLDER: profile-edit-security.png -->
-> 📷 **Image Placeholder: `profile-edit-security.png`**  
-> *The Account overview card alongside the Edit Profile form and Change Password card.*
+![The Account, Edit profile and Change password cards on the Profile page](images/profile-edit-security.png)
 
 ### 1. Account
 Shows your email, username, role (*Head of House*, *Manager*, *Member*, etc.), household name, and the date you joined (**Member since**).

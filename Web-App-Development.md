@@ -25,10 +25,6 @@ This guide covers setting up a local development environment for the OurHome web
 
 ## Step-by-step local setup
 
-<!-- IMAGE PLACEHOLDER: web-dev-terminal-setup.png -->
-> 📷 **Image Placeholder: `web-dev-terminal-setup.png`**  
-> *Terminal window showing local development server startup, Prisma schema sync, and Vitest test pass status.*
-
 ```mermaid
 flowchart TD
     Clone["1. Clone Repo & npm install"] --> Config["2. Setup settings.yml & .env"]
@@ -106,10 +102,6 @@ Open `http://localhost:3000` in your browser. On a fresh database you'll see the
 ---
 
 ## Database workflows with Prisma
-
-<!-- IMAGE PLACEHOLDER: web-dev-prisma-studio.png -->
-> 📷 **Image Placeholder: `web-dev-prisma-studio.png`**  
-> *Prisma Studio web interface displaying the Household and Task models on MongoDB.*
 
 ### Making schema modifications
 1. Open `prisma/schema/models.prisma` and edit your models or fields.

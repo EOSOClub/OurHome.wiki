@@ -21,10 +21,6 @@ OurHome is designed to run on your own computer or home server. You own the data
 
 ## Architecture & Docker network topology
 
-<!-- IMAGE PLACEHOLDER: self-hosting-docker-architecture.png -->
-> 📷 **Image Placeholder: `self-hosting-docker-architecture.png`**  
-> *Conceptual architectural diagram illustrating container relationships, the shared Docker network, and external tunnel access.*
-
 Rather than combining every service into a massive, fragile monolithic Docker Compose file, OurHome separates services into independent, self-contained stacks:
 
 ```mermaid

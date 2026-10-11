@@ -26,10 +26,6 @@ This page covers everything between Paperless and OurHome. Running Paperless its
 
 ## How it works
 
-<!-- IMAGE PLACEHOLDER: paperless-import-pipeline-diagram.png -->
-> 📷 **Image Placeholder: `paperless-import-pipeline-diagram.png`**  
-> *End-to-end flowchart showing email delivery into Proton Mail, Bridge decryption, Paperless OCR processing, and OurHomeWeb synchronization.*
-
 ```mermaid
 flowchart TD
     Biller["⚡ A bill arrives<br/>(email, photo or upload)"] --> Paperless["🧾 Paperless files it<br/>and reads the text"]
@@ -195,10 +191,6 @@ It's safe to run again: it finds what exists by name and only adds what's missin
 ## Checking what's imported
 
 Open **Settings → Paperless bill import**. It shows **Connected** (or **Last check failed**), when it last checked, what it imported, and anything it skipped and why, under **Skipped recently**. **Check now** runs a check straight away.
-
-<!-- IMAGE PLACEHOLDER: paperless-preview-terminal-output.png -->
-> 📷 **Image Placeholder: `paperless-preview-terminal-output.png`**  
-> *Terminal output from the paperless:preview script displaying detected tags, document amounts, and import actions.*
 
 If the connection is in the server's files, you can also preview what *would* be imported, without changing anything:
 

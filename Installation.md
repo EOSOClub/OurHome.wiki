@@ -31,10 +31,6 @@ The shared Docker network (`ourhome_net`) is created for you if it's missing.
 
 ## Step-by-step deployment
 
-<!-- IMAGE PLACEHOLDER: install-deploy-wizard-terminal.png -->
-> 📷 **Image Placeholder: `install-deploy-wizard-terminal.png`**  
-> *The interactive terminal deployment wizard showing the section progress bar, question prompts, and default options.*
-
 ### Step 1: Clone the repository
 Clone the repository to your server and initialize the private `docker/` directory from the template:
 
@@ -105,9 +101,7 @@ The first build takes a few minutes; the first Android build about 10 more.
 
 When you open OurHome for the first time, with an empty database, every page leads to the setup page.
 
-<!-- IMAGE PLACEHOLDER: install-setup-wizard-admin.png -->
-> 📷 **Image Placeholder: `install-setup-wizard-admin.png`**  
-> *The initial setup wizard in the browser showing fields for Household Name, Head of House username, and master password.*
+![The first-run setup page: household name, admin username, email and password](images/install-setup-wizard-admin.png)
 
 ### 1. Create the Head of House (Admin)
 Open `http://localhost:3000` (on the server) or `http://<server-ip>:3000` (from any device on your home network):
@@ -121,9 +115,7 @@ Next, **Add your household** (optional):
 * They must choose their own password the first time they sign in.
 * Tap **Finish** when done, or **Skip for now** and add people later from **Household members** (see [Members & Roles](Members-and-Roles)).
 
-<!-- IMAGE PLACEHOLDER: install-setup-wizard-security.png -->
-> 📷 **Image Placeholder: `install-setup-wizard-security.png`**  
-> *Security configuration modal at the conclusion of setup, offering a choice between Home network and HTTPS vs. HTTPS only.*
+![The Secure your home window: Home network and HTTPS, or HTTPS only](images/install-setup-wizard-security.png)
 
 ### 3. Choose your network exposure mode
 After **Finish**, OurHome asks once (**Secure your home**) how the site may be reached:

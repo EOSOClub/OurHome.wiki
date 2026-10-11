@@ -21,9 +21,7 @@ The **Bills** page (titled **Bills & expenses**) keeps your household finances c
 
 ## The Bills screen
 
-<!-- IMAGE PLACEHOLDER: bills-overview.png -->
-> 📷 **Image Placeholder: `bills-overview.png`**  
-> *The Bills overview dashboard showing the 4 stat cards, search and category filters, Overdue alert section, and upcoming bill list.*
+![The Bills page: totals at the top, an overdue bill, and upcoming bills with Mark paid buttons](images/bills-overview.png)
 
 ### Summary stat cards
 Under the title you'll see how many bills are unpaid and the total outstanding. Four cards then give an instant snapshot for the home:
@@ -52,9 +50,7 @@ Each bill shows its name, due date, category, who's responsible, the amount and 
 
 *If you have permission to add bills:* Tap **+ New bill** at the top right of the page, fill in the form and tap **Save**. Only **Name** and **Amount** are required.
 
-<!-- IMAGE PLACEHOLDER: bill-create-modal.png -->
-> 📷 **Image Placeholder: `bill-create-modal.png`**  
-> *The New Bill modal showing fields for title, amount, due date, category, assignee, AutoPay toggle, and recurrence rules.*
+![The New bill form: name, amount, due date, category, who's responsible, repeats, auto-pay and notes](images/bill-create-modal.png)
 
 | Field | Description | Example |
 | --- | --- | --- |
@@ -76,9 +72,7 @@ Each bill shows its name, due date, category, who's responsible, the amount and 
 
 When a bill is paid, tap **Mark paid** on the bill in the list, or open the bill and tap **Record payment**. Recording a payment needs permission to **add** bills.
 
-<!-- IMAGE PLACEHOLDER: bill-payment-modal.png -->
-> 📷 **Image Placeholder: `bill-payment-modal.png`**  
-> *The Record Payment dialog showing amount paid, card fee, date and note.*
+![The Record payment form: amount paid, card fee, date and note](images/bill-payment-modal.png)
 
 ### 1. Paying in full
 The **Amount paid** box is filled in with what's left to pay. Change the **Date** if it was paid earlier, add a **Note** if you like, and tap **Save**.
@@ -124,9 +118,7 @@ Once a recurring bill passes its **Ends on** date, the next payment works like a
 
 Clicking on any bill opens its complete ledger and metadata.
 
-<!-- IMAGE PLACEHOLDER: bill-detail-page.png -->
-> 📷 **Image Placeholder: `bill-detail-page.png`**  
-> *The Bill Detail view displaying account numbers, invoice reference, payment history ledger, and external document links.*
+![A bill's own page: amount, progress, details such as account and invoice number, and its payments](images/bill-detail-page.png)
 
 The detail page shows:
 - **The amount and status**, with a progress bar: *Paid $X of $Y*, any fees, and what's remaining (or **Settled**).

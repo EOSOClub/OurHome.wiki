@@ -22,9 +22,7 @@ Turning whole features on or off (Bills, Requests and so on) isn't done here: th
 
 ## The Settings screen
 
-<!-- IMAGE PLACEHOLDER: settings-overview.png -->
-> 📷 **Image Placeholder: `settings-overview.png`**  
-> *The Settings dashboard displaying the Points & Timezone card, Categories card, Paperless card, Home Assistant card, and NFC card.*
+![The top of the Settings page, with the Task points and Rooms & floors cards](images/settings-overview.png)
 
 Open your account menu (your emoji or initials, top right) and choose **Settings**.
 
@@ -39,9 +37,7 @@ Some cards only appear when they're useful: **Rooms & floors** while your househ
 
 The **Task points** card (Head of House only) sets the rhythm of your household. Change the values and tap **Save**.
 
-<!-- IMAGE PLACEHOLDER: settings-points-timezone.png -->
-> 📷 **Image Placeholder: `settings-points-timezone.png`**  
-> *The Task points card showing minutes per point, time zone and week start.*
+![The Task points card: minutes per point, time zone and the day weeks start on](images/settings-points-timezone.png)
 
 ### 1. Minutes per point
 How many minutes of work earn one point.
@@ -61,9 +57,7 @@ The day your weekly points (and the leaderboard on the Home screen) start again.
 
 ## Categories & Colors
 
-<!-- IMAGE PLACEHOLDER: settings-categories-card.png -->
-> 📷 **Image Placeholder: `settings-categories-card.png`**  
-> *The Categories card showing category pills with color swatches, item counts, and the creation form.*
+![The Categories card, with categories for tasks, shopping and inventory](images/settings-categories-card.png)
 
 Categories help you organize tasks, inventory, and shopping items into coloured groups (such as *Pantry*, *Cleaning*, *Automotive*, or *Yard Work*). They're listed under **Tasks**, **Shopping**, **Inventory** and **General**.
 
@@ -80,9 +74,7 @@ Inventory categories can also be added from the Inventory page itself (**Manage 
 
 Connect OurHome to your existing home automation and self-hosted tools.
 
-<!-- IMAGE PLACEHOLDER: settings-integrations-nfc.png -->
-> 📷 **Image Placeholder: `settings-integrations-nfc.png`**  
-> *The Home Assistant card with token generator and the registered NFC Tags list table.*
+![The Home Assistant connection card with one token, and the NFC tags card with three mapped tags](images/settings-integrations-nfc.png)
 
 ### 1. Home Assistant connection
 - Type a name (e.g. *Home Assistant (LAN)*) and tap **Create token**.

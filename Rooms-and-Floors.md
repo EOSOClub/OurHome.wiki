@@ -23,9 +23,7 @@ Rooms and floors are managed under **Settings → Rooms & floors** by the Head o
 
 Until you add at least one room or floor, the **Location** and **Kept in** boxes and the **By room** views don't appear anywhere.
 
-<!-- IMAGE PLACEHOLDER: rooms-settings-card.png -->
-> 📷 **Image Placeholder: `rooms-settings-card.png`**  
-> *Settings card displaying configured floors, nested rooms, up/down reorder buttons, and action buttons.*
+![The Rooms & floors card: two floors with their rooms, and buttons to reorder, edit or remove them](images/rooms-settings-card.png)
 
 ### 1. Floors (optional)
 If your home has multiple storeys, levels, or distinct areas (like *Upstairs*, *Downstairs*, *Basement*, or *Outdoors*):
@@ -42,9 +40,7 @@ Add every space where chores happen or items are stored (e.g. *Kitchen*, *Living
 
 Rooms that aren't on a floor are listed together under **Not on a floor**.
 
-<!-- IMAGE PLACEHOLDER: room-edit-modal.png -->
-> 📷 **Image Placeholder: `room-edit-modal.png`**  
-> *The room creation and edit dialog, displaying the name field and the floor selector dropdown.*
+![The Edit room window: the room's name and its floor](images/room-edit-modal.png)
 
 ---
 
@@ -77,9 +73,7 @@ You can reorganize or remove rooms and floors at any time without fear of deleti
 
 Setting up your rooms unlocks organized views across the entire platform.
 
-<!-- IMAGE PLACEHOLDER: rooms-grouped-view.png -->
-> 📷 **Image Placeholder: `rooms-grouped-view.png`**  
-> *Side-by-side or tabbed view showing Tasks and Inventory grouped "By room", indented under floor headers.*
+![Tasks sorted By room, grouped under floor and room headings](images/rooms-grouped-view.png)
 
 ### 1. In Tasks & Chores
 - **Set task location:** When creating or editing a task, pick a room or whole floor in the **Location** field.

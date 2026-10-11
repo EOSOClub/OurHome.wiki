@@ -20,10 +20,6 @@ OurHome keeps its settings in two files in the main OurHome folder: everything t
 
 ## File layout & separation of concerns
 
-<!-- IMAGE PLACEHOLDER: config-settings-file-layout.png -->
-> 📷 **Image Placeholder: `config-settings-file-layout.png`**  
-> *Diagram displaying the file layout: settings.yml holding non-sensitive options and .env holding secrets and passwords.*
-
 By keeping secrets only in `.env` and everything else in `settings.yml`:
 - You can show someone your `settings.yml` when asking for help without giving away any passwords. (`.env` is plain text, not encrypted, so keep it private: on Linux it can stay readable only by you, `chmod 600`.)
 - Local development (`npm run dev`) and the Docker deploy use the same two files. The `dev:` section of `settings.yml` and the `DEV_` entries in `.env` only apply to `npm run dev`.

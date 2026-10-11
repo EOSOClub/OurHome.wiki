@@ -22,10 +22,6 @@ OurHomeApp is the native Android companion for OurHome, developed with Kotlin an
 
 ## Local environment setup
 
-<!-- IMAGE PLACEHOLDER: android-dev-studio-overview.png -->
-> 📷 **Image Placeholder: `android-dev-studio-overview.png`**  
-> *Android Studio IDE showing project structure, Jetpack Compose preview, and device logcat output.*
-
 ### Prerequisites
 1. **Android Studio**: Install the latest stable version of Android Studio (includes JDK 17 and the Android SDK).
 2. **Physical test device**: Recommended for testing NFC tag interactions (the Android Emulator cannot read or write physical NFC stickers).
@@ -128,10 +124,6 @@ Unit tests live in `OurHomeApp/src/test/` (`data`, `nfc`, `ui`).
 ---
 
 ## Building, running & testing
-
-<!-- IMAGE PLACEHOLDER: android-dev-compose-preview.png -->
-> 📷 **Image Placeholder: `android-dev-compose-preview.png`**  
-> *Jetpack Compose interactive UI preview showing the task list card and Material 3 bottom navigation.*
 
 ### Building from the command line
 You can compile and test the app using the Gradle wrapper without opening Android Studio:

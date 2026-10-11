@@ -43,10 +43,6 @@ flowchart LR
 
 ## Step-by-step setup
 
-<!-- IMAGE PLACEHOLDER: proton-bridge-terminal-init.png -->
-> 📷 **Image Placeholder: `proton-bridge-terminal-init.png`**  
-> *Interactive terminal session showing the protonmail-bridge init command, login prompt, and generated IMAP credentials.*
-
 ### 1. Build and initialize the Bridge
 Navigate to the `proton-bridge` directory in `OurHomeServices`:
 ```bash

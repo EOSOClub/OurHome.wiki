@@ -21,9 +21,7 @@ The **Inventory** page tracks everyday household essentials, from pantry staples
 
 ## The Inventory screen
 
-<!-- IMAGE PLACEHOLDER: inventory-overview.png -->
-> 📷 **Image Placeholder: `inventory-overview.png`**  
-> *Overview of the Inventory dashboard showing item rows, category pills, stock steppers, low-stock warning badges, and the search/filter bar.*
+![The Inventory page: the add bar, filters, and items grouped by category with their stock](images/inventory-overview.png)
 
 At the top of the page you'll find a quick summary (for example **24 items · 3 low**), quick-add tools, and filtering options:
 
@@ -41,9 +39,7 @@ Each item shows its count and unit (for example *4 rolls*), its **Low at** level
 
 Updating stock is designed to be frictionless for everyone in the household.
 
-<!-- IMAGE PLACEHOLDER: inventory-adjusters.png -->
-> 📷 **Image Placeholder: `inventory-adjusters.png`**  
-> *Close-up of an inventory row highlighting the quick ± steppers, custom amount input box, and low-stock badge.*
+![Inventory rows with − and + buttons, an amount box, and a Low badge on an item running low](images/inventory-adjusters.png)
 
 ### 1. Quick steppers (±1)
 Tap the round **−** and **+** buttons on the left of any item to adjust its count by 1.
@@ -67,9 +63,7 @@ On a phone, this box sits on its own line under the item.
 
 *If you have permission to add items:* Use the **Add an item…** bar at the top of the page.
 
-<!-- IMAGE PLACEHOLDER: inventory-add-item.png -->
-> 📷 **Image Placeholder: `inventory-add-item.png`**  
-> *The Quick Add bar expanded with "More options", displaying fields for units, thresholds, categories, and room locations.*
+![The add-item bar with More options open: unit, low at, restock every, category and where it's kept](images/inventory-add-item.png)
 
 ### Quick add
 Type the item name, enter the starting count (it starts at 0), and tap **+** (or press Enter).
@@ -116,9 +110,7 @@ When an item's count drops to or below its **Low at** number (and that number is
 
 The notification goes away by itself once the item is restocked above its **Low at** number.
 
-<!-- IMAGE PLACEHOLDER: inventory-shopping-handoff.png -->
-> 📷 **Image Placeholder: `inventory-shopping-handoff.png`**  
-> *Low-stock item showing the shopping cart button, and the dialog choosing which shopping list to send it to.*
+![Choosing which shopping list a low item goes on](images/inventory-shopping-handoff.png)
 
 ### Adding to a shopping list
 Tap the **cart icon** next to any low item:

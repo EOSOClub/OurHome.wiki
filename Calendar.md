@@ -21,9 +21,7 @@ This week's events also show under **Coming up** on your [Home screen](Getting-S
 
 ## The Calendar screen
 
-<!-- IMAGE PLACEHOLDER: calendar-month-view.png -->
-> 📷 **Image Placeholder: `calendar-month-view.png`**  
-> *The Calendar month view showing date cells, today highlight, event chips with start times, recurring event indicators, and the "+X more" popover button.*
+![The Calendar in month view, with events on their days](images/calendar-month-view.png)
 
 ### View selector & navigation
 At the top of the calendar, you can navigate across time and toggle views:
@@ -39,9 +37,7 @@ Today's date is highlighted.
 
 ## Calendar views
 
-<!-- IMAGE PLACEHOLDER: calendar-week-agenda-views.png -->
-> 📷 **Image Placeholder: `calendar-week-agenda-views.png`**  
-> *Side-by-side comparison of the responsive 7-column Week view and the chronological grouped Agenda view.*
+![The Calendar's Week view (left) and Agenda view (right)](images/calendar-week-agenda-views.png)
 
 ### 1. Month view
 The classic view of the whole month, starting each week on Sunday. Each day shows up to three events, with their start time (all-day events have no time). If a day has more, a **+X more** button opens a list of all that day's events.
@@ -58,9 +54,7 @@ A day-by-day list of every event in the month you're viewing, in time order. Han
 
 *If you have permission to add events:* Tap **New event** in the header (it starts on today), or click a day in Month or Week view. Fill in the form and tap **Save**. Only the **Title** and start date are required.
 
-<!-- IMAGE PLACEHOLDER: calendar-event-modal.png -->
-> 📷 **Image Placeholder: `calendar-event-modal.png`**  
-> *The Event creation dialog displaying fields for title, all-day toggle, start/end dates and times, location, attendees checklist, and recurrence selector.*
+![The New event form: title, all day, start and end, location, repeats, attendees and notes](images/calendar-event-modal.png)
 
 | Field | Purpose | Example |
 | --- | --- | --- |

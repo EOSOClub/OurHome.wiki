@@ -32,10 +32,6 @@ This page is for developers. It describes how the OurHome web app is built: its 
 
 Every request entering OurHome follows a strict four-layer pipeline:
 
-<!-- IMAGE PLACEHOLDER: architecture-pipeline.png -->
-> 📷 **Image Placeholder: `architecture-pipeline.png`**  
-> *Layering diagram illustrating the flow from client HTTP request through withAuth wrapper and domain services down to Prisma and MongoDB.*
-
 ```mermaid
 sequenceDiagram
     autonumber

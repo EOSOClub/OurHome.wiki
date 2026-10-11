@@ -24,10 +24,6 @@ MongoDB is the database where OurHome keeps everything: members, tasks, bills, t
 
 ## Why a replica set is mandatory
 
-<!-- IMAGE PLACEHOLDER: mongo-service-architecture.png -->
-> 📷 **Image Placeholder: `mongo-service-architecture.png`**  
-> *Container architecture showing the mongo and mongo-init containers joining ourhome_net with volume persistence.*
-
 OurHome often has to change several things at once, and either all of them must be saved or none of them. Databases call this a **transaction**. For example:
 * **Task completions**: Updating chore completion logs, rolling over cycle turn lists, and updating next due dates in a single atomic step.
 * **Bill payments**: Recording payment transactions, updating remaining balances, and scheduling next recurrence dates.

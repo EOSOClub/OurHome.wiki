@@ -15,9 +15,7 @@ The **Requests** page is the household request desk. Anyone in the family can as
 
 ## The Requests screen
 
-<!-- IMAGE PLACEHOLDER: requests-overview.png -->
-> 📷 **Image Placeholder: `requests-overview.png`**  
-> *The Requests dashboard showing the New Request card at the top, followed by Maintenance grouped by status, and Media grouped by Movies and TV Shows.*
+![The Requests page: the New request card, then maintenance requests by status](images/requests-overview.png)
 
 Every request is visible to the entire household. It keeps asks transparent and avoids duplicate requests.
 
@@ -33,9 +31,7 @@ Requests waiting on **you** are lightly highlighted. The **Requests** menu item 
 
 Maintenance requests allow you to delegate household tasks or repairs to a specific person in the home.
 
-<!-- IMAGE PLACEHOLDER: request-maintenance-accept.png -->
-> 📷 **Image Placeholder: `request-maintenance-accept.png`**  
-> *A maintenance request card showing the title, details, requester name, and the "Accept" dialog where the assignee commits to a completion date.*
+![The Accept request window, asking when you'll have it done](images/request-maintenance-accept.png)
 
 ### The Maintenance lifecycle
 
@@ -60,9 +56,7 @@ Only the person asked can accept it, change the date or mark it done.
 
 Media requests let household members ask for a movie or show to be added to the household's collection, for example a home media server like Plex or Jellyfin. OurHome only keeps the list: it doesn't download or add anything itself.
 
-<!-- IMAGE PLACEHOLDER: request-media-list.png -->
-> 📷 **Image Placeholder: `request-media-list.png`**  
-> *Media requests section displaying movie and TV show cards with release years, season tags, requester avatars, and the checkmark "Mark added" button.*
+![Media requests: movies and TV shows, with Mark as added buttons](images/request-media-list.png)
 
 ### 1. Movie requests
 - Enter the **Name** and **Release year** (e.g. *Inception*, *2010*).
@@ -80,9 +74,7 @@ Anyone in the household with the **Approve** permission (the Head of House and M
 
 ## Submitting and editing requests
 
-<!-- IMAGE PLACEHOLDER: request-create-form.png -->
-> 📷 **Image Placeholder: `request-create-form.png`**  
-> *The New Request form card showing the category toggle (Media vs Maintenance), title input, assignee selector, and season fields.*
+![The New request form, filled in for a TV show request with an optional season](images/request-create-form.png)
 
 ### Making a request
 *If you have permission to make requests:*
