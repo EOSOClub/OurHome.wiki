@@ -76,7 +76,7 @@ For admins and anyone managing members.
 Running OurHome on your own computer or home server. Set things up in this order: the services first, then the web app.
 
 - [Self-hosting Overview](Self-hosting-Overview): what runs where, and in what order
-- [System requirements](Self-hosting-Overview#system-requirements): what you need before you start, and what's optional
+- [Requirements](Requirements): what you need before you start, and what's optional
 
 ### 🧰 Services
 
@@ -98,7 +98,7 @@ Running OurHome on your own computer or home server. Set things up in this order
 - [Home Assistant](Home-Assistant): show your stock levels on a Home Assistant dashboard
 - [NFC Tags](NFC-Tags): stickers you tap with your phone to update stock
 - [Instant Phone Alerts](Push-Notifications): turning on instant alerts for the Android app
-- [Email](Configuration#3-outbound-email-smtp-contact-bug_report): password-reset emails, reminder emails, bug report copies and the contact form
+- [Email](Email): password-reset emails, reminder emails, bug report copies and the contact form
 
 ---
 

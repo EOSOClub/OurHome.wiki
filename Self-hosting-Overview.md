@@ -88,7 +88,7 @@ If you'd rather run the services yourself:
 
 ### Rough hardware guide
 These are estimates, not tested minimums.
-* **CPU**: a 64-bit dual-core machine (a small PC, NAS, or Raspberry Pi 4/5).
+* **CPU**: a 64-bit dual-core machine (a small PC, NAS, or Raspberry Pi 5; not a Pi 4, see [Requirements](Requirements)).
 * **RAM**: about 2 GB for OurHome + MongoDB; 4 to 8 GB if you also run Paperless (reading scanned documents is demanding) or build the Android app.
 * **Disk**: around 10 GB for OurHome and the database, plus about 3 GB more the first time the Android app is built (it downloads Android's build tools; the first build takes around 10 minutes), plus room for your Paperless documents.
 
@@ -141,4 +141,4 @@ Because OurHome is split into clean microservices, backups are simple and reliab
 
 ---
 
-**Next:** [MongoDB](MongoDB) · Back to [Home](Home)
+**Next:** [Requirements](Requirements) · Back to [Home](Home)
