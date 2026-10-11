@@ -1,0 +1,84 @@
+# ❓ Frequently Asked Questions
+
+Quick answers to common questions. Something not working? See [Troubleshooting](Troubleshooting) instead.
+
+---
+
+## About OurHome
+
+### What is OurHome?
+
+A shared place for running your home. Your household uses it to keep track of chores, the shopping list, what's in the cupboards, bills, a shared calendar and requests, all in one place everyone can see.
+
+### Who runs it? Is my information sent to a company?
+
+No. OurHome is **self-hosted**: someone in or close to your household runs it on their own computer or server. Your household's information stays there. It isn't stored by an outside company.
+
+### Do I need to install anything?
+
+No. OurHome works in any web browser on a phone, tablet or computer. Just open the address you were given.
+
+If you have an **Android** phone, you can also install the [Android app](Android-App). It adds tapping NFC tags to update stock, and instant alerts on your phone.
+
+### Is there an iPhone app?
+
+Not at the moment. iPhone users can use OurHome in their web browser (for example Safari). Everything except NFC tag scanning and instant phone alerts works there.
+
+### Can I use it when I'm away from home?
+
+It depends on how your household set it up. Some households can only reach OurHome on the home Wi-Fi, and others can reach it from anywhere. Ask whoever set it up.
+
+---
+
+## Your account
+
+### How do I get an account?
+
+Your **Head of House** creates it and gives you a username and temporary password. See [Getting Started](Getting-Started).
+
+### How do I change my password, name or emoji?
+
+Tap your emoji or initials in the top-right corner, then open your **Profile**.
+
+### Why should I add my email address?
+
+So you can reset your password yourself if you forget it. Your household may also send some reminders by email.
+
+---
+
+## Roles and permissions
+
+### Why can't I do something someone else can?
+
+Everyone has a **role** (Head of House, Manager, Member, Teen, Child or Guest), and each role can do different things. The Head of House can also give or take away permissions for one person. See [Members & Roles](Members-and-Roles).
+
+### Who can see my things?
+
+Everyone in your household can see the shared pages, such as tasks, the shopping list and the calendar. That's the point: it's one shared view of the house. *Changing* things depends on each person's role.
+
+### What's the difference between the Head of House and the server admin?
+
+- The **Head of House** runs your household inside OurHome: members, roles and settings.
+- The **server admin** runs the computer OurHome lives on. One server can host more than one household. The server admin can turn features on or off for a household. Being server admin doesn't give them access to your household's pages in OurHome.
+
+Often both are the same person.
+
+---
+
+## Using OurHome
+
+### What are points?
+
+Tasks are worth **points**, based on how long they take. Do the task and you earn its points. Your weekly total and how you rank in the house show on your Home screen, with more detail on the **Points** page. It's a friendly way to see who's pitching in.
+
+### Why don't I see Bills, Inventory or another page?
+
+Your household may have that feature turned off, or your role may not include it. See [Troubleshooting](Troubleshooting#a-page-is-missing-from-my-menu).
+
+### Something's wrong. Who do I tell?
+
+Use **Report a bug** in your account menu. It goes to your Head of House. [More on reporting bugs](Getting-Started#something-not-working).
+
+---
+
+**See also:** [Troubleshooting](Troubleshooting) · [Getting Started](Getting-Started) · Back to [Home](Home)
