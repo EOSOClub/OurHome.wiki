@@ -131,6 +131,13 @@ Notifications show under the 🔔 bell, and on your phone if you use the [Androi
 
 To change a task, tap the **pencil**. To delete it, tap the **bin**. Deleting also removes its checklist and history, so you'll be asked to confirm.
 
+### Putting a task away for a while
+
+Not needed right now, but don't want to lose it? For example, *Clean the pool* over winter. Tap the **archive box** on the task instead of deleting it.
+
+- An archived task disappears from the list and stops repeating. Its checklist and history are kept.
+- To find it again, set **Status** to **Archived**. Then tap the **restore** button on the task to bring it back.
+
 ---
 
 ## Who can do what
