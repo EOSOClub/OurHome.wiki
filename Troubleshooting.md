@@ -15,6 +15,14 @@ Something not behaving? Start here. These are the common fixes that solve most p
 - Passwords are case-sensitive. Check Caps Lock.
 - Still stuck? Use **Forgot password?** on the sign-in page, or ask your **Head of House** to reset your password.
 
+### Too many tries
+
+After a few wrong passwords in quick succession, OurHome stops accepting sign-ins from your device for a short while (about 3 tries per 10 seconds). Wait a minute, then try again carefully.
+
+### "HTTPS only"
+
+Your household's server only allows signing in over a secure connection. If the page shows **Open the secure address**, tap it. Otherwise ask whoever runs the server for the secure (`https://`) address. They can change this setting under **Server → Security**.
+
 ### "Forgot password?" didn't send me an email
 
 Password reset emails only work if:
@@ -34,7 +42,7 @@ Your account isn't part of a household yet. Ask your Head of House to add you fr
 
 ### "Household turned off"
 
-The person who runs the OurHome server has switched your household off. Nothing has been deleted. Ask your Head of House to contact them.
+The person who runs the OurHome server has switched your household off. Switching it off deletes nothing. Ask them (or your Head of House) to turn it back on.
 
 ---
 
@@ -54,7 +62,7 @@ The person who runs the OurHome server has switched your household off. Nothing 
 
 This is usually on purpose. Either:
 
-- the person who runs your OurHome server has turned that **feature off** for your household (Points also disappears when Tasks is off), or
+- the person who runs your OurHome server has turned that **feature off** for your household (Points can be turned off on its own, and also disappears when Tasks is off), or
 - it's an admin page: **Household members** only shows for the Head of House and Managers, and **Server** only for the person who runs the server.
 
 Your role never hides Tasks, Calendar, Shopping, Inventory, Bills or Requests; it only limits what you can change on them.
@@ -67,7 +75,7 @@ What you can do on each page depends on your **role**. For example, you may be a
 
 ### I ticked off a task by mistake
 
-You can **undo** a completed task yourself for **10 minutes** afterwards. After that, ask your Head of House, who can undo it at any time.
+You can **undo** a completed task yourself for **10 minutes** afterwards. After that, ask your Head of House, who can undo it later, as long as nothing else has happened to the task since. If something has, they can void the points on the **Points** page instead. See [Ticking off a task](Tasks-and-Chores#ticking-off-a-task).
 
 ### Something I or someone else changed isn't showing
 
@@ -88,7 +96,8 @@ The Settings page is only for the **Head of House** and **Managers**. Everyone e
 ### I'm not getting notifications
 
 - Notifications appear under the **bell** 🔔 at the top of the page. Check there first.
-- You're only told about things that involve **you**: tasks assigned to you, bills you're responsible for, and so on. You won't hear about everything in the house.
+- You're told about things that involve **you**: tasks assigned to you, bills you're responsible for, and so on. You're also told about things you look after: if your role lets you edit everyone's bills or stock (by default the Head of House, Managers and Members), you hear about every bill coming due and everything running low.
+- Getting **too many**? Ask your Head of House: what you're allowed to edit on each page decides which reminders reach you.
 - For alerts **on your phone**, you need the [Android app](Android-App). Without extra setup it checks for new notifications about once an hour; for **instant** alerts, whoever runs your server needs to turn on push alerts. See [Phone Notifications](Phone-Notifications).
 - A feature your household doesn't use (for example Bills) sends no notifications, and its old ones disappear from the bell.
 

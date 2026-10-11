@@ -11,7 +11,7 @@ New to OurHome? This page walks you through your first few minutes: signing in, 
 
 1. Open the OurHome address you were given in your web browser. It works on phones, tablets and computers.
 2. Type your **username** and **temporary password**, then sign in.
-3. OurHome will ask you to **choose your own password** straight away.
+3. OurHome will ask you to **choose your own password** straight away: type the **Temporary password** once more, then your new one (at least 8 characters).
 
 > [!IMPORTANT]
 > **Use a new password that you don't use anywhere else.** OurHome runs on a computer looked after by someone in or near your household, not a big company. A unique password keeps your other accounts safe whatever happens. [Why?](FAQ#should-my-ourhome-password-be-the-same-as-my-other-passwords)
@@ -27,14 +27,16 @@ That's it, you're in.
 ### The menu
 
 - **On a computer**, the pages are listed along the top of the screen.
-- **On a phone**, four pages sit in a bar along the bottom (usually Home, Tasks, Shop and Stock). Tap **More** to see the rest, including Points and Activity.
+- **On a phone**, four pages sit in a bar along the bottom (usually Home, Tasks, **Shop** and **Stock**, the short names for Shopping and Inventory). Tap **More** to see the rest, including Points and Activity.
+
+<img src="images/home-phone.png" alt="OurHome on a phone, with the Home, Tasks, Shop, Stock and More bar along the bottom" width="300">
 
 | Page | What it's for |
 | --- | --- |
 | 🏠 **Home** | Your day at a glance (see below) |
 | ✅ **Tasks** | Chores and jobs around the house |
 | 📅 **Calendar** | Everything with a date on it |
-| 🛒 **Shopping** | The shared shopping list |
+| 🛒 **Shopping** (*Shop* on phones) | The shared shopping list |
 | 📦 **Inventory** (*Stock* on phones) | What's in the house and what's running low |
 | 💸 **Bills** | Bills coming up and what's been paid |
 | 📨 **Requests** | Ask for a movie or show, or report something that needs fixing |
@@ -44,7 +46,11 @@ That's it, you're in.
 
 ### Your account menu
 
-Tap your **emoji or initials** in the top-right corner to open your account menu. From here you can:
+Tap your **emoji or initials** in the top-right corner to open your account menu.
+
+![The account menu: Profile, Activity, Points, Household members, Settings, Server, theme, Report a bug and Sign out](images/home-account-menu.png)
+
+From here you can:
 
 - Open your **Profile**: change your name, emoji, colour, birthday, email and password
 - See **Activity** (what's been happening around the house) and **Points**
@@ -65,12 +71,14 @@ The **bell** 🔔 next to your emoji shows your notifications: tasks that are yo
 
 Home is the first thing you see after signing in. It shows what matters to **you** today.
 
+![The Home screen: shortcut buttons, Needs you, This week's points, Around the house and Coming up](images/home-dashboard.png)
+
 At the top you'll see a greeting, how many tasks the house has ticked off today, and shortcut buttons such as **New task**, **Add item**, **Log payment**, **New event** and **New request**. You only see the buttons for things your role lets you add.
 
-- **Needs you:** your tasks due today (and any that are overdue), requests waiting on you, tasks that anyone can pick up (**Open to anyone**), and your tasks **Later this week**. If you see **"You're all caught up"**, there's nothing waiting on you.
-- **Coming up:** this week's calendar events and unpaid bills, soonest first (up to 8).
+- **Needs you:** your tasks due today (and any that are overdue), requests waiting on you, tasks that anyone can pick up (**Open to anyone**), and your tasks **Later this week** (the next 7 days). If you see **"You're all caught up"**, there's nothing waiting on you.
+- **Coming up:** calendar events in the next 7 days and unpaid bills (the soonest due, overdue ones included), soonest first, up to 8 in all.
 - **This week:** your points so far this week, how you rank in the house, and the leaderboard.
-- **Around the house:** quick counts of overdue tasks, low stock, things to buy, and bills due in the next 7 days. Tap any of them to jump to that page.
+- **Around the house:** quick counts of overdue tasks, low stock, things to buy, and bills that are overdue or due in the next 7 days. Tap any of them to jump to that page.
 
 Cards for features your household doesn't use are hidden.
 
@@ -97,8 +105,8 @@ What you can see and change depends on your **role** in the household. You'll se
 | **Head of House** | Can do everything, and decides what everyone else can do. There is only one. |
 | **Manager** | Like a Member, plus: manages the members below them, looks after settings, and marks movie/TV requests as added |
 | **Member** | Can add, change and delete things on Calendar, Shopping, Inventory and Bills, and tick off tasks |
-| **Teen** | Can add things to Calendar, Shopping and Inventory, and change or delete only what they added themselves |
-| **Child** | Can tick off their tasks and add to the shopping list |
+| **Teen** | Can tick off tasks, add things to Calendar, Shopping and Inventory, and change or delete only what they added themselves. Can't make or rename shopping lists |
+| **Child** | Can tick off tasks and add to the shopping list |
 | **Guest** | Someone from outside the household, for example a cleaner or a babysitter. Can tick off tasks given to them, and nothing else |
 
 Everyone can send a [request](Requests) and report a bug. **Out of the box, only the Head of House can create and edit tasks**; everyone else ticks them off.
@@ -120,10 +128,10 @@ Your report goes to your **Head of House**. It shows up in their notifications, 
 
 ## Keyboard shortcuts (computers)
 
-Press **?** anywhere in OurHome to see the list of shortcuts. They don't work while you're typing in a box.
+Press **?** anywhere in OurHome to see the list of shortcuts. They don't work while you're typing in a box or while a window is open.
 
 - **g** then a letter jumps to a page: **d** Home, **t** Tasks, **s** Shopping, **i** Inventory, **b** Bills, **c** Calendar, **r** Requests, **p** Points, **a** Activity, **n** Notifications.
-- **Ctrl + K** (**⌘ + K** on a Mac) opens a search box: type a page name or an action like "new task" and press Enter.
+- **Ctrl + K** (**⌘ + K** on a Mac) opens a search box, even while you're typing: type a page name or an action like "new task" and press Enter to go to that page.
 
 ---
 

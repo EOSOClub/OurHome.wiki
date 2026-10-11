@@ -11,6 +11,8 @@ The **Tasks** page is the household's to-do list: one-off jobs, chores that repe
 
 Open **Tasks** from the menu. The page is called **Tasks & Chores**, and the top shows how many tasks are active and completed. You'll see every active task, with the soonest-due first (tasks with no due date go last). Finished tasks are tucked away in a **Completed** section at the bottom: tap it to open it.
 
+![The Tasks & Chores page: search, filters and sort along the top, then the tasks soonest due first](images/tasks-overview.png)
+
 Use the bar at the top to narrow things down:
 
 | Control | What it does |
@@ -42,12 +44,12 @@ Each task shows:
 - Its **notes**, if it has any
 - **When it's due**: for example *Due today*, *Due in 3 days*, or **Overdue by 2 days** in red
 - **Who it's for**: a person's name, or *Sam's turn* for chores people take turns on
-- **Where** it is (the room), how long it takes, and how many **points** it's worth
+- **Where** it is (*Floor · Room*, or just the floor for a job on a whole floor), how long it takes, and how many **points** it's worth
 - **How often it repeats**, for example *weekly* or *every 2 weeks, ends Mar 1*. A task that doesn't repeat shows its type instead, like *One-time*
 
-A task with **no one assigned** is up for grabs. Anyone in the house can do it.
+A task with **no one assigned** is up for grabs. Anyone in the house can do it. In fact anyone except a Guest can tick off *any* task, even one assigned to someone else, and the points go to whoever ticks it off.
 
-Tap **Details** to open a task. If it has a checklist, this button shows your progress instead, like **2/5**.
+Tap **Details** to open a task. If it has a checklist, this button shows your progress instead, like **2/5**. Opening a task from a notification takes you straight to it, opened and highlighted.
 
 ---
 
@@ -55,20 +57,24 @@ Tap **Details** to open a task. If it has a checklist, this button shows your pr
 
 Tap the **round button** next to a task to mark it complete. That's it: the points are yours.
 
-You can't tick off an **archived** task; restore it first.
+You can't tick off an **archived** task, or its checklist steps; restore it first.
 
 **Did it by mistake?** A message pops up with an **Undo** button. You can also undo it yourself from the task's **History** for **10 minutes** afterwards. Undoing puts the task back as it was and takes the points back. After 10 minutes, ask your Head of House, who can undo it at any time.
 
-Undo only works on a task's **latest** completion, and only if nothing else has been done on the task since. If it's too late for that, the Head of House can instead cancel the points themselves on the **Points** page.
+Undo only works on a task's **latest** completion, and only if nothing else has happened to the task since (it was done again, its steps changed, a new cycle started, or it was edited). A completed one-off task can only be reopened with Undo, not by editing it. If it's too late to undo, the Head of House can instead **Void** the points on the **Points** page.
 
 ### Tasks with a checklist
 
 Some tasks are broken into steps, like *Clean the bathroom: sink, mirror, floor*. Open the task with **Details** and tick each step as you go. Anyone who can tick off the task can tick its steps.
 
+![A task's Details opened: its checklist steps with their points, and its History](images/task-details-checklist.png)
+
 - Different people can tick different steps. When the task is finished, **each person gets the points for the steps they did**, and whoever finishes the task gets the points for any steps left unticked.
 - Points are only handed out once the **whole task** is complete. Until then, you'll see them as *queued* (for example on your Home screen: "*3 waiting on unfinished tasks*").
 - Unticking a step you ticked drops its queued points. Ticking it again doesn't earn twice.
-- Some steps **reset** on their own schedule (for example every day), even if the whole task doesn't. When a step resets and you tick it again, you get that step's points **straight away**.
+- Some steps **reset** on their own: they untick themselves a set number of days after they were ticked (for example 1 day), even if the whole task doesn't. When a step resets and you tick it again, you get that step's points **straight away**. Untick it again within 10 minutes and those points are taken back.
+
+If you're allowed to edit everyone's tasks, you can also add, rename, reorder and remove steps right there in **Details**, without opening the whole task.
 
 ### History
 
@@ -83,9 +89,9 @@ A **recurring** task comes back on a schedule: daily, weekly, monthly or every f
 When you complete it:
 
 1. It's recorded in the history and you get your points.
-2. The next due date is set: the next date on the schedule after today, or after the old due date if you finished early. If the task has reached its **Ends on** date, it's finished for good instead.
+2. The next due date is set: the next time on the schedule that's still ahead (or the one after the old due date, if you finished early). For example, a daily chore that was due yesterday and done this morning is due again later today. If the task has reached its **Ends on** date, it's finished for good instead.
 3. Any checklist steps are cleared, ready for next time.
-4. If people **take turns**, it passes to the next person.
+4. If people **take turns**, it passes to the next person (for chores that [run in cycles](#runs-in-cycles), that happens when the cycle ends instead).
 
 ### Taking turns
 
@@ -96,7 +102,8 @@ A repeating chore can rotate between two or more people. The task shows *Sam's t
 Some repeating chores run in **cycles**: a fixed window of time with the due date inside it, for example one week starting every Monday. A new cycle starts at midnight (in your household's time zone). These work a little differently:
 
 - When you complete it, it shows **Done this cycle · reopens** and the date. Done early, it simply waits for the next cycle.
-- If a cycle ends and nobody did it, it's marked **missed** in the history, any ticked steps are cleared and their queued points are dropped, and it moves on to the next person anyway.
+- If people take turns, finishing it doesn't pass it on: it stays with the same person until the cycle ends, then moves to the next person, done or not.
+- If a cycle ends and nobody did it, it's marked **missed** in the history (a missed cycle can't be undone), and any ticked steps are cleared and their queued points dropped.
 - While a task is archived, its cycles stop, so nothing is marked missed.
 
 Without cycles, a late chore simply stays **overdue** until someone does it.
@@ -105,18 +112,18 @@ Without cycles, a late chore simply stays **overdue** until someone does it.
 
 ## Points
 
-Every task is worth **points**, based on how long it takes. By default you get **1 point for every 10 minutes**, so a 30-minute chore earns 3 points. The Head of House can change this rate in **Settings → Task points**; tasks that already exist keep their points.
+Every task is worth **points**, based on how long it takes. By default you get **1 point for every 10 minutes**, so a 30-minute chore earns 3 points, and a 25-minute one 2.5. The Head of House can change this rate (**Minutes per point**) in **Settings → Task points**; tasks that already exist keep their points.
 
-Points are paid when the task is **completed**, not when it's created. Your points for the week, and how you rank in the house, show on your **Home screen**. Tap **Points** at the top of the Tasks page for the full picture.
+Points are paid when the task is **completed**, not when it's created. Deleting a task later doesn't take back points already earned. Your points for the week, and how you rank in the house, show on your **Home screen**. Tap **Points** at the top of the Tasks page for the full picture.
 
-If your household has Points turned off, tasks still work; you just don't see any points.
+If your household has Points turned off, tasks still work; you just don't see points anywhere. They're still counted quietly, so they're all there if Points is turned back on.
 
 ---
 
 ## Notifications
 
 - **Your turn:** when a task becomes yours (someone assigns it to you, it's your turn in a rotation, or a repeating task comes back round), you get a notification. You only ever have one per task, and it clears once the task is done, archived or deleted. You aren't notified about changes you made yourself.
-- **Overdue:** if a task goes overdue, a reminder goes to the person it's assigned to, whoever created it, and anyone allowed to edit everyone's tasks (by default, the Head of House). OurHome checks for overdue tasks every 15 minutes. A task with a due date but no time counts as overdue from the next day.
+- **Overdue:** if a task goes overdue, a reminder goes to the person it's assigned to, whoever created it, and anyone allowed to edit everyone's tasks (by default, the Head of House). OurHome checks for overdue tasks every 15 minutes, and whenever someone opens their notifications. A task with a due date but no time counts as overdue from the next day. If [email is set up](FAQ#why-should-i-add-my-email-address), the same people also get one email when the reminder first appears.
 
 Notifications show under the 🔔 bell, and on your phone if you use the [Android app](Android-App).
 
@@ -126,6 +133,8 @@ Notifications show under the 🔔 bell, and on your phone if you use the [Androi
 
 *If you're allowed to:* tap **+ New task**, fill in the form, then tap **Add task**. Only the **Title** is required. Everything else is optional.
 
+![The new task form for a recurring chore: repeats, take turns, runs in cycles, time and points, checklist](images/task-create-form.png)
+
 | Field | What it's for |
 | --- | --- |
 | **Title** | What needs doing, for example *Take the trash out* |
@@ -134,10 +143,10 @@ Notifications show under the 🔔 bell, and on your phone if you use the [Androi
 | **Priority** | Low, Medium (the default), High or Urgent |
 | **Due date** / **Due time** | When it's due. Pick a date first; the time box unlocks after. Leave the time empty for "any time that day" |
 | **Assignee** | Who it's for. Leave as **Unassigned** so anyone can do it |
-| **Category** | A coloured label. Your household sets these up in **Settings → Categories** |
-| **Location** | Which room or floor, or **Whole house** (only shown if your household uses [rooms and floors](Rooms-and-Floors)) |
-| **Time to complete (min)** / **Points** | How long it takes and what it's worth. Points are worked out from the time automatically. If you type your own points, they stop following the time |
-| **Checklist** | Optional steps. Each step has its own **Minutes** and **Points** (the task's time and points are split between the steps), and can **Reset** on its own every few days |
+| **Category** | A coloured label (**None** by default). Your household sets these up in **Settings → Categories** |
+| **Location** | **Whole house**, a whole floor (**All of** *floor*), or a room, listed under its floor (rooms with no floor are under **Other rooms**). Only shown if your household uses [rooms and floors](Rooms-and-Floors) |
+| **Time to complete (min)** / **Points** | How long it takes and what it's worth. Points are worked out from the time automatically. If you type your own points, they stop following the time; tick **Points follow time** to go back |
+| **Checklist** | Optional steps. Each step has its own **Minutes** and **Points** (the task's time and points are split between the steps), and a **Resets** box: unticks itself that many days after it's ticked. Values you set by hand are highlighted, and changing the task's total asks before it rescales them |
 
 **For a recurring task**, you also choose:
 

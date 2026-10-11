@@ -65,7 +65,7 @@ Tap your emoji or initials in the top-right corner, then open your **Profile**.
 
 So you can reset your password yourself if you forget it.
 
-If whoever runs your server has set up email, you'll also get an email the **first time** a reminder about you appears: a task of yours goes overdue, something you look after runs low, or a bill is due soon. Repeats of the same reminder don't send more emails.
+If whoever runs your server has set up email, you'll also get an email the **first time** a reminder for you appears: a task of yours goes overdue, something you look after runs low, or a bill is due soon. Repeats of the same reminder don't send more emails. If the problem is fixed and later comes back (the milk runs low again next week), that's a new reminder and a new email.
 
 If you don't add one, your account still works. You'll still see every reminder under the bell, and you'll need your Head of House to reset your password if you forget it.
 
