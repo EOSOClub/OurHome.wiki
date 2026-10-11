@@ -2,26 +2,29 @@
 
 OurHome can import bills and payment receipts from [Paperless-ngx](Paperless-ngx), so they show up on the [Bills](Bills-and-Payments) page without anyone typing them in. Bills can reach Paperless by email (for example a Proton Mail folder, through the [Proton Mail Bridge](Proton-Mail-Bridge)) or as phone photos and uploads.
 
+This page covers everything between Paperless and OurHome. Running Paperless itself is on the [Paperless-ngx](Paperless-ngx) page.
+
 > [!TIP]
-> **The easy way:** run `./deploy.sh -s` and answer yes to Paperless and to "Set up Paperless for you?" (see [section 7](#7-connecting-ourhome-to-paperless)). It does most of this page for you. The sections below explain what it sets up, and how to do it by hand.
+> **The easy way:** run `./deploy.sh -s` (or `./deploy.sh -o paperless` for just this part) and answer **yes** to **Import bills from Paperless?** It does most of this page for you; see [What the deploy script sets up](#what-the-deploy-script-sets-up). The rest of the page explains what it set up, and how to do it by hand.
 
 ---
 
 ### ⚡ At a glance
 
-| Attribute | Details |
+| | |
 | --- | --- |
-| **Data source** | Paperless-ngx documents tagged `bill` or `bill-payment`. |
-| **Sync frequency** | Every 15 minutes (with the automated reminder sweep) and on demand via **Check now**. |
-| **Data flow** | Read-only import; OurHomeWeb never modifies or deletes documents in Paperless. |
-| **Required custom field** | `Amount` (Monetary data type). |
-| **Optional custom fields** | `Due date` (Date), `Account number` (Text), `Invoice number` (Text). |
-| **Payment matching** | By invoice number, then account number, then sender and amount (allowing for a card fee). |
-| **Who connects it** | The Head of House, in **Settings → Paperless bill import**. Each household on a server uses its own Paperless. |
+| **What's imported** | Paperless documents tagged `bill` (a bill to pay) or `bill-payment` (a receipt for one). |
+| **How often** | Every 15 minutes, or straight away with **Check now**. |
+| **Changes to Paperless** | None. The import only reads. |
+| **What OurHome reads** | The **Amount** field (required), plus **Due date**, **Account number** and **Invoice number** if you use them. |
+| **Who connects it** | The Head of House, in **Settings → Paperless bill import**. Managers can see it and use **Check now**. Each household on a server uses its own Paperless. |
+| **When it's hidden** | The card only shows while your household uses Bills. |
+
+**On this page:** [How it works](#how-it-works) · [Getting bills into Paperless](#getting-bills-into-paperless) · [Telling bills and payments apart](#telling-bills-and-payments-apart) · [The fields OurHome reads](#the-fields-ourhome-reads) · [How payments are matched to bills](#how-payments-are-matched-to-bills) · [Connecting OurHome](#connecting-ourhome) · [What the deploy script sets up](#what-the-deploy-script-sets-up) · [Checking what's imported](#checking-whats-imported) · [Rules and troubleshooting](#rules-and-troubleshooting)
 
 ---
 
-## The complete pipeline architecture
+## How it works
 
 <!-- IMAGE PLACEHOLDER: paperless-import-pipeline-diagram.png -->
 > 📷 **Image Placeholder: `paperless-import-pipeline-diagram.png`**  
@@ -29,236 +32,181 @@ OurHome can import bills and payment receipts from [Paperless-ngx](Paperless-ngx
 
 ```mermaid
 flowchart TD
-    subgraph EmailIntake["1. Email Delivery"]
-        Utility["⚡ Utility / Biller Email"] --> Proton["📮 Proton Mail Inbox"]
-        Proton -->|Filter Rule| BillsFolder["📁 Folders/Bills"]
-    end
-
-    subgraph BridgeDecryption["2. Local Decryption"]
-        BillsFolder <-->|Encrypted TLS| Bridge["📬 Proton Mail Bridge"]
-        Bridge -->|Decrypted IMAP :143| Paperless["🧾 Paperless-ngx"]
-    end
-
-    subgraph PaperlessProcessing["3. Document Processing"]
-        Paperless --> Gotenberg["Gotenberg: Convert HTML to PDF"]
-        Paperless --> OCR["Tika & OCR: Extract Text"]
-        OCR --> Tags["Tag: bill or bill-payment"]
-        Tags --> Fields["You or a workflow fill in: Amount, Due date"]
-    end
-
-    subgraph OurHomeSync["4. OurHome Synchronization"]
-        Fields -->|Every 15 min, read-only| Sweep["⚡ OurHome's 15-minute check"]
-        Sweep --> Ledger[("💸 Bills & Payments Ledger")]
-    end
+    Biller["⚡ A bill arrives<br/>(email, photo or upload)"] --> Paperless["🧾 Paperless files it<br/>and reads the text"]
+    Paperless --> Tag["Tagged bill or bill-payment"]
+    Tag --> Fields["Amount (and Due date) filled in<br/>by you or a workflow"]
+    Fields -->|"Every 15 min, read-only"| OurHome["⚡ OurHome imports it"]
+    OurHome --> Bills[("💸 Bills page")]
 ```
 
----
-
-## 1. Proton Mail setup: Folders & filters
-
-<!-- IMAGE PLACEHOLDER: paperless-proton-filter-rules.png -->
-> 📷 **Image Placeholder: `paperless-proton-filter-rules.png`**  
-> *Proton Mail web settings showing the creation of the Bills folder and automated sender filter rules.*
-
-Paperless reads bills from one mail folder, so first get your bill emails into a folder of their own. (Not using Proton? Do the same with your provider's folders and filters, and skip section 2.)
-
-### Step 1: Create the Bills folder
-In Proton Mail (web or mobile):
-1. Navigate to **Folders / Labels** in settings.
-2. Click **Add folder** and name it `Bills` (or `Bills & Statements`).
-3. Optionally, create a separate folder named `Payments` if you prefer separating bills from receipts at the email level.
-
-### Step 2: Configure automated routing filters
-Create an automated filter in Proton Mail to route billing statements directly into your folder:
-1. Go to **Settings → Filters → Add filter**.
-2. Name the filter: `Auto-route Bills`.
-3. Set the conditions using senders or keywords, for example:
-
-```text
-Conditions (Match ANY):
-- Sender contains "billing@"
-- Sender contains "ebill@"
-- Sender contains "invoicing@"
-- Sender matches "utility.com" OR "electric.com" OR "water.gov"
-- Subject contains "bill is ready" OR "statement available" OR "invoice"
-```
-
-4. Set the filter action:
-   * **Move to folder**: `Bills`
-   * **Mark as read**: (Optional, keeps your unread inbox counter clean)
+1. A bill reaches Paperless (by email, phone photo, upload, or a folder on the server).
+2. Paperless reads its text and tags it `bill` or `bill-payment`.
+3. Someone (or a Paperless workflow, or a helper tool) fills in its **Amount**.
+4. OurHome's 15-minute check imports it. A bill becomes a bill on the Bills page; a payment is matched to its bill and marks it paid.
 
 ---
 
-## 2. Proton Mail Bridge connection
+## Getting bills into Paperless
 
-Proton Mail Bridge decrypts your mailbox locally and exposes it over standard IMAP inside the Docker network.
+Paperless reads emailed bills from **one mail folder**, so first get your bill emails into a folder of their own: make a folder named `Bills` in your mailbox and a filter that moves your billers' emails into it.
 
-In Paperless-ngx, navigate to **Mail → Mail accounts → Add**:
+Then, in Paperless, add a **mail account** for that mailbox (*Mail → Mail accounts*) and two **mail rules** on the folder (*Mail → Mail rules*), both assigning the `bill` tag:
+- **Bill attachments**, for bills that come as a PDF: consume *attachments only*.
+- **Bill emails**, for bills that are just an HTML email: process the email body. Paperless turns it into a PDF.
 
-| Field | Value | Rationale |
-| --- | --- | --- |
-| **Name** | `Proton Mail Bills` | Identifiable account name. |
-| **IMAP server** | `protonmail-bridge` | Container name on the shared `ourhome_net` Docker network. |
-| **IMAP port** | `143` | Internal IMAP listening port. |
-| **IMAP security** | **None** | Traffic is isolated within Docker; self-signed certificate is issued for 127.0.0.1. |
-| **Username** | The username from the Bridge's `info` command | Usually your Proton address. |
-| **Password** | The password from the Bridge's `info` command | Not your Proton account password. |
+The exact settings for a Proton mailbox, including the folder name `Folders/Bills`, are on the [Proton Mail Bridge](Proton-Mail-Bridge#configuring-paperless-ngx) page. For other providers (Gmail, Fastmail…), Paperless connects to their IMAP server, usually with an app password.
 
-Click **Test** to confirm the connection succeeds.
+Paperless checks mail every 10 minutes. *Mail → Process mail* checks straight away.
+
+Paper bills: photograph or upload them in Paperless; see [Document intake channels](Paperless-ngx#document-intake-channels).
 
 ---
 
-## 3. Paperless-ngx mail rules
+## Telling bills and payments apart
 
-Configure two automated intake rules in Paperless under **Mail → Mail rules → Add**:
+Payment confirmations need the `bill-payment` tag instead of `bill`. A document tagged **both** is skipped. Pick one way:
 
-### Rule A: PDF bill attachments
-Catches utility statements and bills delivered as PDF files:
-* **Name**: `Proton: PDF bills`
-* **Account**: `Proton Mail Bills`
-* **Folder**: `Folders/Bills` (Proton presents user folders with the prefix `Folders/`)
-* **Consumption scope**: *Attachments only*
-* **Attachment type**: *Attachments only*
-* **Action**: *Mark as read*
-* **Assign tag**: `bill`
+### Option 1: Two folders (simplest)
+Make a second folder, `Payments`, with its own filter, and a second mail rule that tags that folder `bill-payment`. You set this up by hand; the deploy script only sets up one folder.
 
-### Rule B: HTML statement bodies
-Catches paperless bills delivered purely as formatted HTML email bodies (e.g., cellular statements or receipt summaries without attachments):
-* **Name**: `Proton: HTML statements`
-* **Account**: `Proton Mail Bills`
-* **Folder**: `Folders/Bills`
-* **Consumption scope**: *Only process the email body (as .eml)*
-* **Action**: *Mark as read*
-* **Assign tag**: `bill`
-* Gotenberg (part of the Paperless stack) turns the email into a PDF.
-
-Paperless checks mail every 10 minutes; *Mail → Process mail* checks straight away.
-
----
-
-## 4. Tagging strategies & regex content matching
-
-When bills and payment confirmations arrive from the same utility provider into the same folder, use one of the following tagging strategies:
-
-### Strategy 1: Separate Proton folders (Simplest)
-Create two folders in Proton: `Bills` and `Payments`. Configure one mail rule to tag `Folders/Bills` with `bill`, and a second mail rule to tag `Folders/Payments` with `bill-payment`.
-
-A document tagged **both** `bill` and `bill-payment` is skipped. The deploy script's setup adds a Paperless workflow (**Our Home: payments are not bills**) that removes `bill` from anything tagged `bill-payment`, to prevent that.
-
-### Strategy 2: Regular expression content matching
-If all emails land in a single folder, edit the `bill` and `bill-payment` tags in Paperless. Change their matching algorithm from *None* to **Regular expression (case-insensitive)**.
+### Option 2: Match the document text
+If everything lands in one folder, let Paperless decide from the text. Edit the `bill` and `bill-payment` tags in Paperless, set their matching algorithm to **Regular expression**, and tick **case insensitive**. (If you list your billers during the deploy script's Paperless setup, it builds these patterns for you.)
 
 <!-- IMAGE PLACEHOLDER: paperless-custom-fields-mapping.png -->
 > 📷 **Image Placeholder: `paperless-custom-fields-mapping.png`**  
 > *Paperless tag settings dialog showing the regular expression matching pattern for bill-payment.*
 
-Paperless limits a pattern to **256 characters**, so keep your list of billers short. Replace `electric|water|telecom|insurance` below with your own billers' names. (If you list billers in the deploy script's Paperless setup, it builds these patterns for you.)
+Paperless limits a pattern to **256 characters**, so keep your list of billers short. Replace `electric|water|telecom|insurance` below with your own billers' names.
 
-#### The `bill-payment` tag pattern
-Matches documents containing your biller names alongside payment confirmation phrases:
+**`bill-payment`**: mentions one of your billers *and* a payment phrase.
 ```regex
 (?s)\A(?=.*\b(electric|water|telecom|insurance)\b).*(payment (was |has been )?(\w+ )?(processed|posted|confirm|received)|thank you for your payment)
 ```
 
-#### The `bill` tag pattern
-Matches documents containing your biller names and bill keywords, while explicitly excluding payment confirmations:
+**`bill`**: mentions one of your billers and a bill word, but *no* payment phrase.
 ```regex
 (?s)\A(?=.*\b(electric|water|telecom|insurance)\b)(?!.*(payment (was |has been )?(\w+ )?(processed|posted|confirm|received)|thank you for your payment)).*(due|statement|invoice|bill)
 ```
 
-> [!TIP]
-> **Regex breakdown**:
-> * `(?s)`: Single-line mode; allows `.` to match newlines across multi-page documents.
-> * `(?=.*\b(biller1|biller2)\b)`: Positive lookahead ensuring at least one of your designated billers is mentioned.
-> * `(?!.*payment...)`: Negative lookahead ensuring payment receipts are never accidentally tagged as unpaid bills.
->
-> Matching only runs when Paperless first takes in a document, so it won't re-tag documents you already have. Reminders and second notices still read as bills; remove the `bill` tag if one duplicates a bill you already have.
+<details>
+<summary>What the patterns mean</summary>
+
+- `(?s)` lets the pattern look across lines, so it works on multi-page documents.
+- `(?=.*\b(biller1|biller2)\b)` requires at least one of your billers to be mentioned.
+- `(?!.*payment...)` makes sure a payment receipt is never tagged as an unpaid bill.
+
+</details>
+
+Matching only runs when Paperless first takes in a document, so it won't re-tag documents you already have. Reminders and second notices still read as bills; remove the `bill` tag if one duplicates a bill you already have.
 
 ---
 
-## 5. Custom fields & metadata extraction
+## The fields OurHome reads
 
-Paperless reads the text of each document, but OurHome doesn't search that text for amounts. It only reads these **custom fields**, which you fill in on each document in Paperless (by hand, with a Paperless workflow, or with a helper tool such as paperless-gpt). If a value is wrong, fix it once in Paperless and the bill updates on the next check.
+OurHome doesn't search a document's text for amounts. It only reads these **custom fields**, filled in on each document in Paperless (by hand, by a Paperless workflow, or by a helper tool such as paperless-gpt). If a value is wrong, fix it once in Paperless and the bill updates on the next check.
 
-| Custom Field Name | Data Type | Role in OurHome |
+| Field | Type | What OurHome does with it |
 | --- | --- | --- |
-| **Amount** (Required) | Monetary | The amount due on a bill, or the amount paid on a receipt. Documents without it wait and aren't imported. |
-| **Due date** | Date | The bill's due date. OurHome also puts an all-day event on the [Calendar](Calendar) on this date. |
-| **Account number** | Text | Used to match incoming payments to their bills. |
-| **Invoice number** | Text | The strongest way to match a payment to its bill, and shown on the bill. |
+| **Amount** (required) | Monetary | The amount due on a bill, or paid on a receipt. Documents without it wait and aren't imported. |
+| **Due date** | Date | The bill's due date. It also puts an all-day event on the [Calendar](Calendar). |
+| **Account number** | Text | Helps match a payment to its bill. |
+| **Invoice number** | Text | The surest way to match a payment to its bill, and shown on the bill. |
 
 If your fields have other names, set them in `settings.yml` under `paperless.field` (see [Configuration](Configuration#5-paperless-ngx-bill-integration-paperless)).
 
 > [!WARNING]
-> **Owner permissions**: Tags, custom fields, and correspondents created in the Paperless UI are private by default. In Paperless, edit each custom field and tag, go to **Permissions**, and set **Owner: None**. If left owned, they remain invisible to the read-only API token.
+> **Make tags visible to OurHome.** Tags you create in the Paperless website belong to you by default, and OurHome's read-only user can't see them. Edit each tag, open **Permissions**, and set **Owner** to none. If OurHome still can't see a custom field, check its permissions the same way.
 
 ---
 
-## 6. How OurHome matches payments to bills
+## How payments are matched to bills
 
-When a document tagged `bill-payment` is imported, OurHome attempts to link it to an existing unpaid bill using a 3-tier matching priority:
+When a `bill-payment` document is imported, OurHome looks for its bill in this order and stops at the first match:
 
-1. **Invoice Number Match**: Highest priority. If the payment document contains the exact `Invoice number` as an unpaid bill, they are linked instantly.
-2. **Account Number Match**: If invoice numbers are absent, OurHome matches the payment by `Account number`.
-3. **Correspondent & Amount Match**: Otherwise, a bill from the same **correspondent** (who sent it, in Paperless) whose amount equals the payment, or is only a card fee less.
+1. **Same invoice number.** Any bill with that **Invoice number**, even one already marked paid.
+2. **Same account number.** The newest *unpaid* bill with that **Account number**. The amounts don't have to match, so part-payments work.
+3. **Same sender and amount.** Among the 10 newest *unpaid* bills from the same sender ("correspondent" in Paperless): one where the payment equals the bill, or is a little more because of a card fee (up to $6 or 4% more, whichever is bigger). A payment with no sender in Paperless can't be matched this way.
 
-Payments are only matched to **unpaid** bills. If nothing matches, the payment isn't turned into a bill; it's listed under **Skipped recently** in Settings.
+If nothing matches, no bill is created from the payment. It's listed under **Skipped recently** in Settings, so you can create the bill and try again.
 
-### Credit card processing fees & surcharges
-Utilities frequently add small surcharges (e.g., a $1.50 convenience fee for credit card payments). If an electric bill is $50.00 and the matching payment is $51.50, OurHome automatically records the $50.00 payment toward the bill and records the extra $1.50 as a processing fee.
+**Card fees:** if an electric bill is $50.00 and the payment is $51.50, OurHome records $50.00 against the bill and the extra $1.50 as a processing fee.
 
 ---
 
-## 7. Connecting OurHome to Paperless
+## Connecting OurHome
 
-### Automated setup via deploy script
-From OurHome's `docker/` folder, run:
-```bash
-./deploy.sh -s
+### 1. Create a read-only user in Paperless
+The deploy script does this for you. By hand:
+1. In Paperless, go to **Users & Groups → Add user** and create a user such as `ourhome`.
+2. Give it only **view** permissions for **Document**, **Tag**, **Correspondent** and **Custom field**.
+3. If your documents have owners, it also needs view access to the documents themselves (for example with a workflow that shares new documents with it).
+4. Sign in as that user, open **My Profile → API Auth Token**, and generate a token.
+
+### 2. Connect in OurHome (any household)
+The Head of House opens **Settings → Paperless bill import** and fills in **Connect your Paperless**:
+- **Paperless address**: how the OurHome server reaches it, e.g. `http://paperless:8000` on the shared Docker network.
+- **Address you open it at (optional)**: the address people use in their browser, for the **Open in Paperless** links.
+- **API token**: the read-only user's token.
+
+Then click **Connect**. OurHome tests the connection first and stores the token encrypted. See also [Household Settings](Household-Settings#2-paperless-bill-import).
+
+> [!NOTE]
+> A household's Paperless address must be a **public internet address**, so one household can't make the server reach into its own network. The **server admin's household** may use a local address like `http://paperless:8000`, and the server admin can allow local addresses for other households on the **Server** page (**Paperless: allow local**).
+
+### Or: connect through the server's files
+Instead of the Settings card, the server admin can put the connection in the server's files. It's used by the server admin's household, or by the household whose id is in `PAPERLESS_HOUSEHOLD_ID`.
+
+In OurHome's `settings.yml`:
+```yaml
+paperless:
+  url: http://paperless:8000
+  public_url: http://localhost:8200   # the address you open Paperless at, for links
 ```
-Answer **yes** to Paperless and to **"Set up Paperless for you?"**, and give a Paperless admin login (used for that run only, never saved). Optionally list your billers and a bills mailbox. Once OurHome is up, the script:
-* Creates the `bill` and `bill-payment` tags, visible to everyone.
-* Creates the `Amount`, `Due date`, `Account number` and `Invoice number` custom fields.
-* Creates a group **Our Home (read-only)** and a user **ourhome** with view-only rights, and that user's API token, which it puts in `.env`.
-* Adds workflows (share new documents with that group, add the empty fields when a document is tagged, take `bill` off payments) and two dashboard views (all bills & payments, and those still waiting for an Amount).
-* If you listed billers: a correspondent for each, and content matching on the two tags.
-* If you gave a mailbox: a mail account on your bills folder and the two mail rules above.
-* Restarts OurHome so the connection is used.
 
-It's safe to run again: it finds what exists by name and only adds what's missing.
+In OurHome's `.env`:
+```env
+PAPERLESS_TOKEN=your-read-only-paperless-api-token
+```
 
-### Connecting in OurHome (any household)
-The Head of House opens **Settings → Paperless bill import**, enters the **Paperless address** as the server reaches it (e.g. `http://paperless:8000`), optionally the **Address you open it at**, and the read-only user's **API token**, then taps **Connect**. OurHome checks the connection first and stores the token encrypted. A household's Paperless must be on a public address unless the server admin allows a local one; see [Paperless-ngx](Paperless-ngx#2-connect-ourhome).
+Then restart OurHome (`./deploy.sh --no-build` from the `docker/` folder).
 
-### Manual connection (server admin's household)
-Instead, the server admin's household can use the server's files:
-1. In OurHome's `settings.yml`:
-   ```yaml
-   paperless:
-     url: http://paperless:8000
-     public_url: http://localhost:8200
-   ```
-2. In OurHomeWeb's `.env`:
-   ```env
-   PAPERLESS_TOKEN=your-read-only-api-token
-   ```
-3. Restart the container:
-   ```bash
-   ./deploy.sh --no-build
-   ```
+---
 
-### Dry-run preview verification
-Verify what OurHome will import before applying changes to your live household database:
+## What the deploy script sets up
+
+From OurHome's `docker/` folder, run `./deploy.sh -s` and answer **yes** to **Import bills from Paperless?** Then:
+- **No** to **Already have Paperless-ngx running?**: the script runs Paperless for you (see [Paperless-ngx](Paperless-ngx)) and uses the admin login from its `.env`.
+- **Yes**: it asks for your Paperless address, then **Set up Paperless for you?** If you say yes, it asks for an admin login, which it uses for that run only and never saves.
+
+It can also ask for your **Billers** and **Where do your bills arrive?** (with the **Mail folder with your bills**). Once OurHome is up, it:
+- Creates the `bill` and `bill-payment` tags, visible to everyone.
+- Creates the **Amount**, **Due date**, **Account number** and **Invoice number** fields.
+- Creates a group **Our Home (read-only)** and a view-only user **ourhome**, and puts that user's token in `.env`.
+- Adds workflows: **Our Home: share new documents**, **Our Home: bill fields**, **Our Home: payment fields** (these add the empty fields when a document is tagged), and **Our Home: payments are not bills** (takes `bill` off anything tagged `bill-payment`).
+- Adds two saved views: **Our Home: bills & payments** and **Our Home: waiting for an Amount**.
+- If you listed billers: a correspondent for each, and text matching on the two tags.
+- If you gave a mailbox: a mail account **Our Home: bills** and two rules, **Our Home: bill attachments** and **Our Home: bill emails**, which take emails up to 30 days old and use the email subject as the title.
+- Restarts OurHome so the connection is used.
+
+It's safe to run again: it finds what exists by name and only adds what's missing. If it fails partway, fix the problem and run `./deploy.sh -s --no-build`.
+
+---
+
+## Checking what's imported
+
+Open **Settings → Paperless bill import**. It shows **Connected** (or **Last check failed**), when it last checked, what it imported, and anything it skipped and why, under **Skipped recently**. **Check now** runs a check straight away.
 
 <!-- IMAGE PLACEHOLDER: paperless-preview-terminal-output.png -->
 > 📷 **Image Placeholder: `paperless-preview-terminal-output.png`**  
 > *Terminal output from the paperless:preview script displaying detected tags, document amounts, and import actions.*
 
+If the connection is in the server's files, you can also preview what *would* be imported, without changing anything:
+
 ```bash
-docker compose exec web npm run paperless:preview
+docker exec ourhome_web npm run paperless:preview
 ```
 
-It reads Paperless and shows what *would* happen, looking at the last 30 days (`npm run paperless:preview -- 90` for 90 days). It changes nothing. Example output:
+It looks at the last 30 days (add `-- 90` for 90 days). Example output:
 ```text
 [preview] setup in Paperless:
   tag "bill"                           id 14
@@ -272,20 +220,26 @@ It reads Paperless and shows what *would* happen, looking at the last 30 days (`
   #520   Phone bill                                       WAIT  no Amount yet
 ```
 
-Then open **Settings → Paperless bill import** in OurHome. It shows whether it's connected, when it last checked, what it imported, and anything it skipped and why. **Check now** runs a check straight away.
+The preview only reads the server's files. For a household connected through the Settings card, it stops with *Set PAPERLESS_URL and PAPERLESS_TOKEN first.*; use the Settings card instead.
 
 ---
 
-## Safety rules & troubleshooting
+## Rules and troubleshooting
 
-* **Read-only**: the import never changes anything in Paperless. (Only the one-time setup above writes to Paperless, with the admin login you give it.)
-* **Starts fresh**: the first check only notes the time. Documents already in Paperless before you connected are not imported; only ones added or changed afterwards.
-* **Waits until a document is finished**: a document is imported once it's been unchanged for 10 minutes, has an **Amount**, and isn't tagged `paperless-gpt` (waiting for review).
-* **Bills follow Paperless**: editing a bill's document in Paperless updates the bill on the next check. Payments are imported once; correct them on the bill's page in OurHome.
-* **Skipped document reasons** (shown under **Skipped recently** in Settings):
-  * `no Amount yet`: The document lacks the `Amount` custom field value. Fill it in Paperless; the next 15-minute sweep will pick it up.
-  * `no matching unpaid bill`: The payment document could not find a corresponding open bill. Create the bill in OurHome, then make a minor edit in Paperless to trigger re-evaluation.
-  * `tagged as both bill and bill payment`: The document carries both tags; remove one tag to resolve the ambiguity.
+- **Read-only:** the import never changes anything in Paperless. Only the one-time setup above writes to Paperless.
+- **Starts fresh:** the first check only notes the time. Documents already in Paperless before you connected aren't imported, only ones added or changed afterwards.
+- **Waits until a document is finished:** a document is imported once it's been unchanged for 10 minutes, has an **Amount**, and isn't waiting for review (tagged `paperless-gpt`).
+- **Bills follow Paperless:** editing a bill's document in Paperless updates the bill on the next check. Payments are imported once; correct them on the bill's page in OurHome.
+
+**Reasons under Skipped recently:**
+
+| Reason | What to do |
+| --- | --- |
+| `no Amount yet` | Fill in **Amount** in Paperless. The next check picks it up. |
+| `negative Amount` | Enter the amount as a positive number. |
+| `waiting for review in Paperless` | Finish the review (remove the `paperless-gpt` tag). |
+| `no matching unpaid bill` | Create the bill in OurHome (or fix its invoice or account number), then make a small edit to the payment in Paperless so it's checked again. |
+| `tagged as both bill and bill payment` | Remove one of the two tags. |
 
 ---
 

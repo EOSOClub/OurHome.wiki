@@ -18,6 +18,8 @@ MongoDB is the database where OurHome keeps everything: members, tasks, bills, t
 | **Host address** | `127.0.0.1:27018` | Published to host for local dev and GUI tools. |
 | **Default database** | `household` | Created the first time OurHome uses it. |
 
+**On this page:** [Why a replica set is mandatory](#why-a-replica-set-is-mandatory) · [Step-by-step setup](#step-by-step-setup) · [Connecting OurHomeWeb](#connecting-ourhomeweb) · [User roles & security](#user-roles--security) · [Backups & restoration](#backups--restoration) · [Troubleshooting](#troubleshooting)
+
 ---
 
 ## Why a replica set is mandatory

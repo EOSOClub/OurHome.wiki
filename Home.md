@@ -106,10 +106,10 @@ Running OurHome on your own computer or home server. Set things up in this order
 
 For people changing OurHome's code.
 
-- [Web App Development](Web-App-Development): local setup and scripts
-- [Android App Development](Android-App-Development)
 - [Architecture](Architecture): how the pieces fit together
-- [Contributing](Contributing)
+- [Contributing](Contributing): how to suggest changes, and how to write wiki pages
+- [Web App Development](Web-App-Development): local setup and scripts
+- [Android App Development](Android-App-Development): building and signing the phone app
 
 ## 🆘 Help
 

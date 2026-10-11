@@ -18,6 +18,8 @@ Home Assistant can talk to OurHome directly over your home network, so no cloud 
 | **Network scope** | Direct LAN communication (e.g., `http://192.168.1.50:3000` or local container host). |
 | **Default poll interval** | 300 seconds (5 minutes) for dashboard REST sensors. |
 
+**On this page:** [Architecture & data flow](#architecture--data-flow) · [Integration modes: Which should you use?](#integration-modes-which-should-you-use) · [1. Create an integration token](#1-create-an-integration-token) · [2. Display-only mode (Recommended)](#2-display-only-mode-recommended) · [3. Direct webhook scanning mode (Legacy)](#3-direct-webhook-scanning-mode-legacy) · [4. Verification & testing](#4-verification--testing) · [Troubleshooting](#troubleshooting)
+
 ---
 
 ## Architecture & data flow
@@ -69,10 +71,14 @@ Before configuring Home Assistant, generate a dedicated API bearer token in OurH
 
 1. Sign in to OurHome as the Head of House or a Manager.
 2. Go to **Settings → Home Assistant connection**.
-3. Type a name for the connection (e.g. *Home Assistant (LAN)*) and click **Create token**.
-4. Copy the token straight away (there's a **Copy** button).
+3. Type a **Connection name** (e.g. *Home Assistant (LAN)*) and click **Create token**.
+4. Copy the token straight away with **Copy token**, then click **Done**.
 
-One token works for both modes below, and only gives access to your own household's stock. To cut Home Assistant off, revoke the token with its **bin** button.
+One token works for both modes below, and only reaches your own household's stock. With it, Home Assistant can read your stock and, in webhook mode, change it (and create new items for new tags). To cut Home Assistant off, click the token's **bin** button and confirm **Revoke**. Every automation using that token stops working at once.
+
+Good to know:
+- Tokens keep working if your household turns the Inventory feature off, and the **Where people can sign in from** setting doesn't apply to them.
+- If a server admin disables your household, the token stops working within about 30 seconds.
 
 > [!WARNING]
 > **Token security**: The token is shown only once. OurHome stores only a scrambled form of it (a SHA-256 hash), so it can't be shown again. If you lose it, revoke it and create a new one.
@@ -133,6 +139,9 @@ rest:
 ```
 
 Restart Home Assistant or go to **Developer Tools → YAML → Rest Entities** and click **Reload**.
+
+> [!NOTE]
+> The ready-made [`HomeAssistant/display.yaml`](https://github.com/EOSOClub/OurHome/tree/main/HomeAssistant) names its secret `ourhome_auth` instead of `ourhome_inventory_token`. Either works, as long as `secrets.yaml` uses the same name.
 
 > [!NOTE]
 > If two items' names give the same key (for example *Paper towels* and *paper-towels*), only one of them appears under `items_by_slug`. The `items` list always has every item. If you rename an item in OurHome, its key changes too, so update that sensor.
@@ -283,7 +292,7 @@ action:
 ### Auto-registration of unknown tags
 
 The `name` field in the webhook payload allows zero-config registration for new physical tags:
-* **First scan**: When OurHome receives a scan for a `tagId` that does not exist in the database, it checks whether `name` was supplied. If present, OurHome automatically creates a new inventory item with that name, sets its starting quantity to the scanned amount, and binds the tag.
+* **First scan**: When OurHome receives a scan for a `tagId` that does not exist in the database, it checks whether `name` was supplied. If present, OurHome automatically creates a new inventory item with that name and binds the tag. The item starts at the scanned amount (or `0` if the amount was negative), with no unit and a low-stock level of `0`; set those on the [Inventory](Inventory) page.
 * **Subsequent scans**: Once the tag is bound to an item, the `name` field is ignored and updates apply directly to the bound item.
 * **Missing name on unknown tag**: If an unknown tag is scanned without a `name` parameter, the endpoint returns HTTP 404 to prevent rogue or misread tags from populating junk records.
 
@@ -342,16 +351,28 @@ curl -X POST http://192.168.1.50:3000/api/webhooks/nfc \
   -d '{"tagId": "04:2a:b1:9c:88:51", "amount": -1, "actor": "alex"}'
 ```
 
-Successful responses return `{ "ok": true, "data": { ... } }` containing the updated inventory item. The change appears on the household **Activity** page (credited to the `actor` username, or "System" if it's empty or unknown), and in the Android app's **Recent scans** marked as coming from Home Assistant.
+Successful responses return `{ "ok": true, "data": { ... } }` containing the updated inventory item. The change appears on the household **Activity** page and in the Android app's **Recent scans**, marked as coming from Home Assistant. It's credited to the member whose username matches `actor` (capitals don't matter), or to "System" if no one matches or `actor` is left out. Don't send an *empty* `actor` or `name` (`""`): OurHome rejects it with a 422. Leave the field out instead.
+
+<details>
+<summary>More webhook details (for developers)</summary>
+
+- The token can also be sent as an `x-ha-token: <token>` header instead of `Authorization: Bearer <token>`.
+- An optional `note` field (up to 500 characters) is saved with the change.
+- Errors come back as `{ "ok": false, "error": { "message": "…", "details": … } }`.
+- The webhook answers with the item's fields in camelCase (`lowThreshold`, `isLow`…), while the inventory feed uses snake_case (`low_threshold`, `is_low`…).
+- There is no rate limit or caching on either endpoint.
+
+</details>
 
 ### API response status codes
 
 | HTTP Status | Meaning | Solution |
 | :---: | --- | --- |
 | **200 OK** | Adjustment applied successfully. Body contains updated item. | Expected successful outcome. |
-| **401 Unauthorized** | Missing or invalid bearer token. | Verify the token in `secrets.yaml` matches the token generated in OurHome Settings. |
-| **404 Not Found** | Tag is unregistered and no friendly `name` was provided, or tag is unbound. | Provide a `name` payload field to auto-register, or bind the tag in OurHome web under **Settings → NFC tags**. |
-| **422 Unprocessable** | Request validation failed (e.g., missing `amount` or amount is `0`). | Ensure the entered reply is a valid non-zero number. |
+| **401 Unauthorized** | "Missing token" or "Invalid token": no token was sent, it was revoked, or the household is disabled. | Verify the token in `secrets.yaml` matches the token generated in OurHome Settings. |
+| **404 Not Found** | The tag is unknown and no `name` was sent, or it's a room (location) tag, which opens a room in the app and doesn't change stock. | Send a `name` to auto-register it, or link the tag to an item under **Settings → NFC tags**. |
+| **422 Unprocessable** | Request validation failed (e.g. missing `amount`, an amount of `0`, an empty `actor`, or a body that isn't valid JSON). | Ensure the entered reply is a valid non-zero number. |
+| **500 Server error** | Rare: several scans changed the same item at the same moment. | Scan again. |
 
 ---
 

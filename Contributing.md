@@ -101,8 +101,9 @@ The wiki is the one documentation hub for all three projects, and it's written f
 - Use plain words and explain any technical term the first time it appears.
 - Prefer short step-by-step lists, and match the labels people actually see on screen.
 - Keep developer detail on the Self-hosting and Development pages.
-- Link pages as `[Text](Page-Name)`; the shared navigation is in `_Sidebar.md`.
+- Link pages as `[Text](Page-Name)`. The shared navigation is in `_Sidebar.md`, and `_Footer.md` is shown at the bottom of every page. A new page goes in **both** the sidebar and [Home](Home).
 - End each page with "**Next:** [page] · Back to [Home](Home)", following the sidebar order.
+- Give any page longer than a couple of screens an **On this page** list of its sections, just under the introduction.
 
 ## Development guides
 

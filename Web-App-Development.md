@@ -19,6 +19,8 @@ This guide covers setting up a local development environment for the OurHome web
 | **Dev Server** | `http://localhost:3000` | Local web application with hot reloading. |
 | **Prisma Studio** | `http://localhost:5555` | Visual web interface for browsing database records. |
 
+**On this page:** [Step-by-step local setup](#step-by-step-local-setup) · [Database workflows with Prisma](#database-workflows-with-prisma) · [Testing & code verification](#testing--code-verification) · [Developer scripts reference](#developer-scripts-reference) · [Codebase directory structure](#codebase-directory-structure)
+
 ---
 
 ## Step-by-step local setup

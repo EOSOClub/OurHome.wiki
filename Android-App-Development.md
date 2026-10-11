@@ -16,6 +16,8 @@ OurHomeApp is the native Android companion for OurHome, developed with Kotlin an
 | **Background Work** | Android WorkManager | Hourly reminder poll and expedited push-sync execution. |
 | **Instant Alerts** | Firebase Cloud Messaging (FCM) | Optional content-free push notification triggers. |
 
+**On this page:** [Local environment setup](#local-environment-setup) · [Architecture & code organization](#architecture--code-organization) · [Building, running & testing](#building-running--testing) · [Critical development rules](#critical-development-rules)
+
 ---
 
 ## Local environment setup

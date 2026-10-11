@@ -20,6 +20,8 @@ Email is completely optional. If SMTP credentials are not configured, OurHome gr
 | **Fallback behavior** | When unconfigured, messages are written to container console logs (`[email] SMTP not configured...`) and database records are preserved. |
 | **No repeats** | A reminder is emailed once, when it first appears; updates to it aren't emailed again. |
 
+**On this page:** [Where OurHome uses email](#where-ourhome-uses-email) · [Configuration](#configuration) · [Provider setup guides](#provider-setup-guides) · [Verifying & testing email delivery](#verifying--testing-email-delivery) · [Troubleshooting](#troubleshooting)
+
 ---
 
 ## Where OurHome uses email

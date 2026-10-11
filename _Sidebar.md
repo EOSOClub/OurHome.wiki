@@ -27,11 +27,24 @@
 
 **Self-hosting**
 - [Overview](Self-hosting-Overview)
-- [Services](Home#-services)
-- [Installation](Installation)
-- [Configuration](Configuration)
-- [Integrations](Home#-integrations)
+- [Requirements](Requirements)
+- Services
+  - [MongoDB](MongoDB)
+  - [Paperless-ngx](Paperless-ngx)
+  - [Proton Mail Bridge](Proton-Mail-Bridge)
+- Web app
+  - [Installation](Installation)
+  - [Configuration](Configuration)
+
+**Integrations**
+- [Paperless Bill Import](Paperless-Import)
+- [Home Assistant](Home-Assistant)
+- [NFC Tags](NFC-Tags)
+- [Instant Phone Alerts](Push-Notifications)
+- [Email](Email)
 
 **Development**
 - [Architecture](Architecture)
 - [Contributing](Contributing)
+- [Web App Development](Web-App-Development)
+- [Android App Development](Android-App-Development)

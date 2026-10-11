@@ -15,6 +15,8 @@ The **Inventory** page tracks everyday household essentials, from pantry staples
 | **Room or Category grouping** | Group by where it's kept (*Kitchen*, *Garage*) or by type (*Pantry*, *Cleaning*). |
 | **NFC sticker support** | Tap NFC stickers with the [Android app](Android-App) to use up or restock items on the spot. |
 
+**On this page:** [The Inventory screen](#the-inventory-screen) · [Adjusting stock levels](#adjusting-stock-levels) · [Adding and managing items](#adding-and-managing-items) · [Categories](#categories) · [Running low & One-tap reordering](#running-low--one-tap-reordering) · [Smart restock forecasting](#smart-restock-forecasting) · [Mobile app & NFC tags](#mobile-app--nfc-tags) · [Home Assistant integration](#home-assistant-integration) · [Who can do what](#who-can-do-what)
+
 ---
 
 ## The Inventory screen

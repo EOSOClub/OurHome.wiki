@@ -106,7 +106,7 @@ The logs should show the Bridge starting and syncing your mail, with **no** `>>>
 
 | Field | Value | Reason |
 | --- | --- | --- |
-| **IMAP server** | `protonmail-bridge` | Container name on `ourhome_net`. |
+| **IMAP server** | `protonmail-bridge` | The Bridge's name on the `ourhome_net` network (its container is called `ourhome_bridge`). |
 | **IMAP port** | `143` | Internal IMAP listener. |
 | **IMAP security** | **None** | Internal Docker traffic; self-signed certificate is issued for 127.0.0.1. |
 | **Username** | The username from `info` | Usually your Proton address. |

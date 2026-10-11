@@ -1,256 +1,164 @@
 # 🔔 Instant Phone Alerts (Push Notifications)
 
-OurHome can wake the Android app instantly using Google's Firebase Cloud Messaging (FCM HTTP v1). Without it, the app checks about once an hour. With it, when a task becomes someone's, a request changes, a bug report comes in, a new app version is built, or the 15-minute check creates a new reminder, the right phones alert within seconds. This page is the technical setup reference; for what people see, see [Phone Notifications](Phone-Notifications).
+Without this, the [Android app](Android-App) checks your server about once an hour. With it, phones are told to check straight away when something happens, so alerts arrive within seconds. It uses Google's free Firebase Cloud Messaging service ("FCM"), and it's **optional**.
+
+This page is for whoever runs the server. For what household members see, and how they turn alert types on and off, see [Phone Notifications](Phone-Notifications).
 
 ---
 
 ### ⚡ At a glance
 
-| Attribute | Details |
+| | |
 | --- | --- |
-| **Messaging protocol** | Firebase Cloud Messaging HTTP v1 REST API (`https://fcm.googleapis.com/v1/projects/{project_id}/messages:send`). |
-| **Authentication mechanism** | In-process RFC 7523 RSA-SHA256 JWT assertion exchanged for Google OAuth2 access tokens. |
-| **Privacy guarantee** | Content-free data-only payload: `{ type: "sync", reason: "request" }`. Zero personal data, task names, or amounts pass through Google. |
-| **Delivery priority** | Android high-priority data messages with a 3600-second time-to-live (TTL). |
-| **Delivery fallback** | The app's hourly WorkManager check keeps running either way (it also repeats reminders for requests still waiting). |
-| **Server configuration** | `FIREBASE_SERVICE_ACCOUNT` environment variable containing base64-encoded Google service account JSON. |
-| **App configuration** | `google-services.json` placed in the Android app module folder matching your custom package ID. |
-| **Service cost** | 100% free with unlimited message volume. |
+| **What you need** | A free Firebase project (a Google account, no payment details). |
+| **What Google sees** | Only a "check now" signal and an anonymous phone id. No names, tasks or amounts. |
+| **Server side** | One secret in the server's `.env`: `FIREBASE_SERVICE_ACCOUNT`. |
+| **App side** | The Android app must be built with your Firebase file (`google-services.json`). |
+| **Easiest setup** | The deploy script walks you through it: `./deploy.sh -s`. |
+| **If it breaks** | The hourly check keeps working, so alerts are only slower. |
+
+**On this page:** [What passes through Google](#what-passes-through-google) · [Setting it up with the deploy script](#setting-it-up-with-the-deploy-script) · [Setting it up by hand](#setting-it-up-by-hand) · [Checking it works](#checking-it-works) · [Server log messages](#server-log-messages) · [Whose phones are alerted](#whose-phones-are-alerted) · [For developers](#for-developers)
 
 ---
 
-## Zero-content privacy architecture
+## What passes through Google
 
-<!-- IMAGE PLACEHOLDER: fcm-architecture-data-flow.png -->
-> 📷 **Image Placeholder: `fcm-architecture-data-flow.png`**  
-> *End-to-end communication diagram comparing third-party cloud data flows with OurHome's local content-free wake-up architecture.*
+When something happens, OurHome sends each affected phone a message through Firebase that only says "sync", plus a one-word reason such as `request` or `reminder`. The phone then asks **your own server** directly what's new, and builds the alert itself.
 
-Unlike conventional cloud platforms that transmit private household messages, usernames, and chore lists through third-party push servers, OurHome isolates all personal data on your self-hosted server:
-
-```mermaid
-flowchart TD
-    subgraph SelfHosted["🏠 Self-Hosted Server (Private Network)"]
-        Event["Household Event / 15-Min Sweep"] --> PushService["pushService.ts: Resolve Audience"]
-        PushService --> TokenLookup[("PushDevice Collection<br/>Query User Device Tokens")]
-        TokenLookup --> FCMSender["fcm.ts: In-Process HTTP v1 Client"]
-    end
-
-    subgraph GoogleFCM["☁️ Google Firebase Cloud"]
-        FCMSender -->|OAuth2 Bearer Token| FCM_API["FCM v1 Send Endpoint"]
-        FCM_API --> Wakeup["Content-Free Wake-up Signal<br/><code>{ type: 'sync', reason: 'reminder' }</code>"]
-    end
-
-    subgraph UserPhone["📱 User Android Device"]
-        Wakeup -->|High-Priority Push| PushServiceMobile["PushMessagingService"]
-        PushServiceMobile -->|Authenticated Fetch| LocalAPI["The app's normal check<br/>(notifications, requests, …)"]
-        LocalAPI --> NotificationEngine["Local Notification Builder"]
-        NotificationEngine --> Shade["Android System Notification Shade<br/>(Lock-screen rules applied locally)"]
-    end
-
-    LocalAPI -.->|Encrypted TLS| SelfHosted
-```
-
-### What Google sees vs. what stays private
-* **What passes through Google**: Only an anonymous FCM device registration token and a minimal JSON data block:
-  ```json
-  {
-    "type": "sync",
-    "reason": "reminder"
-  }
-  ```
-* **What stays strictly on your server**: Member names, chore descriptions, grocery item quantities, monetary balances, bill amounts, and media request titles never touch Google servers.
-* **Local construction**: When your Android phone receives the wake-up ping, it contacts your OurHome server directly over your encrypted connection, retrieves pending items, and generates the notification locally.
+- **Google sees:** that message and an anonymous id for each phone (a "device token").
+- **Google never sees:** member names, task titles, stock, bill amounts or request details.
 
 ---
 
-## Step-by-step setup guide
+## Setting it up with the deploy script
 
-Setting up instant push alerts requires configuring both your OurHome server and your custom Android app build.
+The simplest way. In the web app's `docker/` folder (see [Installation](Installation)), run:
 
-### Automated setup via deploy script
-The simplest way to configure Firebase is using the deployment setup script in the web repository:
 ```bash
 ./deploy.sh -s
 ```
-*(On Windows PowerShell, run `.\deploy.ps1 -Setup`)*
 
-Select **yes** when prompted for instant alerts. The script guides you through each step, checks your service account key, and prints configuration details for your mobile build.
+On Windows PowerShell: `.\deploy.ps1 -Setup`.
+
+Answer **yes** to **Set up instant phone alerts?** The script:
+1. Asks for your app id. It offers `com.<name>.ourhome`, where you choose `<name>` (2–30 lowercase letters, numbers or `_`, starting with a letter).
+2. Links each Firebase page you need, and waits while you create the project and register the app.
+3. Takes the server key file, checks it, and stores it in `.env`.
+4. If it's also building the Android app for you, builds it with Firebase included. Otherwise it prints what to put in the app's settings.
 
 ---
 
-### Manual step-by-step setup
+## Setting it up by hand
 
 <!-- IMAGE PLACEHOLDER: fcm-console-service-account.png -->
 > 📷 **Image Placeholder: `fcm-console-service-account.png`**  
 > *Google Firebase Console showing Project Settings, Android app registration, and Service Account private key generation.*
 
-#### 1. Choose your application ID
-Android applications require a unique reverse-domain package identifier. Select an identifier for your household, such as `com.yourfamily.ourhome` (using lowercase alphanumeric characters and dots).
+### 1. Choose your app id
+Every Android app has an id, written like a reversed web address, for example `com.yourfamily.ourhome`. Use lowercase letters, numbers and `_`, with at least two parts separated by dots, each starting with a letter.
 
 > [!NOTE]
-> Do not rename any Kotlin or Java source folders. OurHomeApp's internal codebase remains in `com.eosoclub.ourhome`; only the installed application ID changes.
+> Left blank, the id is `com.eosoclub.ourhome`. **Changing the id installs a separate app**: uninstall the old one and sign in again. Only the installed id changes; the app's code stays as it is.
 
-#### 2. Create your Firebase project
-1. Navigate to the [Google Firebase Console](https://console.firebase.google.com/) and click **Create a project**.
-2. Enter a project name (e.g., `OurHome-Household`).
-3. You can disable **Google Analytics for this project** since OurHome does not track user metrics.
-4. Click **Create project**.
+### 2. Create a Firebase project and register the app
+1. Go to the [Firebase console](https://console.firebase.google.com/) and create a project (Google Analytics can be turned off).
+2. In the project, add an **Android** app. For the package name, enter exactly the app id from step 1. Skip the SHA-1, then **Register app**.
+3. Download the `google-services.json` file it gives you.
 
-#### 3. Register your Android app
-1. On the project overview page, click the **Android** icon to add an Android application.
-2. In **Android package name**, enter the exact application ID you chose in Step 1 (e.g., `com.yourfamily.ourhome`).
-3. App nickname is optional; leave the **Debug signing certificate SHA-1** blank.
-4. Click **Register app**.
-5. Download the `google-services.json` configuration file to your computer.
-
-#### 4. Configure the Android companion app
-In your local clone of the `OurHomeApp` repository:
-1. Copy `settings.example.yml` to `settings.yml` in the root of the repository:
+### 3. Build the app with that file
+In your copy of the `OurHomeApp` code:
+1. Copy `settings.example.yml` to `settings.yml` and set your id:
    ```yaml
    app:
      id: com.yourfamily.ourhome
    ```
-2. Move the downloaded `google-services.json` file into the app module directory:
-   ```text
-   OurHomeApp/
-   ├── settings.yml
-   └── OurHomeApp/
-       ├── google-services.json   <-- Place file here
-       ├── build.gradle.kts
-       └── src/
+2. Put `google-services.json` in the inner `OurHomeApp/` folder (next to `build.gradle.kts`).
+3. Build and install the app. See [Android App Development](Android-App-Development).
+
+### 4. Give the server its key
+1. In the Firebase console, open **Project settings → Service accounts** and click **Generate new private key**. A JSON file downloads.
+
+   > [!CAUTION]
+   > Treat this file like a password: anyone with it can send messages to every phone running your app. Never commit it to Git.
+
+2. Put it in the server's `.env` file (in the web app's folder). Base64 keeps it on one line:
+   - **Linux / macOS:** `base64 -w0 service-account.json`
+   - **Windows PowerShell:** `[Convert]::ToBase64String([IO.File]::ReadAllBytes("service-account.json"))`
+
+   ```env
+   FIREBASE_SERVICE_ACCOUNT=ewogICJ0eXBlIjogInNlcnZpY2VfYWNjb3VudCIs...
    ```
-3. Compile and install the app on your device:
-   ```bash
-   ./gradlew installDebug
-   ```
-
-#### 5. Generate the server service account private key
-1. Return to the Firebase Console, click the gear icon next to Project Overview, and select **Project settings**.
-2. Select the **Service accounts** tab.
-3. Verify that the **Firebase Admin SDK** configuration is selected, then click **Generate new private key**.
-4. Confirm by clicking **Generate key**. A JSON file containing your private credentials will download to your computer.
-
-> [!CAUTION]
-> **Keep your key secret**: This private key permits sending push messages to all registered installations of your app. Store it securely and never commit it to public version control.
-
-#### 6. Configure the server environment variable
-Encode the JSON file onto a single base64 string so it fits cleanly into environment configuration files:
-
-* **Linux / macOS**:
-  ```bash
-  base64 -w0 service-account.json
-  ```
-* **Windows PowerShell**:
-  ```powershell
-  [Convert]::ToBase64String([IO.File]::ReadAllBytes("service-account.json"))
-  ```
-
-Copy the resulting base64 string and paste it into your server's `.env` file:
-```env
-# Production Firebase service account key (base64-encoded JSON)
-FIREBASE_SERVICE_ACCOUNT=ewogICJ0eXBlIjogInNlcnZpY2VfYWNjb3VudCIs...
-
-# Keep empty during local development to disable push dispatch
-DEV_FIREBASE_SERVICE_ACCOUNT=
-```
-
-#### 7. Restart the OurHome web container
-Apply the configuration changes:
-```bash
-./deploy.sh --no-build
-```
+   Pasting the raw JSON on one line also works.
+3. Restart OurHome: `./deploy.sh --no-build` from the `docker/` folder.
 
 ---
 
-## Device registration & token lifecycle
-
-OurHome manages mobile device tokens automatically through dedicated server endpoints:
-
-```mermaid
-sequenceDiagram
-    autonumber
-    actor User as Household Member
-    participant Phone as Android App
-    participant Server as OurHome Server
-    participant DB as MongoDB (PushDevice)
-
-    User->>Phone: Signs in with account
-    Phone->>Phone: Firebase retrieves device token
-    Phone->>Server: POST /api/push/devices { token }
-    Server->>DB: Upsert PushDevice (token, userId, householdId)
-    DB-->>Server: Stored successfully
-    Server-->>Phone: HTTP 200 { pushEnabled: true }
-
-    Note over Phone,Server: Device is now registered for instant alerts
-
-    User->>Phone: Signs out of account
-    Phone->>Server: POST /api/push/devices/delete { token }
-    Server->>DB: Delete PushDevice where token and userId match
-    Server-->>Phone: HTTP 200 OK
-```
-
-### Transparent device transfer
-If a family member signs in to OurHome on a phone previously used by someone else, the database upsert logic automatically updates the `userId` associated with the token. Push notifications immediately route to the new account without orphaned records.
-
-### Automated dead token pruning
-When someone uninstalls the app or clears its data, Google stops accepting its token and answers `404 UNREGISTERED` (or an equivalent error). OurHome then deletes that token from the `PushDevice` collection, logging `dead token(s) removed`.
-
----
-
-## Audience routing matrix
-
-When something happens, `pushService.pushSync` works out whose phones to wake (a `PushAudience`):
-
-| Trigger Event | Reason Code | Who Receives the Wake-up |
-| --- | :---: | --- |
-| **A task becomes someone's** (assigned, their turn, new cycle) | `task` | That person (not whoever caused it). |
-| **A request is made, changed, accepted, finished or withdrawn** | `request` | The requester and the assignee (and, after a reassignment, the previous assignee). For movie/TV requests: everyone with the Requests **Approve** permission. |
-| **Bug report filed** | `bug_report` | Everyone with the `bugs:manage` permission (the Head of House). |
-| **New app version built** | `app_update` | Every registered phone on the server. |
-| **New reminder from the 15-minute check** | `reminder` | The reminder's audience: the people tied to it plus that page's managers. |
-
-Waking a phone doesn't always mean an alert: the phone checks for itself and only alerts about something new for that person.
-
----
-
-## Verification & diagnostic logs
+## Checking it works
 
 <!-- IMAGE PLACEHOLDER: fcm-server-log-diagnostics.png -->
 > 📷 **Image Placeholder: `fcm-server-log-diagnostics.png`**  
 > *Docker container logs showing successful push dispatch messages and token cleanup notices.*
 
-To confirm that push notifications are functioning properly:
-1. Open the OurHome app on your Android device and sign in.
-2. From **another account**, send that person a maintenance request, or assign them a task. (Changes you make yourself don't alert you.)
-3. Their phone should alert within a few seconds.
-4. Check your server container logs:
+1. Sign in to the Android app on a phone. The phone registers itself with your server.
+2. On the website, check that person's **Profile** page: the **Android app** card should say *Built for this server, with instant alerts.*
+3. From **another account**, assign them a task or send them a maintenance request. (Nobody is alerted about their own changes.)
+4. Their phone should alert within a few seconds.
+5. Look at the server's log for lines starting `[push]`:
    ```bash
-   docker compose logs -f web | grep push
+   docker logs -f ourhome_web
    ```
-
-### Diagnostic reference table
-
-| Log Output | Cause | Action Required |
-| --- | --- | --- |
-| `[push] sync (request): 1/1 device(s) reached` | **Success**: The wake-up signal was received by Firebase and routed to your phone. | None; working as expected. |
-| `[push] sync (reminder): 2/2 device(s) reached, 1 dead token(s) removed` | **Success**: Active devices alerted; stale uninstalled device cleaned up. | Normal automated maintenance. |
-| No `[push]` log entries appear | `FIREBASE_SERVICE_ACCOUNT` is unset, or the target user has no registered phone token. | Sign in to the mobile app; verify environment variables. |
-| `[push] FIREBASE_SERVICE_ACCOUNT is not valid JSON...` | The environment variable was truncated or malformed during base64 encoding. | Re-encode the `service-account.json` file and verify no trailing linebreaks were added. |
-| `token exchange failed (400/401)` | The Google private key was deleted or revoked in Firebase Console. | Generate a fresh private key in Firebase Console and re-encode. |
-| `0/1 device(s) reached` and `FCM send failed (403)` | The server service account belongs to a different Firebase project than `google-services.json`. | Ensure both files originate from the exact same Firebase project. |
-| Gradle build error: `No matching client found for package name` | The `app.id` defined in `settings.yml` does not match the package registered in `google-services.json`. | Verify spelling in `settings.yml` and match it to your Firebase configuration. |
 
 ---
 
-## Troubleshooting mobile delivery
+## Server log messages
 
-If server logs confirm delivery but notifications do not appear on your device:
+| Log line | What it means | What to do |
+| --- | --- | --- |
+| `[push] sync (request): 1/1 device(s) reached` | Working. The reason is in brackets. | Nothing. |
+| `…, 1 dead token(s) removed` | A phone that uninstalled the app, or cleared its data, was taken off the list. | Nothing, this is normal. |
+| No `[push]` lines at all | Either `FIREBASE_SERVICE_ACCOUNT` isn't set, or that person has no phone signed in. | Check `.env`, restart, and sign in on the phone. |
+| `FIREBASE_SERVICE_ACCOUNT is not valid JSON (or base64 of it); push is off.` | The value was cut short or encoded wrongly. | Encode the file again and paste the whole value. |
+| `FIREBASE_SERVICE_ACCOUNT is missing project_id, client_email or private_key; push is off.` | It's not a service account key, or parts are missing. | Download a fresh key from **Service accounts**. |
+| `FCM send failed: Error: token exchange failed (401): …` with `0/N device(s) reached` | Google refused the key, usually because it was deleted in Firebase. | Generate a new private key. |
+| `FCM send failed` with a `403`, and `0/N device(s) reached` | Most likely the server key and the app's `google-services.json` come from different Firebase projects. | Use files from the same project. |
+| App build error `No matching client found for package name` | The id in `settings.yml` doesn't match the one registered in Firebase. | Make them the same. |
 
-1. **Check notification channels**: Open Android **Settings → Apps → Our Home → Notifications**. Ensure **Household reminders**, **Requests** and **Maintenance deadlines** are on.
-2. **Disable aggressive battery savers**: Manufacturers like Samsung, Xiaomi, and OnePlus often suspend background processes. Open Android **Settings → Apps → Our Home → Battery** and select **Unrestricted**.
-3. **Is it the right build?** The app must be built with the `google-services.json` from the same Firebase project as the server key. The Profile page's **Android app** card says "with instant alerts" when the server's build includes it.
-4. **Verify background data access**: Ensure background data is allowed for the app (and while Data saver is on).
-5. **Fallback**: If Firebase is unreachable, the app's hourly background check still delivers reminders, just later.
+If the server says phones were reached but nothing appears, the problem is on the phone. See [Not getting alerts?](Phone-Notifications#not-getting-alerts)
+
+---
+
+## Whose phones are alerted
+
+Waking a phone doesn't always mean an alert: the phone checks for itself, and only alerts about something new for that person.
+
+| When this happens | Phones woken |
+| --- | --- |
+| A task becomes someone's (assigned to them, their turn, or a new cycle) | That person's, unless they did it themselves. |
+| A request is made, changed, accepted, finished or withdrawn | The person who asked and the person doing it (and the previous one, after a reassignment). For movie/TV requests: everyone allowed to approve requests. |
+| A bug report is sent | Everyone who handles bug reports (the Head of House). |
+| A new app version is built | Every signed-in phone in each household that hasn't been told about that version yet. |
+| The 15-minute check finds a new reminder (overdue task, low stock, bill due) | The people the reminder is for, plus whoever manages that page. |
+
+---
+
+## For developers
+
+<details>
+<summary>Message format, endpoints and phone registration</summary>
+
+**The message.** A data-only FCM HTTP v1 message, `{ "type": "sync", "reason": "<reason>" }`, where the reason is `task`, `request`, `bug_report`, `app_update` or `reminder`. It's sent as high priority with a one-hour time-to-live. The server signs its own Google OAuth requests from the service account key, so no Google SDK is needed.
+
+**Phone registration.** After sign-in, the app sends its FCM token to `POST /api/push/devices` (`{ token }`). The server answers `{ ok: true, data: { pushEnabled } }`, where `pushEnabled` says whether the server has a key. Signing out calls `POST /api/push/devices/delete`, which answers `{ ok: true, data: { removed: true } }`.
+
+**Changing hands.** Tokens are stored per phone (the `PushDevice` collection). If someone else signs in on the same phone, the token moves to their account.
+
+**Dead tokens.** A send that fails with a 404, an `UNREGISTERED` error, or a 400 about the registration token removes that token.
+
+**On the phone.** A push makes the app run its normal check straight away. The hourly WorkManager job runs whether or not push is set up.
+
+**Local development.** `npm run dev` uses `DEV_FIREBASE_SERVICE_ACCOUNT` instead. Leave it empty to keep push off while developing.
+
+</details>
 
 ---
 

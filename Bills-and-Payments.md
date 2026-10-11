@@ -15,6 +15,8 @@ The **Bills** page (titled **Bills & expenses**) keeps your household finances c
 | **Auto-pay tracking** | Mark bills that are paid automatically, so you know which ones need someone to pay them. |
 | **Automatic bill import** | Bills and receipts filed in Paperless-ngx (scanned, or received by email) show up here on their own. |
 
+**On this page:** [The Bills screen](#the-bills-screen) · [Adding a bill](#adding-a-bill) · [Recording payments](#recording-payments) · [Repeating & Recurring bills](#repeating--recurring-bills) · [Bill details & Document linking](#bill-details--document-linking) · [Automated bill ingestion](#automated-bill-ingestion) · [Who can do what](#who-can-do-what)
+
 ---
 
 ## The Bills screen

@@ -13,6 +13,8 @@ You install OurHome by running one script, `deploy.sh`. It asks you questions on
 | **3. Configure** | Settings walkthrough | Answer questions about the site name, database, email and optional extras. |
 | **4. Set up** | First-run setup page | Open `http://<server-ip>:3000` to create your household and its Head of House. |
 
+**On this page:** [Prerequisites](#prerequisites) · [Step-by-step deployment](#step-by-step-deployment) · [First-run web setup wizard](#first-run-web-setup-wizard) · [Deployment script command-line options](#deployment-script-command-line-options) · [Verification & troubleshooting](#verification--troubleshooting)
+
 ---
 
 ## Prerequisites
@@ -75,7 +77,7 @@ On the first run, the script creates `settings.yml` and `.env` from their templa
 4. **Web address**: your outside `https://` address, if you'll reach OurHome from away from home (for example through a Cloudflare Tunnel). Leave it blank for home network only. Links in emails use it.
 5. **Email (optional)**: your email provider's SMTP server, port, login, "from" address and password (often an *app password* or *SMTP token*), plus where to forward contact-form messages and bug reports. Used for password resets, reminder emails, contact-form messages and bug reports.
 6. **Contact-form CAPTCHA (optional)**: Cloudflare Turnstile keys, to stop bots spamming the sign-in page's contact form.
-7. **Instant phone alerts (optional)**: walks you through a free Firebase project. See [Phone Notifications](Phone-Notifications#setting-up-instant-push-alerts-firebase).
+7. **Instant phone alerts (optional)**: walks you through a free Firebase project. See [Instant Phone Alerts](Push-Notifications#setting-it-up-with-the-deploy-script).
 8. **Android app (optional)**: "Build the Android app here?" See [below](#the-android-app).
 9. **Paperless-ngx bill import (optional)**: use your own Paperless or have the script run one, set it up for you, and connect a bills mailbox (Proton Bridge or any IMAP). See [Paperless-ngx](Paperless-ngx).
 10. **Docker**: the port (default `3000`), whether other devices on your home network can open it (say **yes** for now: the setup page only works from your home network), the Docker network name, and (rarely) container names for a second install.

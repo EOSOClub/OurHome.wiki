@@ -18,6 +18,8 @@ Before self-hosting OurHome, review the hardware, operating system, and containe
 | **Container engine** | A current Docker Engine with Compose v2 | | Check with `docker compose version`. |
 | **Network ports** | Port 3000 reachable on your home network | Port 3000 (Web), Port 8200 (Paperless) | Internal services talk over the `ourhome_net` Docker network. |
 
+**On this page:** [Service stacks & memory footprint](#service-stacks--memory-footprint) · [Supported hardware & architectures](#supported-hardware--architectures) · [Operating systems & host software](#operating-systems--host-software) · [Network & port allocations](#network--port-allocations) · [Storage & disk recommendations](#storage--disk-recommendations) · [Optional external integrations checklist](#optional-external-integrations-checklist) · [Pre-flight verification commands](#pre-flight-verification-commands)
+
 ---
 
 ## Service stacks & memory footprint

@@ -14,6 +14,8 @@ OurHome keeps its settings in two files in the main OurHome folder: everything t
 | **`settings.yml`** | Public application behavior, port bindings, URLs, and feature settings. | Gitignored; mounted read-only into Docker. | Directly or via `./deploy.sh -s` |
 | **`.env`** | High-security secrets: database password, session signing keys, API tokens. | Gitignored; passed as environment variables. | Directly or via `./deploy.sh -s` |
 
+**On this page:** [File layout & separation of concerns](#file-layout--separation-of-concerns) · [Complete reference: settings.yml](#complete-reference-settingsyml) · [Complete reference: .env (Secrets)](#complete-reference-env-secrets) · [Modifying settings & applying changes](#modifying-settings--applying-changes)
+
 ---
 
 ## File layout & separation of concerns

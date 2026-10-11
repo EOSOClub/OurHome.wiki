@@ -1,272 +1,145 @@
-# 🏷️ NFC Tags Integration
+# 🏷️ NFC Tags
 
-OurHome connects NFC stickers, cards and key fobs to your household inventory and rooms. Put cheap NFC tags on shelves and doorways, and household members can use up or restock items, add them to the shopping list, or open a room's tasks with a tap of an Android phone. This page is the technical reference; for everyday use see [Scanning NFC Tags](Scanning-NFC-Tags).
+NFC tags are cheap stickers, cards or key fobs that a phone can read when you hold it close. OurHome links each tag to an inventory item or a room, so household members can use up or restock an item, add it to the shopping list, or open a room's tasks with a tap.
+
+This page is for whoever sets tags up: which tags to buy, registering tags without scanning them, and tags from Home Assistant. For everyday scanning, and setting up a tag in the app, see [Scanning NFC Tags](Scanning-NFC-Tags).
 
 ---
 
 ### ⚡ At a glance
 
-| Attribute | Details |
+| | |
 | --- | --- |
-| **Supported chip standards** | NXP NTAG213 (144 bytes), NTAG215 (504 bytes), and NTAG216 (888 bytes). ISO/IEC 14443 Type A. |
-| **Data payload format** | NDEF Record 1: URI (`ourhome://tag/<id>`) + NDEF Record 2: Android Application Record (AAR). |
-| **Tag kinds** | `location` (opens a room) or an item tag. `consumable`, `action`, `maintenance_point` and `process` are labels; all of them behave as item tags. |
-| **Scan interaction modes** | `open` (interactive bottom sheet modal) or `notify` (background action notification with instant buttons). |
-| **Home Assistant compatibility** | Seamlessly adopts existing `https://www.home-assistant.io/tag/<uuid>` tags without re-stickering. |
-| **Hardware requirements** | Standard adhesive paper or PVC tags; ferrite-shielded anti-metal tags for metallic surfaces. |
-| **Server storage** | Persisted in MongoDB `NfcTag` collection with unique household compound index `[householdId, tagId]`. |
+| **Which tags** | NTAG213, NTAG215 or NTAG216 stickers, cards or fobs. Anti-metal tags for metal surfaces. |
+| **Easiest setup** | Scan the tag with the Android app. See [Setting up a tag](Scanning-NFC-Tags#setting-up-a-tag). |
+| **Without scanning** | **Settings → NFC tags**, on the website or in the app (Head of House and Managers). |
+| **What's written on a tag** | An address, `ourhome://tag/<id>`, plus a marker so Android always opens Our Home. |
+| **Home Assistant tags** | Tags you already set up in Home Assistant keep working. |
+| **Needs** | The Inventory feature turned on for your household. |
+
+**On this page:** [Buying tags](#buying-tags) · [Registering a tag without scanning it](#registering-a-tag-without-scanning-it) · [Tags from Home Assistant](#tags-from-home-assistant) · [What's written on a tag](#whats-written-on-a-tag) · [For developers](#for-developers)
 
 ---
 
-## Hardware specifications & buying guide
-
-Not all NFC tags are identical. For reliable daily household use, choose tags meeting the following specifications:
+## Buying tags
 
 <!-- IMAGE PLACEHOLDER: nfc-tag-hardware-types.png -->
 > 📷 **Image Placeholder: `nfc-tag-hardware-types.png`**  
 > *Overview of NFC tag form factors: 25mm adhesive stickers, anti-metal ferrite tags, water-resistant key fobs, and durable plastic cards.*
 
-### Chip comparison
+| Tag | Memory | Good for |
+| --- | :---: | --- |
+| **NTAG213** | 144 bytes | **Recommended.** Cheap, and plenty for OurHome: a tag written by the app needs about 75–95 bytes. |
+| **NTAG215** | 504 bytes | Fine too. More room than OurHome needs. |
+| **NTAG216** | 888 bytes | Works, but you're paying for space you won't use. |
+| **MIFARE Classic** | | **Avoid.** Many Android phones can't read them. |
 
-| Chip Type | Usable Memory | Best Used For | Household Recommendation |
-| --- | :---: | --- | --- |
-| **NTAG213** | 144 bytes | Pantry items, spices, medicine bottles, room doorframes. | **Recommended for general use**: Low cost, fast read speed, and more than enough memory for OurHome URI and AAR records (~90 bytes total). |
-| **NTAG215** | 504 bytes | Storage totes, toolboxes, shared backup cards. | Excellent choice if you also use tags for gaming or multi-platform automations. |
-| **NTAG216** | 888 bytes | High-capacity tags requiring custom external NDEF records. | Supported, but unnecessary extra capacity for standard household tracking. |
-| **Mifare Classic 1K** | 716 bytes (proprietary) | Older access control systems. | **Do not purchase**: Incompatible with many modern Android smartphones and non-standard NDEF formatting. |
+The app only runs out of room on an NTAG213 if a tag's id is very long (about 85 characters or more). It then says *This tag is too small*.
 
-### Surface placement & anti-metal shielding
-
-* **Non-metallic surfaces (Wood, drywall, plastic, glass)**: Standard adhesive NTAG213 paper or PVC stickers work reliably. Place them underneath cabinet shelves, inside pantry doors, or on plastic food storage containers.
-* **Metallic surfaces (Refrigerators, metal shelving, canned goods, metal canisters)**: Metal absorbs and reflects the 13.56 MHz radio frequency, preventing phone antennas from reading standard tags. You must purchase **anti-metal (ferrite shielded)** NFC stickers. These tags feature a specialized ferrite barrier layer on the adhesive side that isolates the antenna from the metal surface.
-
----
-
-## Data structure & NDEF payload architecture
-
-When OurHome programs an NFC tag, it writes two standardized NDEF (NFC Data Exchange Format) records to the tag's memory:
-
-```mermaid
-flowchart TD
-    subgraph NFCTag["Physical NFC Tag (NTAG213/215/216)"]
-        subgraph Record1["NDEF Record 1: Custom URI"]
-            URI["ourhome://tag/&lt;tagId&gt;"]
-        end
-        subgraph Record2["NDEF Record 2: Android Application Record (AAR)"]
-            AAR["android.com:pkg<br/>com.yourfamily.ourhome"]
-        end
-    end
-
-    subgraph PhoneHandling["Android System Handling"]
-        Tap["Phone taps tag"] --> Detect["Detects NDEF Message"]
-        Detect --> MatchAAR{"AAR matches installed package?"}
-        MatchAAR -->|Yes| LaunchDirect["Launch OurHome Directly<br/>(Bypasses Android app chooser)"]
-        MatchAAR -->|No| OpenPlayStore["Android opens the Play Store,<br/>where the app isn't listed"]
-        LaunchDirect --> DeepLink["Resolve URI: ourhome://tag/&lt;tagId&gt;"]
-    end
-
-    Record1 -.-> DeepLink
-    Record2 -.-> MatchAAR
-```
-
-### Why the Android Application Record (AAR) matters
-Without an AAR, tapping a custom URI can cause Android to display an "Open with..." dialog if multiple apps handle web links or custom schemes. Writing an AAR directly into the tag ensures:
-1. Android delivers the tag straight to the Our Home app without asking which app to use.
-2. If the app is already open, it takes every scan.
-3. If the app is closed, the tag's scan action runs: `open` (the scan screen) or `notify` (a quick notification).
-
-Android only reads NFC tags while the phone is **unlocked** (screen on). If the app isn't installed, Android sends you to the Play Store, where Our Home isn't listed; install it from your OurHome site's Profile page instead.
-
-### Legacy Home Assistant tag format
-OurHome also natively recognizes legacy Home Assistant NDEF tags formatted as:
-```text
-https://www.home-assistant.io/tag/<uuid>
-```
-When scanned in the Our Home app, the app uses the `<uuid>` part as the tag id, so existing Home Assistant tags and their links keep working without rewriting. Open the Our Home app first, though, or Home Assistant's app may grab the scan. To make them always open Our Home, tap **Write tag for Our Home** in the app: it replaces the Home Assistant address with `ourhome://tag/<uuid>` and the AAR, keeping the same id (Home Assistant then no longer sees the tag). Tags with no readable address are identified by their chip id (`uid:<hex>`).
+**Where to put them:**
+- **Wood, plastic, glass, walls**: ordinary stickers work. Try under shelves, inside cupboard doors, or on storage boxes.
+- **Metal** (fridges, metal shelving, tins): metal blocks ordinary tags. Buy **anti-metal** tags, which have a shielding layer on the sticky side.
 
 ---
 
-## Tag roles & database representation
+## Registering a tag without scanning it
 
-Tags are modeled in the database with flexible roles to support both consumables and rooms:
+If you know a tag's id, you can link it without the phone, under **Settings → NFC tags**. That card is on the website and in the app (**⋮ → Settings → NFC tags**), for the Head of House and Managers, while Inventory is on.
 
 <!-- IMAGE PLACEHOLDER: nfc-web-admin-tag-registry.png -->
 > 📷 **Image Placeholder: `nfc-web-admin-tag-registry.png`**  
 > *Web administration interface under Settings showing registered NFC tags, assigned labels, bound inventory items, and action modes.*
 
-### Supported tag roles
+1. **Tag id**: the tag's id, for example the id Home Assistant reports, or one you choose like `pantry_coffee`.
+2. **Label**: a friendly name, e.g. `Coffee shelf`.
+3. **Inventory item**, or for a room tag, the room under **Opens room**.
+4. **Represents**: **Location** for a room tag, or **Consumable** (the default) for an item. *Action*, *Maintenance point* and *Process* are also offered: they're only labels for your own use, and behave exactly like item tags.
+5. Click **Map tag**. Mapping an id that already exists updates it.
 
-| Role (`represents`) | Target Resource | Description |
-| --- | --- | --- |
-| `location` | A room (`roomId`) | Has no item. Tapping it in the app opens the **Tasks** tab on that room (or the room's stock if the household doesn't use Tasks). The Home Assistant webhook refuses these, since they change no stock. |
-| `consumable` | An inventory item | Tapping shows the item and lets you use up, restock or add it to a shopping list. What app setup creates. |
-| `action`, `maintenance_point`, `process` | An inventory item | Only labels, kept for your own organisation. They behave exactly like `consumable`. |
+Tags added this way have no scan action yet: they open the app until someone changes them in the app.
 
-Tags without a `represents` value default to `action` in the database (an item tag).
-
-### Database schema
-
-In the MongoDB database, tags are stored in the `NfcTag` collection (simplified from `prisma/schema/models.prisma`):
-
-```prisma
-model NfcTag {
-  id          String   @id @default(cuid()) @map("_id")
-  householdId String
-  tagId       String   // Hardware UID or custom slug, e.g., "coffee_beans_pantry"
-  label       String   // Friendly name, e.g., "Coffee Shelf Tag"
-  represents  String   @default("action")
-  roomId      String?  // Associated room ID for location tags
-  config      String?  // JSON text storing itemId, scanAction, and shoppingListId
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
-
-  @@unique([householdId, tagId])
-}
-```
-
-The `config` field stores JSON text. For item tags it holds the bound item and the app's per-tag settings:
-```json
-{
-  "itemId": "cm7a01b2c3d4e5f6",
-  "scanAction": "notify",
-  "shoppingListId": "cm7a98z7y6x5w4v3"
-}
-```
+> [!WARNING]
+> **Ids must match exactly.** A tag the app hasn't written yet is known by its chip id, written as `uid:` and the chip's serial number with no colons, e.g. `uid:042ab19c88510f`. An id typed as `04:2a:b1:9c:88:51` will never match a scan from the app. When in doubt, scan the tag with the app instead.
 
 ---
 
-## Programming & provisioning workflows
+## Tags from Home Assistant
 
-You can provision tags using three different methods depending on your workflow:
+If you already have tags set up for Home Assistant, Our Home recognises them and keeps their links:
+
+1. **Open the Our Home app first** (otherwise Home Assistant's app may grab the scan), then scan the tag.
+2. If the tag isn't linked yet, choose what it's for, as for any [new tag](Scanning-NFC-Tags#setting-up-a-tag). If it's already linked (for example you mapped it for Home Assistant's webhook), it already works.
+3. To make the tag always open Our Home, tap **Write tag for Our Home**. The app says *This tag still opens Home Assistant.* until you do. It keeps the same id, so its item stays linked.
+
+After rewriting, the tag opens Our Home instead of Home Assistant. If you'd rather keep scanning through Home Assistant, leave the tag as it is and use the [Home Assistant webhook](Home-Assistant#3-direct-webhook-scanning-mode-legacy).
+
+---
+
+## What's written on a tag
+
+When you tap **Write tag for Our Home**, the app writes two things to the tag:
+
+1. **An address**: `ourhome://tag/<id>`, which tells the app which tag this is.
+2. **An app marker** (an "Android Application Record") with your app's id, `com.eosoclub.ourhome` unless your server [uses its own](Push-Notifications#1-choose-your-app-id). This makes Android open Our Home directly, without asking which app to use.
 
 ```mermaid
-flowchart LR
-    subgraph MobileApp["Method A: Android Phone (Recommended)"]
-        ScanBlank["Scan blank tag"] --> SetupSheet["Choose Item or Room"]
-        SetupSheet --> WriteNDEF["Tap 'Write tag for Our Home'<br/>Writes URI + AAR"]
-    end
-
-    subgraph WebAdmin["Method B: Web Dashboard"]
-        EnterUID["Settings → NFC tags"] --> Form["Enter Tag ID, Label, and Item"]
-        Form --> SaveDB["Saved in MongoDB registry"]
-    end
-
-    subgraph HAImport["Method C: Home Assistant Migration"]
-        ScanHA["Scan HA Tag"] --> AdoptID["Auto-detects HA UUID"]
-        AdoptID --> LinkOurHome["Bind to OurHome item"]
-    end
+flowchart TD
+    Tap["📱 Phone taps tag"] --> Open{"Our Home app<br/>already open?"}
+    Open -->|Yes| Sheet["The app takes the scan<br/>and shows the scan screen"]
+    Open -->|No| Marker{"Our Home installed?"}
+    Marker -->|Yes| Action["Our Home opens and runs the tag's scan action<br/>(scan screen or quick notification)"]
+    Marker -->|No| Store["Android looks for the app in the Play Store,<br/>where it isn't listed"]
 ```
 
-### Method A: Writing tags using the OurHome Android app (Recommended)
-1. Hold a blank or unwritten NFC tag against the back of your phone.
-2. The setup bottom sheet opens automatically:
-   * **New item**: Enter the item name, unit, starting quantity, and low threshold.
-   * **Existing item**: Select an existing item from your pantry inventory.
-   * **Room**: Select a room to make it a location tag.
-3. For item tags, choose **When scanned with the app closed**:
-   * **Open the app**: the scan screen, with **−1 Use one**, **+1 Add one** and an **Other amount** box.
-   * **Quick notification**: a notification with **−1**, **Amount…** and **Add to list** (plus which shopping list **Add to list** uses), without opening the app.
-4. Tap **Create item & link tag**, **Link tag** or **Link tag to room**, then tap **Write tag for Our Home** and hold the tag to the phone again to write the NDEF records.
-
-Setting up tags in the app needs any Inventory permission (creating a new item needs permission to add items).
-
-### Method B: Registering tags via the Web Dashboard
-If you already know your tag identifiers (for example, hexadecimal hardware UIDs like `04:2a:b1:9c:88:51` or pre-assigned custom slugs like `pantry_rice`):
-1. Go to **Settings → NFC tags** on the website (Head of House and Managers only).
-2. Fill in the form:
-   * **Tag id**: The hardware identifier or slug.
-   * **Label**: A human-friendly description (e.g., `Rice bin`).
-   * **Represents**: `Location` for a room, or `Consumable` (or another label) for an item.
-   * **Inventory item**, or for a location tag **Opens room**: the target.
-3. Click **Map tag**. Mapping an existing tag id again updates it.
-
-The web form has no scan action: such tags open the app until someone changes them in the app.
-
-### Method C: Migrating from Home Assistant
-If you already placed NFC tags around your house configured for Home Assistant:
-1. Open the OurHome Android app.
-2. Scan the physical tag. The app reads the Home Assistant URI and extracts the tag UUID.
-3. If the tag isn't linked yet, choose what it's for (new item, existing item, or room). If it is (for example you mapped it earlier for Home Assistant), it already works.
-4. If you want the tag to trigger OurHome directly, tap **Write tag for Our Home**. If you prefer to keep scanning through Home Assistant, leave the tag as-is and configure the Home Assistant webhook.
+- A tag from **Home Assistant** holds `https://www.home-assistant.io/tag/<uuid>`. The app uses the `<uuid>` part as the tag's id.
+- A tag with **nothing readable on it** is known by its chip id, `uid:<hex>`.
+- If Our Home isn't installed, install it from your OurHome site's **Profile** page, not the Play Store.
 
 ---
 
-## API & webhook specifications
+## For developers
 
-OurHome provides dedicated REST endpoints for reading, registering, and adjusting tags:
+<details>
+<summary>Tag roles, storage and API endpoints</summary>
 
-### 1. Tag lookup endpoint
-Used by the Android app when an NFC tag is detected:
-* **Endpoint**: `GET /api/nfc/lookup?tagId=<tagId>`
-* **Authentication**: Signed-in session (the app's cookie).
-* **Response**:
-  ```json
-  {
-    "ok": true,
-    "data": {
-      "tagId": "04:2a:b1:9c:88:51",
-      "tag": {
-        "id": "cm7tag01...",
-        "tagId": "04:2a:b1:9c:88:51",
-        "label": "Paper Towels",
-        "represents": "consumable",
-        "scanAction": "notify",
-        "item": {
-          "id": "cm7item01...",
-          "name": "Paper Towels"
-        }
-      },
-      "item": {
-        "id": "cm7item01...",
-        "name": "Paper Towels",
-        "unit": "rolls",
-        "quantity": 4,
-        "lowThreshold": 2,
-        "isLow": false
-      }
-    }
-  }
-  ```
+### Tag roles (`represents`)
 
-### 2. Tag setup endpoint
-Used by the Android app to configure and bind a tag in one step:
-* **Endpoint**: `POST /api/nfc/setup`
-* **Authentication**: Session cookie.
-* **Payload**: the `tagId`, an optional `label`, and **one** of `itemId` (existing item), `newItem` (name, unit, quantity, low threshold, place) or `roomId` (location tag). For example:
-  ```json
-  {
-    "tagId": "04:2a:b1:9c:88:51",
-    "label": "Paper Towels",
-    "itemId": "cm7item01..."
-  }
-  ```
-* The scan action and **Add to list** shopping list are saved separately, with `POST /api/nfc/tags/settings` (`tagId`, `scanAction`, `shoppingListId`, `roomId`).
-* Scans from the app go to `POST /api/nfc/scans`; `GET /api/nfc/scans` is the scan history.
+| Role | Linked to | Behaviour |
+| --- | --- | --- |
+| `location` | A room (`roomId`) | Opens the room in the app. The Home Assistant webhook refuses these (404), since they change no stock. |
+| `consumable` | An inventory item | Use up, restock, or add to a shopping list. What the app's setup and webhook auto-registration create. |
+| `action`, `maintenance_point`, `process` | An inventory item | Labels only; they behave like `consumable`. A tag with no `represents` value is stored as `action`. |
 
-### 3. External webhook endpoint
-Used by Home Assistant, physical Raspberry Pi scanners, or third-party webhooks:
-* **Endpoint**: `POST /api/webhooks/nfc`
-* **Authentication**: Bearer token (`Authorization: Bearer <token>`).
-* **Payload**:
-  ```json
-  {
-    "tagId": "04:2a:b1:9c:88:51",
-    "amount": -1,
-    "actor": "alex",
-    "name": "Paper Towels"
-  }
-  ```
-* **Auto-creation behavior**: If `tagId` is unknown and `name` is supplied, OurHome registers the tag, creates an inventory item with that name, and sets its starting quantity to `amount`. An unknown tag without `name` gets `404`. Full setup: [Home Assistant](Home-Assistant).
+### Storage
+Tags live in the `NfcTag` collection (`prisma/schema/models.prisma`), unique per household and `tagId`. Per-tag settings are JSON text in `config`:
 
----
+```json
+{ "itemId": "cm7a01b2c3d4e5f6", "scanAction": "notify", "shoppingListId": "cm7a98z7y6x5w4v3" }
+```
 
-## Security & lock-screen privacy
+`scanAction` is `open` (scan screen) or `notify` (quick notification).
 
-Interacting with physical tags placed in shared household areas requires careful privacy protections:
+### Endpoints used by the app (signed-in session)
+- `GET /api/nfc/lookup?tagId=<tagId>`: the tag, its settings and its item (name, unit, quantity, low threshold, `isLow`).
+- `POST /api/nfc/setup` (201): `tagId`, optional `label`, `scanAction` and `shoppingListId`, and **one** of `itemId` (existing item), `newItem` (name, unit, quantity, low threshold, place) or `roomId` (room tag).
+- `POST /api/nfc/tags/settings`: later changes to `scanAction`, `shoppingListId` or a room tag's `roomId`.
+- `POST /api/nfc/scans` records a scan; `GET /api/nfc/scans` is the scan history.
 
-* **Authentication required for mutations**: Tapping interactive action buttons on a notification (such as `-1` stock deduction or adding to a shopping list) requires device unlocking (`setAuthenticationRequired(true)`). Android prompts for fingerprint, face unlock, or PIN before the request is executed.
-* **Lock-screen privacy**: When the phone is locked, the notification only says *Tag scanned* and *Unlock to see details*, not item names or counts.
-* **Audit trail**: Every scan, from the app or the webhook, is recorded in the household `EventLog`, shows on the **Activity** page (credited to the person, or "System" for an unknown webhook `actor`), and appears in the app's **Recent scans**.
+All `/api/nfc/*` endpoints are blocked while the household's Inventory feature is off. Adding to a list also needs the Shopping **Add** permission.
+
+### Webhook (Home Assistant and other scanners)
+`POST /api/webhooks/nfc`, with an integration token as `Authorization: Bearer <token>` or `x-ha-token: <token>`:
+
+```json
+{ "tagId": "uid:042ab19c88510f", "amount": -1, "actor": "alex", "name": "Paper Towels" }
+```
+
+If `tagId` is unknown and `name` is given, OurHome registers the tag as `consumable` and creates an item with that name, starting at `amount` (or `0` if `amount` is negative). An unknown tag without `name` gets a 404. An optional `note` is saved with the change. Full details: [Home Assistant](Home-Assistant).
+
+### Audit trail
+Every scan, from the app or the webhook, is recorded in the household's event log. It shows on the **Activity** page (credited to the person, or "System" when the webhook's `actor` matches no one) and in the app's **Recent scans**.
+
+</details>
 
 ---
 
