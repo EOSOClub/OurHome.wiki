@@ -27,9 +27,9 @@ Your search, filters and sort are kept in the page address, so you can bookmark 
 
 ### Grouping by room
 
-With **Sort** set to **By room**, tasks are grouped under each floor and then each room, in your household's order. Tasks for a whole floor sit under the floor's name, rooms without a floor are under **Other rooms**, and tasks with no place are under **Whole house**. Tap a heading to fold it away.
+With **Sort** set to **By room**, tasks are grouped under each floor and then each room, in your household's order. Tasks for a whole floor sit under the floor's name, rooms without a floor are under **Other rooms**, and tasks with no place are under **Whole house**. A task in more than one place, like *Mop the floors* in the Kitchen and the Laundry, shows under each of them with all its places listed. Ticking it off in one room ticks it off everywhere, since it's the same task. Tap a heading to fold it away.
 
-If you're allowed to edit everyone's tasks, you'll also see **up and down arrows** on each task here, to put the tasks in a room in the order you do them. The arrows only show when no search or filter is on.
+If you're allowed to edit everyone's tasks, you'll also see **up and down arrows** on each task here, to put the tasks in a room in the order you do them. The arrows only show when no search or filter is on. A task in several rooms keeps one spot in the order, so moving it up in one room moves it up in the others too.
 
 > [!TIP]
 > **Just want your own jobs?** Set **Assignee** to your name. Your [Home screen](Getting-Started#3-your-home-screen) also lists what's due for you today.
@@ -44,7 +44,7 @@ Each task shows:
 - Its **notes**, if it has any
 - **When it's due**: for example *Due today*, *Due in 3 days*, or **Overdue by 2 days** in red
 - **Who it's for**: a person's name, or *Sam's turn* for chores people take turns on
-- **Where** it is (*Floor · Room*, or just the floor for a job on a whole floor), how long it takes, and how many **points** it's worth
+- **Where** it is (*Floor · Room*, or just the floor for a job on a whole floor; a task in several places lists them all), how long it takes, and how many **points** it's worth
 - **How often it repeats**, for example *weekly* or *every 2 weeks, ends Mar 1*. A task that doesn't repeat shows its type instead, like *One-time*
 
 A task with **no one assigned** is up for grabs. Anyone in the house can do it. In fact anyone except a Guest can tick off *any* task, even one assigned to someone else, and the points go to whoever ticks it off.
@@ -133,7 +133,7 @@ Notifications show under the 🔔 bell, and on your phone if you use the [Androi
 
 *If you're allowed to:* tap **+ New task**, fill in the form, then tap **Add task**. Only the **Title** is required. Everything else is optional.
 
-![The new task form for a recurring chore: repeats, take turns, runs in cycles, time and points, checklist](images/task-create-form.png)
+![The new task form for a recurring chore: location buttons for each floor and room, repeats, take turns, runs in cycles, time and points, checklist](images/task-create-form.png)
 
 | Field | What it's for |
 | --- | --- |
@@ -144,7 +144,7 @@ Notifications show under the 🔔 bell, and on your phone if you use the [Androi
 | **Due date** / **Due time** | When it's due. Pick a date first; the time box unlocks after. Leave the time empty for "any time that day" |
 | **Assignee** | Who it's for. Leave as **Unassigned** so anyone can do it |
 | **Category** | A coloured label (**None** by default). Your household sets these up in **Settings → Categories** |
-| **Location** | **Whole house**, a whole floor (**All of** *floor*), or a room, listed under its floor (rooms with no floor are under **Other rooms**). Only shown if your household uses [rooms and floors](Rooms-and-Floors) |
+| **Location** | Tap every place the task is done in: whole floors (**All of** *floor*) and rooms, listed under their floor (rooms with no floor are under **Other rooms**). Tap a place again to take it off. Pick nothing for the **whole house**. Only shown if your household uses [rooms and floors](Rooms-and-Floors) |
 | **Time to complete (min)** / **Points** | How long it takes and what it's worth. Points are worked out from the time automatically. If you type your own points, they stop following the time; tick **Points follow time** to go back |
 | **Checklist** | Optional steps. Each step has its own **Minutes** and **Points** (the task's time and points are split between the steps), and a **Resets** box: unticks itself that many days after it's ticked. Values you set by hand are highlighted, and changing the task's total asks before it rescales them |
 

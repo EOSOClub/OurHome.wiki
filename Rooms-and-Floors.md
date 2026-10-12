@@ -61,8 +61,8 @@ You can reorganize or remove rooms and floors at any time without fear of deleti
 
 | What you delete | What happens to its contents |
 | --- | --- |
-| **A Room** | • Its tasks and inventory items automatically move to its **floor** (or to the whole house if it had no floor).<br>• Any NFC location tags assigned to this room are cleared.<br>• **No tasks, items, or checklists are deleted.** |
-| **A Floor** | • Its rooms stay intact and become **Not on a floor** (loose rooms).<br>• Any whole-floor tasks or items move to the **whole house**.<br>• **No rooms, tasks, or items are deleted.** |
+| **A Room** | • Its tasks and inventory items automatically move to its **floor** (or to the whole house if it had no floor).<br>• A task that was also in other places keeps those, and only goes to the whole house if none are left.<br>• Any NFC location tags assigned to this room are cleared.<br>• **No tasks, items, or checklists are deleted.** |
+| **A Floor** | • Its rooms stay intact and become **Not on a floor** (loose rooms).<br>• Any whole-floor tasks or items move to the **whole house** (a task that was also in other places keeps those instead).<br>• **No rooms, tasks, or items are deleted.** |
 
 > [!NOTE]
 > You're always asked to confirm, with a short summary of what will happen, before a room or floor is removed. Removing one also shows up on the **Activity** page.
@@ -76,8 +76,8 @@ Setting up your rooms unlocks organized views across the entire platform.
 ![Tasks sorted By room, grouped under floor and room headings](images/rooms-grouped-view.png)
 
 ### 1. In Tasks & Chores
-- **Set task location:** When creating or editing a task, pick a room or whole floor in the **Location** field.
-- **Group by room:** On the [Tasks & Chores](Tasks-and-Chores) page, open the **Sort** dropdown and select **By room**. Tasks are grouped by floor, then room. Tasks with no place are under *Whole house*. If you're allowed to edit everyone's tasks, you can also put the tasks in each room in the order you do them.
+- **Set task location:** When creating or editing a task, tap every room or whole floor it's done in under **Location**. A task can be in as many places as you like, or none for the whole house.
+- **Group by room:** On the [Tasks & Chores](Tasks-and-Chores) page, open the **Sort** dropdown and select **By room**. Tasks are grouped by floor, then room, and a task in several places shows under each one. Tasks with no place are under *Whole house*. If you're allowed to edit everyone's tasks, you can also put the tasks in each room in the order you do them. A task in several rooms keeps one spot in the order, so moving it up in one room moves it up in the others too.
 - **Perfect for cleaning days:** Walk room-by-room and check off everything in that space before moving to the next.
 
 ### 2. In Inventory
