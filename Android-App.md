@@ -24,7 +24,7 @@
 
 The app is designed for one-handed use:
 - **Bottom bar**: **Home**, **Tasks**, **Shop**, **Stock** (inventory), **Bills** and **Requests**. Tabs for features your household doesn't use are hidden.
-- **Top bar**: the **bell** opens your notifications, and the **⋮** menu has **Profile**, **Points**, **Activity**, **Settings** (Head of House and Managers), **Report a bug**, the theme (**Dark**, **Light** or **System default**) and **Sign out**.
+- **Top bar**: the **bell** opens your notifications, and the **⋮** menu has **Profile**, **Points**, **Activity**, **Household** (Head of House and Managers: add and manage members, see [Members & Roles](Members-and-Roles#on-the-android-app)), **Settings** (Head of House and Managers), **Report a bug**, the theme (**Dark**, **Light** or **System default**) and **Sign out**.
 - **Your role counts**: buttons for things your role can't do are hidden, just like on the website.
 
 > [!NOTE]

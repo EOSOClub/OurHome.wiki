@@ -91,7 +91,7 @@ flowchart TD
 
 Tap the **gear** (Manage) button next to a person to open their controls. What you see depends on who you are: the Head of House can manage everyone; a Manager can only manage Adults, Teens, Children and Guests.
 
-- **Edit details**: Change their **Name**, **Username** and **Email**, then tap **Save profile**.
+- **Edit details**: Change their **Name**, **Username** and **Email**, then tap **Save profile**. On your own row the email is greyed out: change your own email on your [Profile](Profile-and-Account), which asks for your password first.
 - **Change role**: Pick a new **Role** and confirm. Managers can only give roles below Manager, so only the Head of House can make someone a Manager. You can't change your own role.
 - **Reset password**: Type a new temporary password (or tap **Generate**), **Copy** it, and tap **Set password**. They're signed out everywhere straight away, and must choose their own password the next time they sign in. Give them the new password yourself; it isn't emailed.
 - **Make Head of House**: Only the Head of House sees this. After you confirm, that person becomes Head of House and **you become a Manager**.
@@ -100,6 +100,36 @@ Tap the **gear** (Manage) button next to a person to open their controls. What y
 Nobody can remove themselves or reset their own password here; use your [Profile](Profile-and-Account) for your own password.
 
 If the **Head of House** is locked out, the person who runs the server can reset their password from the **Server** page.
+
+---
+
+## On the Android app
+
+The Head of House and Managers can do all of the above from the [Android app](Android-App) too. Only the permissions grid (below) is still website-only.
+
+<!-- IMAGE PLACEHOLDER: android-household-screen.png -->
+> 📷 **Image Placeholder: `android-household-screen.png`**  
+> *The Household screen in the Android app: the household name with its pencil, the Add a member button, and the list of members with their roles.*
+
+1. Tap **⋮** (top right), then **Household**.
+2. At the top is your household's name. The Head of House can tap the **pencil** to rename it.
+3. Below that is everyone in the household, with their username, their role, and **Temp password** if they still need to choose their own. Pull down to refresh the list.
+
+**Adding someone:** tap **Add a member** and fill in the same details as on the website: name, username, email (optional), role and a temporary password (**Generate** and **Copy** are there too). Tap **Add** at the top right. A box then shows the username they sign in with; tap **Done** to hide it.
+
+**Changing someone:** tap their name. You can only open people you manage, and yourself.
+
+<!-- IMAGE PLACEHOLDER: android-household-member.png -->
+> 📷 **Image Placeholder: `android-household-member.png`**  
+> *A member opened in the Android app: name, username and email fields, the Role picker, Reset password, Make Head of House and Remove from household.*
+
+- **Name, username and email**: change them and tap **Save** at the top right. Your own email isn't shown here; change it on your Profile.
+- **Role**: pick a new one and confirm.
+- **Reset password**: type a new temporary password (or tap **Generate**), **Copy** it, and tap **Set password**.
+- **Make Head of House**: Head of House only. After you confirm, you become a Manager.
+- **Remove from household**: at the bottom. Confirm to remove them.
+
+The same rules apply as on the website: a Manager only manages people below Manager, and nobody can change their own role, reset their own password or remove themselves.
 
 ---
 
