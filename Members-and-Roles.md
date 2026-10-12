@@ -11,13 +11,14 @@ The **Household members** page is the control room for your household. The Head 
 | **Six household roles** | Clear roles tailored for families: Head, Manager, Adult, Teen, Child, and Guest. |
 | **One Head of House** | Exactly one primary admin at all times. Leadership can be transferred cleanly. |
 | **Easy onboarding** | Create accounts with a temporary password; people must choose their own the first time they sign in. |
+| **Supervision** | Choose which adults look after each child and teen. They can ring that child's phone. |
 | **Detailed permissions** | Choose what each role, or one particular person, can add, edit and delete on every page. |
 
 ---
 
 ## The Members screen
 
-![The Members page: the household name, everyone's role, and the Add a member and Permissions cards](images/members-overview.png)
+![The Members page: the household name, the Add a member card, everyone's role, and the Supervision card](images/members-overview.png)
 
 Open your account menu (your emoji or initials, top right) and choose **Household members**.
 
@@ -26,7 +27,7 @@ Open your account menu (your emoji or initials, top right) and choose **Househol
 
 The page title is your household's name. The Head of House can tap the **pencil** next to it to rename the household (1 to 80 characters).
 
-Below that is the **Add a member** card, then everyone in the household. Each person shows their username, a role badge, a crown if they're the Head of House, and a **Temp password** badge if they still need to choose their own password.
+Below that is the **Add a member** card, then everyone in the household. Each person shows their username, a role badge, a crown if they're the Head of House, and a **Temp password** badge if they still need to choose their own password. The Head of House also sees the [Supervision](#supervision) and [Permissions](#granular-permissions-grid) cards below the list.
 
 ---
 
@@ -107,7 +108,7 @@ If the **Head of House** is locked out, the person who runs the server can reset
 
 ## On the Android app
 
-The Head of House and Managers can do all of the above from the [Android app](Android-App) too. Only the permissions grid (below) is still website-only.
+The Head of House and Managers can do all of the above from the [Android app](Android-App) too. Only the Supervision and Permissions cards (below) are still website-only.
 
 <!-- IMAGE PLACEHOLDER: android-household-screen.png -->
 > 📷 **Image Placeholder: `android-household-screen.png`**  
@@ -132,6 +133,25 @@ The Head of House and Managers can do all of the above from the [Android app](An
 - **Remove from household**: at the bottom. Confirm to remove them.
 
 The same rules apply as on the website: a Manager only manages people below Manager, and nobody can change their own role, reset their own password or remove themselves.
+
+---
+
+## Supervision
+
+Only the **Head of House** sees the **Supervision** card, just below the list of members. It says which adults look after each child and teen.
+
+![The Supervision card: each child and teen with a tick box for every adult who may look after them](images/members-supervision.png)
+
+1. Find the child or teen. Everyone with the **Child** or **Teen** role has a row.
+2. Tick each adult who looks after them. Adults, Managers and the Head of House can be ticked; a child can have several. It saves as soon as you tick or untick.
+
+A row with nobody ticked says **Nobody supervises them yet**.
+
+**Why it's a list and not a role:** being an Adult or a Manager doesn't make someone a parent. A roommate or a grandparent may be an Adult in your household without looking after the children. Only the Head of House can change the list, so nobody can add themselves.
+
+**What it's for:** the adults ticked here can [ring that child's phone](Location-and-Map#ringing-a-childs-phone), loudly, even on silent. More parental controls are being built, and they'll use the same list: only these adults will be able to change a child's phone rules and get alerts about their phone.
+
+**When roles change:** if a child or teen becomes an Adult, or an adult becomes a Teen, Child or Guest, they leave the list. Changing the role back doesn't put them back; tick them again.
 
 ---
 

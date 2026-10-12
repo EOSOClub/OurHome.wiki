@@ -10,6 +10,7 @@ See who's home, get reminded about the shopping list when you walk into a store,
 - [Store reminders](#store-reminders)
 - [Home reminders](#home-reminders)
 - [Live location checks](#live-location-checks)
+- [Ringing a child's phone](#ringing-a-childs-phone)
 - [What's stored and who sees it](#whats-stored-and-who-sees-it)
 - [Questions](#questions)
 
@@ -20,11 +21,12 @@ See who's home, get reminded about the shopping list when you walk into a store,
 | Feature | How it works |
 | --- | --- |
 | **Your choice** | Nothing about where you are is shared until you turn it on in your Profile. You can turn it off any time. |
-| **Who's where** | Home, at a store or other saved place, or away, and since when. |
+| **Who's where** | Home, at a store or other saved place, or away, and since when, with each phone's battery. |
 | **Map** | The household's places on a map, with who is at each, and anyone away at the last spot their phone saw. |
 | **Store reminders** | Walk into a store and your phone shows what's still on that store's shopping lists. |
 | **Home reminders** | Get home and your phone tells you how many of your chores are due today. |
 | **Live checks** | If you allow it, an adult can see where you are right now for a few minutes. Your phone shows it the whole time. |
+| **Ring a phone** | An adult who looks after a child can make that child's phone ring loudly, even on silent. |
 | **No history** | Only your latest spot is kept, never a trail of where you've been. |
 
 You need the [Android app](Android-App) for your location to be shared. Without it, you can still see the Map and who's where on the website.
@@ -64,7 +66,7 @@ Sharing needs two permissions from Android, because the phone has to notice arri
 **How arriving and leaving work:**
 - You count as **arrived** after about **2 minutes** inside a place, so driving past a store doesn't count.
 - You count as **left** as soon as you're outside it.
-- Your phone only reports arriving and leaving. In between, nothing is sent.
+- Your phone only reports arriving and leaving. In between, the only thing it sends is its **battery level**, about once an hour (never where you are).
 
 > [!TIP]
 > **Battery:** Android does the watching itself, the same way it does for reminders in other apps, so it uses very little battery.
@@ -73,9 +75,11 @@ Sharing needs two permissions from Android, because the phone has to notice arri
 
 ## Who's where and the Map
 
-Once someone shares and their phone has reported in, the **Who's where** card appears on everyone's Home screen: each person who shares, where they are, and since when. **Map** at the top of the card opens the Map.
+Once someone shares and their phone has reported in, the **Who's where** card appears on everyone's Home screen: each person who shares, where they are, since when, and their phone's battery. **Map** at the top of the card opens the Map.
 
-![The Who's where card on the Home screen: each person who shares, where they are and since when](images/location-whos-where.png)
+![The Who's where card on the Home screen: each person who shares, their phone's battery, where they are and since when](images/location-whos-where.png)
+
+**Phone battery:** the level their phone last sent, like **64%**. It shows **charging** while the phone is plugged in, turns **red** at 20% or below (unless it's charging), and says how old it is when the phone hasn't sent one for over 2 hours (**41%, 3 h ago**), which usually means the phone is off, flat or out of signal. Phones send it about once an hour and whenever they arrive at or leave a place.
 
 The **Map** page is in your account menu (top-right) on a computer, under **More** on a phone, and in the **⋮** menu of the Android app.
 
@@ -183,9 +187,31 @@ If their phone can't be reached at all, you're told straight away and nothing st
 
 ---
 
+## Ringing a child's phone
+
+Can't get through to a child or teen? An adult who **looks after them** can make their phone ring loudly for up to **30 seconds**, even when it's on silent. Who looks after whom is the Head of House's choice, on the Members page (see [Supervision](Members-and-Roles#supervision)). Nobody else can ring them, and children can't ring anyone.
+
+![The Ring phone card on the Map page: each child the viewer looks after, with a Ring button](images/location-ring-phone.png)
+
+1. Open the **Map** (website or app). If you look after anyone, there's a **Ring phone** card listing them.
+2. Tap **Ring** next to their name.
+
+Their phone plays its alarm sound at full volume and vibrates, even on silent, until they tap **Stop** on the notification or 30 seconds pass. **Stop** works straight from the lock screen. Once their phone is unlocked, the notification says who rang. Afterwards the phone's alarm volume goes back to what it was.
+
+- It needs the [Android app](Android-App) signed in on their phone and instant phone alerts set up on your server. Without them the card says so, or you're told their phone couldn't be reached.
+- Each ring shows in the household's **Activity**, like "Alex rang Mia's phone".
+- It doesn't need location sharing: it works whether or not they share where they are.
+
+<!-- IMAGE PLACEHOLDER: android-ring-notification.png -->
+> 📷 **Image Placeholder: `android-ring-notification.png`**  
+> *The ring notification on a child's Android phone: "Alex Morgan is ringing your phone" with a Stop button.*
+
+---
+
 ## What's stored and who sees it
 
 - **Only your latest spot** is kept: where you last arrived or left, or a live check's last fix. Each new one replaces the old one. There is no history of where you've been.
+- **Only your latest battery level** is kept too, and only while you share your location.
 - During a live check, only its latest fix is kept, and it's cleared when the check ends.
 - **Turning sharing off deletes** where you were.
 - Everyone in your household who can open the Map can see who's where. Live check fixes are only for the person who started the check (and you).
