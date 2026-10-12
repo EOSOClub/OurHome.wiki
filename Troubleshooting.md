@@ -67,7 +67,7 @@ This is usually on purpose. Either:
 
 Your role never hides Tasks, Calendar, Shopping, Inventory, Bills or Requests; it only limits what you can change on them.
 
-On a phone, also check under **More** in the bottom bar. On a computer, **Points** and **Activity** are in your account menu (tap your emoji or initials).
+On a phone, also check under **More** in the bottom bar. On a computer, **Points**, **Map** and **Activity** are in your account menu (tap your emoji or initials).
 
 ### I can see something but can't add, change or delete it
 
@@ -100,6 +100,24 @@ The Settings page is only for the **Head of House** and **Managers**. Everyone e
 - Getting **too many**? Ask your Head of House: what you're allowed to edit on each page decides which reminders reach you.
 - For alerts **on your phone**, you need the [Android app](Android-App). Without extra setup it checks for new notifications about once an hour; for **instant** alerts, whoever runs your server needs to turn on push alerts. See [Phone Notifications](Phone-Notifications).
 - A feature your household doesn't use (for example Bills) sends no notifications, and its old ones disappear from the bell.
+
+---
+
+## Location
+
+### I'm not on the Map, or it says I'm away when I'm home
+
+- Sharing needs the **Android app**: open **⋮ → Profile → Location** in the app. It should say **All set**. If it asks for a step, follow it; location must be **Precise** and **Allow all the time**.
+- Arriving counts after about **2 minutes** inside the place's circle. If your home's circle is too small or in the wrong spot, the Head of House or a Manager can fix it in **Settings → Map places**.
+- If location was switched off on the phone, open the app once so it starts watching again.
+
+### A live check says "their phone hasn't answered"
+
+Their phone needs the Android app, signed in, with **Allow all the time** location and live checks allowed on their Profile. It also has to be on and online. Some phones (Samsung, Xiaomi, OnePlus and others) hold back apps to save battery: on their phone, set the app's **Battery** setting to **Unrestricted**.
+
+### "Live checks need instant phone alerts"
+
+Live checks only work when whoever runs your server has set up [instant phone alerts](Push-Notifications). Everything else on the Map works without them.
 
 ---
 

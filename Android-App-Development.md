@@ -15,6 +15,7 @@ OurHomeApp is the native Android companion for OurHome, developed with Kotlin an
 | **Networking** | OkHttp 5, kotlinx.serialization | Session cookies (kept in a persistent cookie jar), JSON parsing. |
 | **Background Work** | Android WorkManager | Hourly reminder poll and expedited push-sync execution. |
 | **Instant Alerts** | Firebase Cloud Messaging (FCM) | Optional content-free push notification triggers. |
+| **Location** | Google Play services location, MapLibre (OpenGL build) | Geofences for presence and store reminders, a `location` foreground service for live checks, and the Map screen with OpenStreetMap tiles. |
 
 **On this page:** [Local environment setup](#local-environment-setup) · [Architecture & code organization](#architecture--code-organization) · [Building, running & testing](#building-running--testing) · [Critical development rules](#critical-development-rules)
 
@@ -118,6 +119,7 @@ All source code lives under `OurHomeApp/src/main/java/com/eosoclub/ourhome/`:
 | `data/` | `ApiClient`, models, session and cookies, app settings, in-app updates, and the rules mirrored from the web (`Permissions.kt`, `Features.kt`, `Places.kt`, `TaskPoints.kt`, `ProfileStyle.kt`, `RequestAttention.kt`). |
 | `nfc/` | Tag reading and writing (`NfcScans.kt`, with `TagWriter` inside), tag ids (`TagIds.kt`), and `QuickScanActivity` (handles scans with the app closed). |
 | `notifications/` | The hourly WorkManager check (`RequestReminders`, which also drives the deadline, household, bug-report and app-update alerts), the FCM listener (`Push.kt`), the quick-scan notification, and the lock-screen rules (`LockScreen.kt`). |
+| `location/` | `Geofences.kt`: one geofence per map place (2-minute dwell for arriving, exit at once), reports through WorkManager, the store reminder, and re-registering after a reboot or update. `LiveChecks.kt`: `LiveCheckService`, the foreground service a live check runs in. The models and pure rules are in `data/Location.kt`; the Map screen is `ui/MapScreen.kt`. |
 
 Unit tests live in `OurHomeApp/src/test/` (`data`, `nfc`, `ui`).
 
@@ -162,7 +164,7 @@ Remember that people update the app when they choose to, so the server must keep
 ### 2. Lock-screen safety guarantees
 Every notification displayed by OurHomeApp must uphold user privacy:
 - Notifications must be created with `lockScreenSafe(...)`, masking private titles and hiding details behind "Unlock to see details".
-- Any notification action that changes server data (today: the quick-scan **−1**, **Amount…** and **Add to list**) must set `.setAuthenticationRequired(true)` so it can't run from a locked device.
+- Any notification action that changes server data (today: the quick-scan **−1**, **Amount…** and **Add to list**, and **Stop** on a live check) must set `.setAuthenticationRequired(true)` so it can't run from a locked device.
 - Tapping a notification opens `MainActivity`, which must never use `showWhenLocked`, `turnScreenOn` or `requestDismissKeyguard`.
 
 ### 3. Release builds and signing

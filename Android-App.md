@@ -1,6 +1,6 @@
 # 📱 Android App
 
-**Our Home** (the OurHomeApp project) is the Android app for your OurHome server. It puts your household in your pocket, and adds two things the website can't do: tapping NFC tags, and notifications on your phone.
+**Our Home** (the OurHomeApp project) is the Android app for your OurHome server. It puts your household in your pocket, and adds three things the website can't do: tapping NFC tags, notifications on your phone, and (if you choose) sharing your location.
 
 ---
 
@@ -11,6 +11,7 @@
 | **Your household on your phone** | Home screen, tasks with checklists, shopping lists, inventory, bills, requests, notifications, points and activity. |
 | **NFC tag scanning** | Tap NFC stickers on pantry shelves or doorways to update stock or open a room. |
 | **Phone notifications** | Reminders on your phone: about once an hour by default, or instantly if your server has [instant alerts](Phone-Notifications) turned on. |
+| **Location (optional)** | Share whether you're home or out, get store reminders, and see everyone on the Map. Off until you turn it on. |
 | **Lock-screen privacy** | Notification details are hidden on a locked phone, and anything that changes data needs the phone unlocked. |
 | **Dark by default** | A dark theme using your phone's colours (Material You). You can switch to Light or follow your phone's setting. |
 
@@ -24,7 +25,7 @@
 
 The app is designed for one-handed use:
 - **Bottom bar**: **Home**, **Tasks**, **Shop**, **Stock** (inventory), **Bills** and **Requests**. Tabs for features your household doesn't use are hidden.
-- **Top bar**: the **bell** opens your notifications, and the **⋮** menu has **Profile**, **Points**, **Activity**, **Household** (Head of House and Managers: add and manage members, see [Members & Roles](Members-and-Roles#on-the-android-app)), **Settings** (Head of House and Managers), **Report a bug**, the theme (**Dark**, **Light** or **System default**) and **Sign out**.
+- **Top bar**: the **bell** opens your notifications, and the **⋮** menu has **Profile**, **Points**, **Map**, **Activity**, **Household** (Head of House and Managers: add and manage members, see [Members & Roles](Members-and-Roles#on-the-android-app)), **Settings** (Head of House and Managers), **Report a bug**, the theme (**Dark**, **Light** or **System default**) and **Sign out**.
 - **Your role counts**: buttons for things your role can't do are hidden, just like on the website.
 
 > [!NOTE]
@@ -75,10 +76,20 @@ For a complete step-by-step tutorial on buying, placing, and programming tags, s
 
 ---
 
+## Location
+
+If you turn it on in **⋮ → Profile → Location**, your phone tells the household when you get to or leave home and the household's other saved places, reminds you about the shopping list when you walk into a store, and tells you how many of your chores are due when you get home. It needs **precise** location **all the time**; the Location card walks you through both permissions. Nothing is shared until you turn it on, and only your latest spot is kept.
+
+**⋮ → Map** shows the household's places and who is where. If you allow **live checks**, an adult can see where you are for a few minutes; your phone shows a notification the whole time.
+
+Everything about it, including the permission steps: [Location & Map](Location-and-Map).
+
+---
+
 ## Instant phone notifications
 
 Your phone tells you about the things that need you:
-- **What you're told about**: requests waiting for you, tasks that become yours or go overdue, stock running low, bills coming due, bug reports (Head of House), and new app versions.
+- **What you're told about**: requests waiting for you, tasks that become yours or go overdue, stock running low, bills coming due, bug reports (Head of House), new app versions, and, if you share your location, store reminders, chores due when you get home, and live checks on you.
 - **How fast**: the app checks about **once an hour** in the background. If whoever runs your server has turned on instant alerts (Firebase), it alerts you **straight away** instead.
 - **Privacy first**: even with instant alerts, Google only passes on a "something changed" signal. Your phone then fetches the details from your own server.
 - **Lock-screen safety**: notification details are hidden while your phone is locked, and anything that changes data needs the phone unlocked.

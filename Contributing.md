@@ -64,10 +64,11 @@ To maintain stability across the ecosystem, all contributions must follow these 
   | `taskPoints.ts` | `TaskPoints.kt` |
   | `profile.ts` | `ProfileStyle.kt` |
   | `requestAttention.ts` | `RequestAttention.kt` |
+  | `location.ts` (live check labels, `fixAge`) | `Location.kt` |
 
   If you change one side, update the other in the same piece of work.
 - **Old app versions keep running**: phones update when people choose to, so the API should keep accepting what older app builds send (the code has several examples, such as media requests that still call the old "accept" step).
-- **Privacy-preserving push**: Push notifications sent via Google Firebase Cloud Messaging must remain content-free wake-up pings (`{ type: "sync", reason }`). Never include personal names, tasks, or financial amounts in external push payloads.
+- **Privacy-preserving push**: Push notifications sent via Google Firebase Cloud Messaging must remain content-free wake-up pings (`{ type: "sync", reason }`, or for live location checks `{ type: "live_check" | "live_check_stop", checkId }`). Never include personal names, tasks, places, locations or financial amounts in external push payloads; the phone fetches those from the server.
 
 ---
 

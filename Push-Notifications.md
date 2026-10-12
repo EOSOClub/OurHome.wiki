@@ -15,7 +15,7 @@ This page is for whoever runs the server. For what household members see, and ho
 | **Server side** | One secret in the server's `.env`: `FIREBASE_SERVICE_ACCOUNT`. |
 | **App side** | The Android app must be built with your Firebase file (`google-services.json`). |
 | **Easiest setup** | The deploy script walks you through it: `./deploy.sh -s`. |
-| **If it breaks** | The hourly check keeps working, so alerts are only slower. |
+| **If it breaks** | The hourly check keeps working, so alerts are only slower. [Live location checks](Location-and-Map#live-location-checks) need it, though: without it they can't start. |
 
 **On this page:** [What passes through Google](#what-passes-through-google) · [Setting it up with the deploy script](#setting-it-up-with-the-deploy-script) · [Setting it up by hand](#setting-it-up-by-hand) · [Checking it works](#checking-it-works) · [Server log messages](#server-log-messages) · [Whose phones are alerted](#whose-phones-are-alerted) · [For developers](#for-developers)
 
@@ -25,8 +25,10 @@ This page is for whoever runs the server. For what household members see, and ho
 
 When something happens, OurHome sends each affected phone a message through Firebase that only says "sync", plus a one-word reason such as `request` or `reminder`. The phone then asks **your own server** directly what's new, and builds the alert itself.
 
-- **Google sees:** that message and an anonymous id for each phone (a "device token").
-- **Google never sees:** member names, task titles, stock, bill amounts or request details.
+A [live location check](Location-and-Map#live-location-checks) sends one other kind of message, to the person being checked: "start a live check" or "stop the live check", with the check's id (a code number). Their phone asks your server who is checking and for how long, and sends its location only to your server.
+
+- **Google sees:** those messages and an anonymous id for each phone (a "device token").
+- **Google never sees:** member names, task titles, stock, bill amounts, request details, places or anyone's location.
 
 ---
 
@@ -111,7 +113,7 @@ In your copy of the `OurHomeApp` code:
 | Log line | What it means | What to do |
 | --- | --- | --- |
 | `[push] sync (request): 1/1 device(s) reached` | Working. The reason is in brackets. | Nothing. |
-| `…, 1 dead token(s) removed` | A phone that uninstalled the app, or cleared its data, was taken off the list. | Nothing, this is normal. |
+| `[push] live_check: 1/1 device(s) reached` | A live location check reached the person's phone (`live_check_stop` when it's stopped). | Nothing. || `…, 1 dead token(s) removed` | A phone that uninstalled the app, or cleared its data, was taken off the list. | Nothing, this is normal. |
 | No `[push]` lines at all | Either `FIREBASE_SERVICE_ACCOUNT` isn't set, or that person has no phone signed in. | Check `.env`, restart, and sign in on the phone. |
 | `FIREBASE_SERVICE_ACCOUNT is not valid JSON (or base64 of it); push is off.` | The value was cut short or encoded wrongly. | Encode the file again and paste the whole value. |
 | `FIREBASE_SERVICE_ACCOUNT is missing project_id, client_email or private_key; push is off.` | It's not a service account key, or parts are missing. | Download a fresh key from **Service accounts**. |
@@ -134,6 +136,8 @@ Waking a phone doesn't always mean an alert: the phone checks for itself, and on
 | A bug report is sent | Everyone who handles bug reports (the Head of House). |
 | A new app version is built | Every signed-in phone in each household that hasn't been told about that version yet. |
 | The 15-minute check finds a new reminder (overdue task, low stock, bill due) | The people the reminder is for, plus whoever manages that page. |
+| A map place is added, changed or removed | Every phone in the household, so they watch the right places. |
+| A live location check starts, or the person checking stops it | Only the phone of the person being checked. |
 
 ---
 
@@ -142,7 +146,7 @@ Waking a phone doesn't always mean an alert: the phone checks for itself, and on
 <details>
 <summary>Message format, endpoints and phone registration</summary>
 
-**The message.** A data-only FCM HTTP v1 message, `{ "type": "sync", "reason": "<reason>" }`, where the reason is `task`, `request`, `bug_report`, `app_update` or `reminder`. It's sent as high priority with a one-hour time-to-live. The server signs its own Google OAuth requests from the service account key, so no Google SDK is needed.
+**The message.** A data-only FCM HTTP v1 message, `{ "type": "sync", "reason": "<reason>" }`, where the reason is `task`, `request`, `bug_report`, `app_update`, `reminder` or `map_places`. Live location checks add `{ "type": "live_check", "checkId": "<id>" }` and `{ "type": "live_check_stop", "checkId": "<id>" }`, sent only to the checked member's phones; for those the server waits for Firebase's answer, and refuses the check when no phone was reached. Android only lets a high-priority push start the location service that a check runs in. Every message is sent as high priority with a one-hour time-to-live. The server signs its own Google OAuth requests from the service account key, so no Google SDK is needed.
 
 **Phone registration.** After sign-in, the app sends its FCM token to `POST /api/push/devices` (`{ token }`). The server answers `{ ok: true, data: { pushEnabled } }`, where `pushEnabled` says whether the server has a key. Signing out calls `POST /api/push/devices/delete`, which answers `{ ok: true, data: { removed: true } }`.
 

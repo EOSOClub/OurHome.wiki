@@ -1,6 +1,6 @@
 # ⚙️ Household Settings
 
-The **Settings** page is where the Head of House and Managers set up the household: the time zone and points rate, rooms and floors, categories, the Paperless bill import, Home Assistant, NFC tags, and downloading a copy of everything.
+The **Settings** page is where the Head of House and Managers set up the household: the time zone and points rate, rooms and floors, map places and live location checks, categories, the Paperless bill import, Home Assistant, NFC tags, and downloading a copy of everything.
 
 Turning whole features on or off (Bills, Requests and so on) isn't done here: that's up to whoever runs the server, on the **Server** page (see [below](#the-server-page-server-admin-only)). Renaming the household and setting permissions are on [Household members](Members-and-Roles).
 
@@ -12,6 +12,8 @@ Turning whole features on or off (Bills, Requests and so on) isn't done here: th
 | --- | --- | --- |
 | **Task points** | Minutes per point, the household time zone, and the day weeks start. | Head of House |
 | **Rooms & floors** | Set up the layout of your home. | Head & Managers |
+| **Map places** | Home, stores and other spots, for who's where and store reminders. | Head & Managers |
+| **Live location checks** | How long a check may run and how often it may update. | Head of House |
 | **Categories** | Create and colour-code categories for tasks, shopping and inventory. | Head & Managers |
 | **Paperless bill import** | Connect your document archive so bills import themselves. | Head connects; Managers can check status |
 | **Home Assistant connection** | Create tokens so Home Assistant can read stock or send scans. | Head & Managers |
@@ -29,7 +31,7 @@ Open your account menu (your emoji or initials, top right) and choose **Settings
 > [!NOTE]
 > Only the **Head of House** and **Managers** can use Settings. This comes with the role and can't be changed in the permissions grid. Everyone else sees a short note saying so.
 
-Some cards only appear when they're useful: **Rooms & floors** while your household uses Tasks or Inventory, **Paperless bill import** while it uses Bills, and **NFC tags** while it uses Inventory.
+Some cards only appear when they're useful: **Rooms & floors** while your household uses Tasks or Inventory, **Map places** and **Live location checks** while it uses Location, **Paperless bill import** while it uses Bills, and **NFC tags** while it uses Inventory.
 
 ---
 
@@ -52,6 +54,44 @@ Your household's time zone, typed as a name like `Europe/London` or `America/Chi
 
 ### 3. Weeks start on
 The day your weekly points (and the leaderboard on the Home screen) start again. Pick any day; the default is **Sunday**.
+
+---
+
+## Map places
+
+Map places are the spots the Android app watches for people who share their location: your **home**, the **stores** you shop at, and **other** places such as a school or work. They drive the Home screen's **Who's where** card, the **Map**, and store reminders. How it all looks to the household is on [Location & Map](Location-and-Map).
+
+![The Map places card in Settings: Home, a store that reminds about Groceries, and a school, each with how close counts as there](images/location-map-places-card.png)
+
+1. Tap **+ Place**.
+2. Give it a **Name** and choose its **Kind**: Home, Store or Other. A household has one home.
+3. Put the pin where it is, in any of three ways:
+   - type into **Find an address** and tap **Search**, then pick a match;
+   - tap **Use my location** if you're there right now;
+   - or just tap the map.
+4. Choose how close **Counts as there within**: 150 m, 250 m, 500 m, 1 km or 2 km. Phones can't tell much closer than 150 m; use more for a big store or its parking lot. The circle on the map shows it.
+5. For a store, tick the shopping lists to **Remind about these lists on arrival**.
+6. Tap **Save**.
+
+![The Edit map place window: name, kind, address search, a map with the pin and its circle, how close counts as there, and the lists to remind about](images/location-map-place-dialog.png)
+
+- Tap the **pencil** to change a place, or the **bin** to remove it. Phones stop watching a removed place, and anyone there shows as away.
+- Changes reach phones straight away with [instant phone alerts](Push-Notifications), otherwise within the hour.
+- **Address search** sends what you type to OpenStreetMap from your server. The map pictures come from OpenStreetMap too.
+- Map places don't make anyone share: each person turns sharing on for themselves on their Profile.
+
+---
+
+## Live location checks
+
+The **Live location checks** card (Head of House only) sets the limits for [live checks](Location-and-Map#live-location-checks), where an adult sees where someone is right now for a few minutes. Whoever starts a check picks within these limits.
+
+![The Live location checks card in Settings: the longest a check may run and how often it may update](images/location-live-check-limits.png)
+
+- **Longest check**: from 5 minutes up to 2 hours. Default **30 minutes**.
+- **Most often**: from every 15 seconds up to every 2 minutes. Default **every 15 seconds**. More often uses more of their phone's battery.
+
+Live checks only work when your server has [instant phone alerts](Push-Notifications) set up, because that's how the other person's phone is told to start.
 
 ---
 
@@ -103,7 +143,7 @@ The Head of House can download a copy of everything the household has stored, at
 
 - Scroll to the **Export household data** card.
 - Click **Download export**.
-- You get one file (JSON, a plain-text data format) with your members, tasks and points, bills, shopping, stock, requests, calendar and activity. **Passwords and connection tokens are never included.**
+- You get one file (JSON, a plain-text data format) with your members, tasks and points, bills, shopping, stock, requests, calendar and activity. **Passwords and connection tokens are never included.** Neither is anyone's location or location sharing choice: after a restore, everyone turns sharing back on themselves.
 
 The person who runs the server can load this file back in as a household (**Restore from export** on the Server page). For full server backups, see [MongoDB backups](MongoDB#backups--restoration).
 
@@ -115,6 +155,8 @@ The person who runs the server can load this file back in as a household (**Rest
 | --- | :-: | :-: | :-: |
 | **Task points** | ✅ | ❌ | ❌ |
 | **Rooms & floors** | ✅ | ✅ | ❌ |
+| **Map places** | ✅ | ✅ | ❌ |
+| **Live location checks** | ✅ | ❌ | ❌ |
 | **Categories** | ✅ | ✅ | ❌ |
 | **Paperless bill import** | ✅ | Status & Check now only | ❌ |
 | **Home Assistant connection** | ✅ | ✅ | ❌ |
@@ -125,7 +167,7 @@ The person who runs the server can load this file back in as a household (**Rest
 
 Whoever runs the OurHome server (usually the person who set it up, and often also a Head of House) has an extra **Server** item in their account menu. It covers every household on the server:
 
-- **Households**: add a household (with its Head of House), choose which **features** it has (Tasks, Points, Calendar, Shopping, Inventory, Bills, Requests), turn a household off or on, reset its Head of House's password, delete it, **restore** one from an export file, and allow a household's Paperless to be on the server's own network.
+- **Households**: add a household (with its Head of House), choose which **features** it has (Tasks, Points, Calendar, Shopping, Inventory, Bills, Requests, Location), turn a household off or on, reset its Head of House's password, delete it, **restore** one from an export file, and allow a household's Paperless to be on the server's own network.
 - **Security**: whether people can sign in over the home network (plain `http://`) or only at your secure `https://` address.
 - **Contact messages**: messages sent through the contact form on the sign-in page.
 

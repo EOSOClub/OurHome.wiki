@@ -124,6 +124,7 @@ If your household has Points turned off, tasks still work; you just don't see po
 
 - **Your turn:** when a task becomes yours (someone assigns it to you, it's your turn in a rotation, or a repeating task comes back round), you get a notification. You only ever have one per task, and it clears once the task is done, archived or deleted. You aren't notified about changes you made yourself.
 - **Overdue:** if a task goes overdue, a reminder goes to the person it's assigned to, whoever created it, and anyone allowed to edit everyone's tasks (by default, the Head of House). OurHome checks for overdue tasks every 15 minutes, and whenever someone opens their notifications. A task with a due date but no time counts as overdue from the next day. If [email is set up](FAQ#why-should-i-add-my-email-address), the same people also get one email when the reminder first appears.
+- **When you get home:** if you share your location with the Android app, your phone tells you how many of your tasks are due today as you arrive home (*"You're home: 3 chores due"*). See [Home reminders](Location-and-Map#home-reminders).
 
 Notifications show under the 🔔 bell, and on your phone if you use the [Android app](Android-App).
 

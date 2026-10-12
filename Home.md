@@ -53,6 +53,7 @@ Everyday guides for household members.
 - [Bills & Payments](Bills-and-Payments): upcoming bills and what's been paid
 - [Calendar](Calendar): everything with a date on it
 - [Requests](Requests): movie/TV and maintenance requests
+- [Location & Map](Location-and-Map): who's home, store reminders and live location checks (each person chooses)
 - [Notifications & Reminders](Notifications-and-Reminders)
 - [Your Profile & Account](Profile-and-Account)
 

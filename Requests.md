@@ -125,4 +125,4 @@ For more details on role permissions, see [Members & Roles](Members-and-Roles).
 
 ---
 
-**Next:** [Notifications](Notifications-and-Reminders) · Back to [Home](Home)
+**Next:** [Location & Map](Location-and-Map) · Back to [Home](Home)

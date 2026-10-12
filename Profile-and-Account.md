@@ -12,6 +12,7 @@ The **Profile** page is where you manage how you appear in OurHome. Pick your av
 | **Household directory** | See everyone's emoji, role, bio and birthday. |
 | **Your numbers** | Tasks you've completed, tasks waiting for you, and shopping items you've ticked off. |
 | **Account & password** | Change your display name, username, email or password. |
+| **Location** | Choose whether to share where you are, and whether adults may check where you are for a few minutes. |
 | **Android app** | Download the Android app your server has built. |
 
 ---
@@ -88,6 +89,16 @@ When your account is new or the Head of House has reset your password, OurHome m
 
 ---
 
+## Location
+
+If your household uses Location, a **Location** card lets you decide, for yourself only:
+- **Share my location with the household**: with the Android app, your phone tells the household when you get to or leave home, a store or another saved place. Only your latest spot is kept.
+- **Allow live checks**: an adult can see where you are for a few minutes. Your phone shows it the whole time.
+
+Both are off until you turn them on. The card also shows a live check running on you (with **Stop**) and every check on you in the last 30 days. Everything else is on [Location & Map](Location-and-Map).
+
+---
+
 ## Android companion app download
 
 If whoever runs your server has built the Android app, an **Android app** card appears on your profile page.
@@ -108,7 +119,7 @@ More: [Android App](Android-App).
 
 ## Who can do what
 
-Every household member, whatever their role, can change their own profile, about-me details and password. Nobody can change someone else's About me.
+Every household member, whatever their role, can change their own profile, about-me details, password and location choices. Nobody can change someone else's About me, or turn on someone else's location sharing.
 
 The Head of House (and Managers, for the people below them) can also change your name, username, email and role, and reset your password, from **Household members**.
 

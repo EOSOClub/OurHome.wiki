@@ -63,6 +63,8 @@ flowchart TD
 
 **Tasks are the exception:** out of the box, only the Head of House can create, edit or delete tasks. Give other roles task permissions in the grid below if you want them to.
 
+**Location is each person's own choice.** No role can turn on someone else's location sharing. **Adults and above** (Adult, Manager, Head of House) can start a [live location check](Location-and-Map#live-location-checks), but only on someone who has allowed it themselves; Teens, Children and Guests can't start one. **Map places** are set up by the Head of House and Managers, like the rest of Settings.
+
 > [!IMPORTANT]
 > Roles only control what people can **change**. Everyone, Guests included, can **see** every page, including Bills. If that's a problem, ask whoever runs your server to turn the feature off.
 

@@ -18,7 +18,9 @@ A few **optional** extras do involve outside services, depending on how your hou
 
 | Extra | Outside service | What it sees |
 | --- | --- | --- |
-| **Instant phone alerts** (Android app) | Google (Firebase) | Only a "something changed, check for updates" signal. No task names, bills or other details. Your phone then fetches those directly from your own server. |
+| **Instant phone alerts** (Android app) | Google (Firebase) | Only a "something changed, check for updates" signal (or, for a live location check, "start" or "stop" with a code number). No task names, bills, places or other details. Your phone then fetches those directly from your own server. |
+| **Maps** ([Location & Map](Location-and-Map)) | OpenStreetMap | The map pictures for the area you're looking at, loaded by your browser or phone. Not who is where. |
+| **Address search** for map places (Settings) | OpenStreetMap | The address you type, sent from your server |
 | **Reaching OurHome from outside the house** | Often Cloudflare, or another tunnel or proxy service | Your OurHome traffic passes through their network on its way to you |
 | **Emails** (password resets, reminders, copies of bug reports, the sign-in page contact form) | The email service your server is set up to send through | The emails it sends |
 | **Contact form spam check** | Cloudflare (Turnstile) | That someone is filling in the form |
@@ -99,6 +101,10 @@ Often both are the same person.
 ### What are points?
 
 Tasks are worth **points**, based on how long they're expected to take (the Head of House sets how many minutes of work make one point). Do the task and you earn its points. Your weekly total and how you rank in the house show on your Home screen, with more detail on the **Points** page. It's a friendly way to see who's pitching in.
+
+### Can the household see where I am?
+
+Only if you turn it on. Location sharing is off for everyone until each person turns it on for themselves in their Profile, and it needs the Android app. When it's on, the household sees whether you're home, at one of the household's saved places, or away (and where your phone last saw you), never a history. Live checks, where an adult sees where you are right now for a few minutes, need a second switch, show a notification on your phone the whole time, and are listed on your Profile. See [Location & Map](Location-and-Map).
 
 ### Why don't I see Bills, Inventory or another page?
 

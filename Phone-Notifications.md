@@ -9,7 +9,7 @@ The [Android app](Android-App) tells you about tasks, requests, low stock and bi
 | | |
 | --- | --- |
 | **How fast** | About once an hour, or within seconds if your server has [instant alerts](Push-Notifications). |
-| **What you get** | Requests waiting for you, your tasks and reminders, low stock, bills coming due, maintenance deadlines, tag scans, and app updates. |
+| **What you get** | Requests waiting for you, your tasks and reminders, low stock, bills coming due, maintenance deadlines, tag scans, app updates, and, if you share your location, store reminders, chores due when you get home, and live location checks. |
 | **On a locked phone** | Only a general title like *Household reminder* and *Unlock to see details*. |
 | **Turning types off** | Each type can be switched off or silenced in Android's settings. |
 | **Battery** | No always-on connection. The app wakes up briefly to check. |
@@ -29,7 +29,7 @@ There are two ways, and the second one is optional:
 1. **The hourly check (always on).** About once an hour, the app asks your OurHome server whether there's anything new for you, and shows an alert if there is. It also repeats the reminder about any request still waiting for you.
 2. **Instant alerts (if your server has them).** When something happens, the server sends your phone a tiny "check now" signal through Google's free Firebase service. The phone then checks straight away. The signal contains no names, amounts or task details: your phone fetches those directly from your own server, so Google never sees them.
 
-Instant alerts are sent when a task becomes yours, a request is made, changed, accepted, finished or withdrawn, a bug report comes in, a new app version is ready, or OurHome's 15-minute check spots something new (an overdue task, low or running-out stock, a bill coming due). Changes you make yourself don't alert you.
+Instant alerts are sent when a task becomes yours, a request is made, changed, accepted, finished or withdrawn, a bug report comes in, a new app version is ready, or OurHome's 15-minute check spots something new (an overdue task, low or running-out stock, a bill coming due). Changes you make yourself don't alert you. They also tell phones when the household's map places change, and start or stop a [live location check](Location-and-Map#live-location-checks) (which only works with instant alerts).
 
 You can tell whether your server has instant alerts on your OurHome **Profile** page: the **Android app** card says *Built for this server, with instant alerts.*
 
@@ -51,6 +51,9 @@ Each type is a separate Android "notification category", so you can decide how e
 | **Maintenance deadlines** | For a maintenance request you accepted: when it's due tomorrow, due today, then once a day while it's overdue. The person who asked gets one alert when it goes overdue. |
 | **Bug reports** | For the Head of House, when someone sends a bug report. |
 | **App updates** | A newer version of the app is ready on your server. |
+| **Store reminders** | You arrived at a store whose shopping lists still have something on them. Needs [location sharing](Location-and-Map#store-reminders). |
+| **Home reminders** | You got home and some of your tasks are due today, at most once every 4 hours. Needs [location sharing](Location-and-Map#home-reminders). |
+| **Live location checks** | Shown the whole time someone in the household is [checking where you are](Location-and-Map#when-someone-checks-on-you), with a **Stop** button. |
 
 To turn a category off or make it silent, open Android **Settings → Apps → Our Home → Notifications**.
 
@@ -62,8 +65,8 @@ To turn a category off or make it silent, open Android **Settings → Apps → O
 > 📷 **Image Placeholder: `push-lock-screen-privacy.png`**  
 > *Side-by-side comparison of a notification on a locked screen showing generic placeholder text vs. unlocked screen showing full task details.*
 
-- **Nothing private shows while your phone is locked** (with a PIN, pattern, fingerprint or face). You only see a general title, such as *Household reminder*, *A request is waiting for you* or *Tag scanned*, and *Unlock to see details*.
-- **Buttons that change something ask you to unlock first.** The only alert buttons that change anything are the tag-scan buttons (**−1**, **Amount…** and **Add to list**).
+- **Nothing private shows while your phone is locked** (with a PIN, pattern, fingerprint or face). You only see a general title, such as *Household reminder*, *A request is waiting for you*, *Tag scanned*, *Shopping reminder*, *Chores reminder* or *Location check running*, and *Unlock to see details*.
+- **Buttons that change something ask you to unlock first.** The only alert buttons that change anything are the tag-scan buttons (**−1**, **Amount…** and **Add to list**) and **Stop** on a live location check.
 - **Tapping an alert never skips your lock.** Android asks you to unlock before the app opens.
 
 ---

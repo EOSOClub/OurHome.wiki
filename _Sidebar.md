@@ -13,6 +13,7 @@
 - [Bills & Payments](Bills-and-Payments)
 - [Calendar](Calendar)
 - [Requests](Requests)
+- [Location & Map](Location-and-Map)
 - [Notifications](Notifications-and-Reminders)
 - [Profile & Account](Profile-and-Account)
 
