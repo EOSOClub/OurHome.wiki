@@ -11,7 +11,7 @@ The **Household members** page is the control room for your household. The Head 
 | **Six household roles** | Clear roles tailored for families: Head, Manager, Adult, Teen, Child, and Guest. |
 | **One Head of House** | Exactly one primary admin at all times. Leadership can be transferred cleanly. |
 | **Easy onboarding** | Create accounts with a temporary password; people must choose their own the first time they sign in. |
-| **Supervision** | Choose which adults look after each child and teen. They can ring that child's phone. |
+| **Supervision** | Choose which adults look after each child and teen. They can ring that child's phone and require their location. |
 | **Detailed permissions** | Choose what each role, or one particular person, can add, edit and delete on every page. |
 
 ---
@@ -64,7 +64,7 @@ flowchart TD
 
 **Tasks are the exception:** out of the box, only the Head of House can create, edit or delete tasks. Give other roles task permissions in the grid below if you want them to.
 
-**Location is each person's own choice.** No role can turn on someone else's location sharing. **Adults and above** (Adult, Manager, Head of House) can start a [live location check](Location-and-Map#live-location-checks), but only on someone who has allowed it themselves; Teens, Children and Guests can't start one. **Map places** are set up by the Head of House and Managers, like the rest of Settings.
+**Location is each person's own choice.** No role can turn on someone else's location sharing. **Adults and above** (Adult, Manager, Head of House) can start a [live location check](Location-and-Map#live-location-checks), but only on someone who has allowed it themselves; Teens, Children and Guests can't start one. The one exception comes from [Supervision](#supervision), not from a role: an adult who looks after a child or teen can make their sharing required. **Map places** are set up by the Head of House and Managers, like the rest of Settings.
 
 > [!IMPORTANT]
 > Roles only control what people can **change**. Everyone, Guests included, can **see** every page, including Bills. If that's a problem, ask whoever runs your server to turn the feature off.
@@ -149,7 +149,7 @@ A row with nobody ticked says **Nobody supervises them yet**.
 
 **Why it's a list and not a role:** being an Adult or a Manager doesn't make someone a parent. A roommate or a grandparent may be an Adult in your household without looking after the children. Only the Head of House can change the list, so nobody can add themselves.
 
-**What it's for:** the adults ticked here can [ring that child's phone](Location-and-Map#ringing-a-childs-phone), loudly, even on silent. More parental controls are being built, and they'll use the same list: only these adults will be able to change a child's phone rules and get alerts about their phone.
+**What it's for:** the adults ticked here can [ring that child's phone](Location-and-Map#ringing-their-phone), loudly, even on silent, and [make their location sharing required](Location-and-Map#requiring-their-location). They're also the ones [told if that child's phone goes quiet](Location-and-Map#their-phone), and the only ones who can [see their app usage](Location-and-Map#their-app-usage). More parental controls are being built, and they'll use the same list: only these adults will be able to change a child's phone rules and get alerts about their phone.
 
 **When roles change:** if a child or teen becomes an Adult, or an adult becomes a Teen, Child or Guest, they leave the list. Changing the role back doesn't put them back; tick them again.
 

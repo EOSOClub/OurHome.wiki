@@ -1,6 +1,6 @@
 # 📍 Location & Map
 
-See who's home, get reminded about the shopping list when you walk into a store, and, when it matters, check where someone is right now. Everything here is **off until each person turns it on for themselves**.
+See who's home, get reminded about the shopping list when you walk into a store, and, when it matters, check where someone is right now. Everything here is **off until each person turns it on for themselves**. The one exception is a child or teen whose sharing an adult who looks after them has made [required](#requiring-their-location).
 
 **On this page:**
 - [At a glance](#-at-a-glance)
@@ -10,7 +10,7 @@ See who's home, get reminded about the shopping list when you walk into a store,
 - [Store reminders](#store-reminders)
 - [Home reminders](#home-reminders)
 - [Live location checks](#live-location-checks)
-- [Ringing a child's phone](#ringing-a-childs-phone)
+- [People you look after](#people-you-look-after)
 - [What's stored and who sees it](#whats-stored-and-who-sees-it)
 - [Questions](#questions)
 
@@ -26,7 +26,7 @@ See who's home, get reminded about the shopping list when you walk into a store,
 | **Store reminders** | Walk into a store and your phone shows what's still on that store's shopping lists. |
 | **Home reminders** | Get home and your phone tells you how many of your chores are due today. |
 | **Live checks** | If you allow it, an adult can see where you are right now for a few minutes. Your phone shows it the whole time. |
-| **Ring a phone** | An adult who looks after a child can make that child's phone ring loudly, even on silent. |
+| **People you look after** | An adult who looks after a child or teen can ring their phone loudly, even on silent, make their location sharing required, see their app usage, and is told if their phone goes quiet. |
 | **No history** | Only your latest spot is kept, never a trail of where you've been. |
 
 You need the [Android app](Android-App) for your location to be shared. Without it, you can still see the Map and who's where on the website.
@@ -46,6 +46,8 @@ Open your **Profile** (your emoji or initials in the top-right corner, then your
 - **Allow live checks** (shows once sharing is on): lets an adult in the household see where you are for a few minutes. See [Live location checks](#live-location-checks).
 
 Turning sharing **off** deletes where you were straight away, and your phone stops watching. Turning live checks off ends a check that's running on you.
+
+If an adult who looks after you has made your sharing **required**, the card says so and the sharing switch is greyed out. See [Requiring their location](#requiring-their-location).
 
 ---
 
@@ -149,6 +151,7 @@ Sometimes "away, left 2 hours ago" isn't enough: someone is late home and not an
 
 - **Adults, Managers and the Head of House** can start a check.
 - They can only check someone who **shares their location and has turned on Allow live checks**.
+- The exception: someone whose sharing is [required](#requiring-their-location) can be checked by the adults who look after them, even with Allow live checks off.
 - Nobody can check themselves, and only one person can check someone at a time.
 - The person being checked needs the Android app, with **Allow all the time** location. Your server also needs [instant phone alerts](Push-Notifications) set up, because that's how their phone is told to start.
 
@@ -177,7 +180,7 @@ If their phone can't be reached at all, you're told straight away and nothing st
 ### When someone checks on you
 
 - Your phone shows a notification for the **whole** check: *"Alex Morgan is checking where you are"*, until when, and how often your location is sent. Android requires it: the check can't run without it.
-- Tap **Stop** on the notification to end it. Android asks you to unlock first.
+- Tap **Stop** on the notification to end it. Android asks you to unlock first. If your sharing is required, a check by an adult who looks after you has no **Stop**.
 - On a locked phone the notification just says **Location check running**.
 - Your **Profile → Location** card shows the running check (with **Stop**) and a list of every check on you in the last 30 days: who checked, how long it ran, whether you stopped it, and whether your phone answered.
 
@@ -187,24 +190,60 @@ If their phone can't be reached at all, you're told straight away and nothing st
 
 ---
 
-## Ringing a child's phone
+## People you look after
 
-Can't get through to a child or teen? An adult who **looks after them** can make their phone ring loudly for up to **30 seconds**, even when it's on silent. Who looks after whom is the Head of House's choice, on the Members page (see [Supervision](Members-and-Roles#supervision)). Nobody else can ring them, and children can't ring anyone.
+Who looks after which child or teen is the Head of House's choice, on the Members page (see [Supervision](Members-and-Roles#supervision)). If you look after anyone, you get a **People you look after** page with each of them, their phone's status, a **Ring** button, and the **Location required** and **Share app usage** switches. On the website it's in your account menu (tap your picture) and, on a phone, under **More**. In the app, it's in the **⋮** menu at the top. It only shows up for people who look after someone, and children can't use it on anyone.
 
-![The Ring phone card on the Map page: each child the viewer looks after, with a Ring button](images/location-ring-phone.png)
+![The People you look after page: each child with their phone's status, a Ring button, and the Location required and Share app usage switches](images/location-look-after.png)
 
-1. Open the **Map** (website or app). If you look after anyone, there's a **Ring phone** card listing them.
-2. Tap **Ring** next to their name.
+### Ringing their phone
+
+Can't get through to them? Tap **Ring** next to their name to make their phone ring loudly for up to **30 seconds**, even when it's on silent.
 
 Their phone plays its alarm sound at full volume and vibrates, even on silent, until they tap **Stop** on the notification or 30 seconds pass. **Stop** works straight from the lock screen. Once their phone is unlocked, the notification says who rang. Afterwards the phone's alarm volume goes back to what it was.
 
-- It needs the [Android app](Android-App) signed in on their phone and instant phone alerts set up on your server. Without them the card says so, or you're told their phone couldn't be reached.
+- It needs the [Android app](Android-App) signed in on their phone and instant phone alerts set up on your server. Without them the page says so, or you're told their phone couldn't be reached.
 - Each ring shows in the household's **Activity**, like "Alex rang Mia's phone".
 - It doesn't need location sharing: it works whether or not they share where they are.
 
 <!-- IMAGE PLACEHOLDER: android-ring-notification.png -->
 > 📷 **Image Placeholder: `android-ring-notification.png`**  
 > *The ring notification on a child's Android phone: "Alex Morgan is ringing your phone" with a Stop button.*
+
+### Requiring their location
+
+Normally sharing is each person's own choice. For a child or teen you look after, you can tick **Location required**:
+
+- Their location sharing turns **on**, and they **can't turn it off**. Their Profile says it's required, and why.
+- The adults who look after them can start a [live check](#live-location-checks) on them **without** them allowing live checks, and they can't stop those checks.
+- Nothing is hidden: their phone still shows a notification for the whole of every check, and every check is in their list on their Profile. Each change to the switch shows in **Activity**.
+- Their phone still needs the app with location allowed **all the time** (see [Setting up your phone](#setting-up-your-phone)). Requiring it can't grant that permission, so check that they appear on the Map.
+
+Untick it to stop requiring it: their sharing stays on, and they can turn it off themselves again. It also stops by itself if nobody looks after them any more (the Head of House changes the list, or they become an Adult).
+
+### Their phone
+
+Every phone with the OurHome app checks in about once an hour. Under each name the page shows when their phone last checked in, like **Phone checked in 20m ago**, or **Their phone hasn't checked in yet** if it never has (no app, or an older one).
+
+You get an alert in your bell, and on your phone, if:
+
+- **their phone hasn't checked in for over 8 hours.** It may be off, flat or out of signal, or OurHome may have been signed out or uninstalled there. An app can't announce its own removal, so silence is how that shows.
+- **their location is required, but their phone no longer lets OurHome use location all the time.**
+
+Only the adults who look after them get these alerts. Tapping one opens People you look after. Each one goes away by itself once the problem is fixed, and the page shows the problem in red until then.
+
+A check-in sends only a random id for that install, the app version, the phone's model, and whether location, notifications and Usage access are allowed. Never where the phone is.
+
+### Their app usage
+
+Tick **Share app usage** to see how long they spend in each app. Under their name the page then shows the latest day their phone sent, like **Today: 2 h 14 min · YouTube 1 h 2 min, Block Builder 38 min, Messages 21 min**. If their phone hasn't sent anything today yet, it says **Yesterday** instead.
+
+- Only the adults who look after them see it. Their Profile tells them it's shared, and only you (or another adult who looks after them) can turn it off.
+- Their phone sends today and yesterday about once an hour. Only the last **14 days** are kept. Unticking it deletes what was kept.
+- Nothing is blocked or limited. It only shows the time.
+- Their phone needs the latest app and **Usage access**, a special Android permission. Their Profile in the app has an **Allow usage access** button that opens the right Android page. On Android 15, an app installed outside Google Play may first need **Settings → Apps → Our Home → ⋮ → Allow restricted settings**.
+- If Usage access is turned off on their phone while their usage is shared, you get an alert, like the ones above.
+- It stops by itself if nobody looks after them any more.
 
 ---
 
