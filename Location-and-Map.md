@@ -258,7 +258,7 @@ You're also alerted while their phone is still checking in, if:
 - **their app usage is shared, but their phone no longer gives OurHome Usage access.**
 - **battery saving may hold OurHome back on their phone.** Battery isn't **Unrestricted**, which can delay rings, live checks and alerts. Fix it in **Profile → Instant alerts** in the app on their phone (see [Phone Notifications](Phone-Notifications#the-instant-alerts-card)).
 - **they can close OurHome on their phone.** **Keep Our Home running** is off (see [below](#keeping-ourhome-running-on-their-phone)).
-- **they can uninstall OurHome on their phone.** **Prevent uninstall** is off (see [below](#preventing-uninstall-on-their-phone)). You're also told at each step if a child starts the 5-hour emergency unlock.
+- **they can uninstall OurHome on their phone.** **Prevent uninstall** is off (see [below](#preventing-uninstall-on-their-phone)). You're also told at each step if a child starts the [emergency unlock](#preventing-uninstall-on-their-phone).
 
 Only the adults who look after them get these alerts. Tapping one opens People you look after. Each one goes away by itself once the problem is fixed, and the page shows the problem in red until then.
 
@@ -301,16 +301,23 @@ Once it's on, the card says so, and OurHome's App info can't be opened on that p
 **To turn it on**, on their phone:
 
 1. Open OurHome, then **⋮ → Profile**, and find **Prevent uninstall** in the **Instant alerts** card.
-2. Tap **Prevent uninstall**. The first time, it asks you to set a **parent PIN** (4 to 8 digits). Choose one the child doesn't know, and keep it somewhere safe.
+2. Tap **Prevent uninstall**. The first time, it asks you to set a **parent PIN** (4 to 8 digits) and to choose how long the **forgot-PIN unlock timer** takes: **1 hour**, **5 hours** (the default) or **10 hours** (see [below](#if-the-pin-is-lost)). Choose a PIN the child doesn't know, and keep it somewhere safe.
 3. Android then shows its own **Activate device admin app** screen. Tap **Activate**. (Keep Our Home running leaves this screen open on purpose, so you can finish turning protection on.)
 
 Once it's on, the card says Android blocks uninstalling OurHome until a parent unlocks it with the PIN, and Android then refuses to remove OurHome from the home screen, App info, or anywhere else.
 
-**To uninstall or make changes later**, on their phone open **Profile → Instant alerts → Prevent uninstall**, tap **Unlock or uninstall…**, and enter the parent PIN. That removes Device admin, pauses Keep Our Home running for 2 minutes, and opens Android's normal uninstall prompt.
+**To uninstall or make changes later**, on their phone open **Profile → Instant alerts → Prevent uninstall**, tap **Unlock or uninstall…**, and enter the parent PIN. That removes Device admin, pauses Keep Our Home running for 2 minutes, and opens Android's normal uninstall prompt. To change the PIN or the timer instead, tap **Change PIN or timer…** and enter the current PIN first.
 
-**If the PIN is lost and the phone is offline**, there's a safety door so the phone is never stuck locked:
+**Signing out needs the PIN too.** Signing out of OurHome turns Prevent uninstall off and forgets the PIN, so while it's on, **Sign out** on that phone asks for the parent PIN. If their sign-in ends some other way (for example their password is changed, or they sign out of other devices from the website), Prevent uninstall turns off without the PIN. You'd then get the alert that their phone has stopped checking in.
 
-- A **5-hour emergency unlock**: start it in the app, wait out the timer, then tap **Complete emergency uninstall**. Once started it **cannot be cancelled**, and the adults who look after them are told when it starts, 2 hours in, 1 hour before it's ready, and when it unlocks.
+#### If the PIN is lost
+
+There's a safety door, which works even with no internet, so the phone is never stuck locked:
+
+- The **emergency unlock**: start it in the app, wait out the timer you chose with the PIN, then tap **Complete emergency uninstall**. Once started it **cannot be cancelled**, and the adults who look after them are told when it starts, along the way, and when it unlocks:
+  - **1 hour**: when it starts, 30 minutes before it's ready, and when it unlocks.
+  - **5 hours**: when it starts, 2 hours in, 1 hour before it's ready, and when it unlocks.
+  - **10 hours**: when it starts, 3 and 6 hours in, 1 hour before it's ready, and when it unlocks.
 - Or **Android Safe Mode**: hold **Power**, touch and hold **Power off** to reboot into Safe mode, then remove OurHome's Device admin in **Settings → Security → Device admin apps** and uninstall.
 
 The parent PIN is separate from your OurHome account password. It's kept on the phone only as a scrambled (hashed) value, never in plain text and never sent to the server.
