@@ -97,7 +97,7 @@ Repeating events show a small **↻** repeat icon in every view.
 
 ## Household timezone
 
-Events are shown on the right day and time for your **household's time zone**, which the Head of House sets in **Settings → Task points → Time zone**.
+Events are shown on the right day and time for your **household's time zone**, which the Head of House sets in **Settings → Time zone and week**.
 
 - Everyone sees the same day for an event, even if someone's phone or computer is set to a different time zone (for example while travelling).
 

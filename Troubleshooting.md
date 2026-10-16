@@ -83,7 +83,7 @@ Refresh the page. If it still doesn't appear, check you're looking at the right 
 
 ### Dates or times look wrong
 
-OurHome shows all dates and times in your **household's time zone**, not your device's. If they're off for everyone, your Head of House can fix it in **Settings → Task points → Time zone** (for example `Europe/London` or `America/Chicago`). Days, weeks and repeating tasks all start at midnight in that time zone.
+OurHome shows all dates and times in your **household's time zone**, not your device's. If they're off for everyone, your Head of House can fix it in **Settings → Time zone and week** (for example `Europe/London` or `America/Chicago`). Days, weeks and repeating tasks all start at midnight in that time zone.
 
 ### Settings only shows a short message
 

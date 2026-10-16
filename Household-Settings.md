@@ -10,7 +10,8 @@ Turning whole features on or off (Bills, Requests and so on) isn't done here: th
 
 | Feature | How it works | Managed by |
 | --- | --- | --- |
-| **Task points** | Minutes per point, the household time zone, and the day weeks start. | Head of House |
+| **Time zone and week** | The household time zone, and the day weeks start. | Head of House |
+| **Task points** | Minutes of work per point. | Head of House |
 | **Rooms & floors** | Set up the layout of your home. | Head & Managers |
 | **Map places** | Home, stores and other spots, for who's where and store reminders. | Head & Managers |
 | **Live location checks** | How long a check may run and how often it may update. | Head of House |
@@ -24,7 +25,7 @@ Turning whole features on or off (Bills, Requests and so on) isn't done here: th
 
 ## The Settings screen
 
-![The top of the Settings page, with the Task points and Rooms & floors cards](images/settings-overview.png)
+![The top of the Settings page, with the Time zone and week and Task points cards](images/settings-overview.png)
 
 Open your account menu (your emoji or initials, top right) and choose **Settings**.
 
@@ -35,25 +36,26 @@ Some cards only appear when they're useful: **Rooms & floors** while your househ
 
 ---
 
-## Timezone, Points & Week start
+## Time zone, week start and points
 
-The **Task points** card (Head of House only) sets the rhythm of your household. Change the values and tap **Save**.
+Two cards at the top of Settings, both for the Head of House only, set the rhythm of your household. Change the values and tap **Save** on that card.
 
-![The Task points card: minutes per point, time zone and the day weeks start on](images/settings-points-timezone.png)
+![The Time zone and week card (time zone and the day weeks start on), and the Task points card (minutes per point)](images/settings-points-timezone.png)
 
-### 1. Minutes per point
-How many minutes of work earn one point.
-- Default: **10** (so a 45-minute task is worth 4.5 points; the card shows this example as you type).
-- New tasks work out their points from their time to complete. People can still type their own points on a task.
-- Changing it only affects points worked out from now on. Existing tasks keep their points.
+### Time zone and week
 
-### 2. Time zone
-Your household's time zone, typed as a name like `Europe/London` or `America/Chicago` (the default).
+**Time zone:** your household's time zone, typed as a name like `Europe/London` or `America/Chicago` (the default).
 - Days, weeks and task cycles start at midnight in this time zone.
 - Everyone sees the same dates and times for tasks, events and bills, whatever their own device is set to.
 
-### 3. Weeks start on
-The day your weekly points (and the leaderboard on the Home screen) start again. Pick any day; the default is **Sunday**.
+**Weeks start on:** the day your weekly points (and the leaderboard on the Home screen) start again. Pick any day; the default is **Sunday**.
+
+### Task points
+
+**Minutes per point:** how many minutes of work earn one point.
+- Default: **10** (so a 45-minute task is worth 4.5 points; the card shows this example as you type).
+- New tasks work out their points from their time to complete. People can still type their own points on a task.
+- Changing it only affects points worked out from now on. Existing tasks keep their points.
 
 ---
 
@@ -153,6 +155,7 @@ The person who runs the server can load this file back in as a household (**Rest
 
 | Setting section | Head of House | Manager | Other roles |
 | --- | :-: | :-: | :-: |
+| **Time zone and week** | ✅ | ❌ | ❌ |
 | **Task points** | ✅ | ❌ | ❌ |
 | **Rooms & floors** | ✅ | ✅ | ❌ |
 | **Map places** | ✅ | ✅ | ❌ |
