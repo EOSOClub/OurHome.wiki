@@ -90,11 +90,11 @@ Everything about it, including the permission steps: [Location & Map](Location-a
 
 Your phone tells you about the things that need you:
 - **What you're told about**: requests waiting for you, tasks that become yours or go overdue, stock running low, bills coming due, bug reports (Head of House), new app versions, and, if you share your location, store reminders, chores due when you get home, and live checks on you.
-- **How fast**: the app checks about **once an hour** in the background. If whoever runs your server has turned on instant alerts (Firebase), it alerts you **straight away** instead.
-- **Privacy first**: even with instant alerts, Google only passes on a "something changed" signal. Your phone then fetches the details from your own server.
+- **How fast**: the app checks about **once an hour** in the background. With instant alerts it alerts you **straight away** instead: either whoever runs your server has set up Firebase, or you turn on **Stay connected** in **⋮ → Profile → Instant alerts**.
+- **Privacy first**: even with Firebase, Google only passes on a "something changed" signal. Your phone then fetches the details from your own server. Stay connected doesn't involve Google at all.
 - **Lock-screen safety**: notification details are hidden while your phone is locked, and anything that changes data needs the phone unlocked.
 
-For setup details on Google Firebase Cloud Messaging, see [Phone Notifications](Phone-Notifications).
+To check alerts reach your phone, or to fix them, see [Phone Notifications](Phone-Notifications#the-instant-alerts-card). For setting up Firebase on the server, see [Instant Phone Alerts](Push-Notifications).
 
 ---
 

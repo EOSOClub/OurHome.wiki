@@ -26,7 +26,7 @@ See who's home, get reminded about the shopping list when you walk into a store,
 | **Store reminders** | Walk into a store and your phone shows what's still on that store's shopping lists. |
 | **Home reminders** | Get home and your phone tells you how many of your chores are due today. |
 | **Live checks** | If you allow it, an adult can see where you are right now for a few minutes. Your phone shows it the whole time. |
-| **People you look after** | An adult who looks after a child or teen can ring their phone loudly, even on silent, make their location sharing required, see their app usage, and is told if their phone goes quiet. |
+| **People you look after** | An adult who looks after a child or teen can ring their phone loudly, even on silent, make their location sharing required, see their app usage, and is told if their phone goes quiet, and why. Their phone stays connected to the server so it can always be reached. |
 | **No history** | Only your latest spot is kept, never a trail of where you've been. |
 
 You need the [Android app](Android-App) for your location to be shared. Without it, you can still see the Map and who's where on the website.
@@ -153,7 +153,7 @@ Sometimes "away, left 2 hours ago" isn't enough: someone is late home and not an
 - They can only check someone who **shares their location and has turned on Allow live checks**.
 - The exception: someone whose sharing is [required](#requiring-their-location) can be checked by the adults who look after them, even with Allow live checks off.
 - Nobody can check themselves, and only one person can check someone at a time.
-- The person being checked needs the Android app, with **Allow all the time** location. Your server also needs [instant phone alerts](Push-Notifications) set up, because that's how their phone is told to start.
+- The person being checked needs the Android app, with **Allow all the time** location. Their phone also needs [instant alerts](Phone-Notifications#how-alerts-reach-your-phone), because that's how it's told to start: either Firebase on your server, or **Stay connected** turned on in the app on their phone.
 
 ### Starting a check
 
@@ -192,7 +192,7 @@ If their phone can't be reached at all, you're told straight away and nothing st
 
 ## People you look after
 
-Who looks after which child or teen is the Head of House's choice, on the Members page (see [Supervision](Members-and-Roles#supervision)). If you look after anyone, you get a **People you look after** page with each of them, their phone's status, a **Ring** button, and the **Location required** and **Share app usage** switches. On the website it's in your account menu (tap your picture) and, on a phone, under **More**. In the app, it's in the **⋮** menu at the top. It only shows up for people who look after someone, and children can't use it on anyone.
+Who looks after which child or teen is the Head of House's choice, on the Members page (see [Supervision](Members-and-Roles#supervision)). If you look after anyone, you get a **People you look after** page with each of them, their phone's status, a **Ring** button, and the **Location required** and **Share app usage** switches. The page updates itself about once a minute. On the website it's in your account menu (tap your picture) and, on a phone, under **More**. In the app, it's in the **⋮** menu at the top. It only shows up for people who look after someone, and children can't use it on anyone.
 
 ![The People you look after page: each child with their phone's status, a Ring button, and the Location required and Share app usage switches](images/location-look-after.png)
 
@@ -202,7 +202,8 @@ Can't get through to them? Tap **Ring** next to their name to make their phone r
 
 Their phone plays its alarm sound at full volume and vibrates, even on silent, until they tap **Stop** on the notification or 30 seconds pass. **Stop** works straight from the lock screen. Once their phone is unlocked, the notification says who rang. Afterwards the phone's alarm volume goes back to what it was.
 
-- It needs the [Android app](Android-App) signed in on their phone and instant phone alerts set up on your server. Without them the page says so, or you're told their phone couldn't be reached.
+- It needs the [Android app](Android-App) signed in on their phone, and instant alerts: Firebase on your server, or [Stay connected](#keeping-ourhome-running-on-their-phone) on their phone. Without either, the page says so, or you're told their phone couldn't be reached.
+- You can ring the same phone again after 30 seconds.
 - Each ring shows in the household's **Activity**, like "Alex rang Mia's phone".
 - It doesn't need location sharing: it works whether or not they share where they are.
 
@@ -225,21 +226,103 @@ Untick it to stop requiring it: their sharing stays on, and they can turn it off
 
 Every phone with the OurHome app checks in about once an hour. Under each name the page shows when their phone last checked in, like **Phone checked in 20m ago**, or **Their phone hasn't checked in yet** if it never has (no app, or an older one).
 
-You get an alert in your bell, and on your phone, if:
+A second line says how [instant alerts](Phone-Notifications#how-alerts-reach-your-phone) reach their phone:
 
-- **their phone hasn't checked in for over 8 hours.** It may be off, flat or out of signal, or OurHome may have been signed out or uninstalled there. An app can't announce its own removal, so silence is how that shows.
+| Line | What it means |
+| --- | --- |
+| **Stay connected: connected now** | Their phone holds its connection to the server. A ring or live check reaches it within seconds. |
+| **Stay connected is on, but it isn't connected right now** | The connection dropped. It comes back by itself; if it doesn't, you're told (below). |
+| **Last instant alert reached it 5m ago** | Stay connected is off; this is when an alert through Firebase last arrived. |
+
+#### When their phone goes quiet
+
+If their phone stops answering, you get an alert in your bell, and on your phone, that says the most likely reason:
+
+| Alert | What it's based on |
+| --- | --- |
+| **OurHome may have been removed from Mia's phone** | Firebase says OurHome is no longer installed on that phone, or its data was cleared. |
+| **Mia's phone was switched off** | Their phone told the server it was being switched off, and hasn't come back. |
+| **Mia's phone probably ran out of battery** | Its battery was at 5% or less, and not charging, when it went quiet. |
+| **Mia's phone may be out of signal** | It had no network, or barely any mobile signal, when it went quiet. |
+| **Mia's phone hasn't checked in** | Nothing else explains it. It may be off, flat or out of signal, or OurHome may have been closed, signed out or uninstalled there. |
+
+**How soon:** a phone that keeps its connection (Stay connected, with **Unrestricted** battery) is missed after about **20 minutes**. Any other phone is missed after **8 hours**, because Android can hold an app's background work back for hours while a phone sits idle. **OurHome removed** can come sooner: about 10 minutes after the connection drops, the server asks Firebase about the phone, and Firebase's answer can say the app is gone.
+
+An app can't announce its own removal, so these are best guesses from what the phone last said.
+
+#### Other alerts about their phone
+
+You're also alerted while their phone is still checking in, if:
+
 - **their location is required, but their phone no longer lets OurHome use location all the time.**
+- **their app usage is shared, but their phone no longer gives OurHome Usage access.**
+- **battery saving may hold OurHome back on their phone.** Battery isn't **Unrestricted**, which can delay rings, live checks and alerts. Fix it in **Profile → Instant alerts** in the app on their phone (see [Phone Notifications](Phone-Notifications#the-instant-alerts-card)).
+- **they can close OurHome on their phone.** **Keep Our Home running** is off (see [below](#keeping-ourhome-running-on-their-phone)).
+- **they can uninstall OurHome on their phone.** **Prevent uninstall** is off (see [below](#preventing-uninstall-on-their-phone)). You're also told at each step if a child starts the 5-hour emergency unlock.
 
 Only the adults who look after them get these alerts. Tapping one opens People you look after. Each one goes away by itself once the problem is fixed, and the page shows the problem in red until then.
 
-A check-in sends only a random id for that install, the app version, the phone's model, and whether location, notifications and Usage access are allowed. Never where the phone is.
+#### What their phone sends
+
+A check-in sends only a random id for that install, the app version, the phone's model, whether location, notifications and Usage access are allowed, and how instant alerts reach it (battery **Unrestricted**, Stay connected and Keep Our Home running on or off, and when the last alert arrived). While an adult looks after them, it also sends the phone's **battery level**, whether it's **charging**, whether it's on **Wi-Fi, mobile data or nothing**, and how strong its **mobile signal** is, so a quiet phone can be explained. Never where the phone is.
+
+### Keeping OurHome running on their phone
+
+So that you can always reach their phone, OurHome keeps it connected while an adult looks after them.
+
+**Stay connected is kept on.** On their phone, **Profile → Instant alerts → Stay connected** is switched on and locked, with *An adult who looks after you keeps this on*. It holds a connection to your server, so rings and live checks arrive within seconds, even without Firebase. If the connection is stopped, the app starts it again within about 15 minutes. (Adults' own phones are different: if an adult stops OurHome, it stays stopped until they open it again.)
+
+**Keep Our Home running** goes further. It's an Android Accessibility setting, turned on once on their phone:
+
+- Android's list of **Active apps** (with its **Stop** button) no longer includes OurHome, and the Stay connected notification goes away.
+- OurHome's **App info** page, where **Force stop** is, and its own Accessibility page close as soon as they're opened. They see *An adult who looks after you keeps Our Home running.*
+
+**To turn it on**, on their phone:
+
+1. Open OurHome, then **⋮ → Profile**, and find **Keep Our Home running** in the **Instant alerts** card.
+2. Tap **Accessibility**, open **Keep Our Home running**, and turn it on. Android asks you to confirm. The page then closes by itself: that's Keep Our Home running at work.
+3. If the switch is greyed out, Android calls it a restricted setting (OurHome isn't from the Play Store). Tap **App info** in the card, then **⋮ → Allow restricted settings**, and go back to step 2.
+
+Once it's on, the card says so, and OurHome's App info can't be opened on that phone. To change OurHome's permissions there later, untick them in **Supervision** first, or turn Keep Our Home running off.
+
+<!-- IMAGE PLACEHOLDER: android-keep-running.png -->
+> 📷 **Image Placeholder: `android-keep-running.png`**  
+> *The Instant alerts card on a child's Profile in the Android app: Stay connected locked on, with Keep Our Home running and Prevent uninstall below it.*
+
+**What it can't do:**
+- It can't stop the phone being started in **safe mode**, or Keep Our Home running being turned off before it has started.
+- On its own it can't stop OurHome being **uninstalled**. For that, turn on [Prevent uninstall](#preventing-uninstall-on-their-phone) below. To stop a child removing other apps too, use Android's own parental controls, **Google Family Link**, alongside OurHome.
+- It reads what's on screen only to recognise those pages. Nothing it sees is stored or sent.
+
+### Preventing uninstall on their phone
+
+**Prevent uninstall** goes one step past Keep Our Home running: it stops the app being removed at all, until a parent unlocks it. It uses an Android **Device admin**, which Android refuses to uninstall while it's on, together with a **parent PIN** only you know.
+
+**To turn it on**, on their phone:
+
+1. Open OurHome, then **⋮ → Profile**, and find **Prevent uninstall** in the **Instant alerts** card.
+2. Tap **Prevent uninstall**. The first time, it asks you to set a **parent PIN** (4 to 8 digits). Choose one the child doesn't know, and keep it somewhere safe.
+3. Android then shows its own **Activate device admin app** screen. Tap **Activate**. (Keep Our Home running leaves this screen open on purpose, so you can finish turning protection on.)
+
+Once it's on, the card says Android blocks uninstalling OurHome until a parent unlocks it with the PIN, and Android then refuses to remove OurHome from the home screen, App info, or anywhere else.
+
+**To uninstall or make changes later**, on their phone open **Profile → Instant alerts → Prevent uninstall**, tap **Unlock or uninstall…**, and enter the parent PIN. That removes Device admin, pauses Keep Our Home running for 2 minutes, and opens Android's normal uninstall prompt.
+
+**If the PIN is lost and the phone is offline**, there's a safety door so the phone is never stuck locked:
+
+- A **5-hour emergency unlock**: start it in the app, wait out the timer, then tap **Complete emergency uninstall**. Once started it **cannot be cancelled**, and the adults who look after them are told when it starts, 2 hours in, 1 hour before it's ready, and when it unlocks.
+- Or **Android Safe Mode**: hold **Power**, touch and hold **Power off** to reboot into Safe mode, then remove OurHome's Device admin in **Settings → Security → Device admin apps** and uninstall.
+
+The parent PIN is separate from your OurHome account password. It's kept on the phone only as a scrambled (hashed) value, never in plain text and never sent to the server.
 
 ### Their app usage
 
-Tick **Share app usage** to see how long they spend in each app. Under their name the page then shows the latest day their phone sent, like **Today: 2 h 14 min · YouTube 1 h 2 min, Block Builder 38 min, Messages 21 min**. If their phone hasn't sent anything today yet, it says **Yesterday** instead.
+Tick **Share app usage** to see how long they spend in each app. Under their name the page then shows the latest day their phone sent, like **Today: 2 h 14 min · updated 5m ago**, and below it their top three apps, each with its icon from their phone and its time. If their phone hasn't sent anything today yet, it says **Yesterday** instead.
 
 - Only the adults who look after them see it. Their Profile tells them it's shared, and only you (or another adult who looks after them) can turn it off.
-- Their phone sends today and yesterday about once an hour. Only the last **14 days** are kept. Unticking it deletes what was kept.
+- Their phone sends today and yesterday **every 15 minutes**. Opening the page also asks their phone for the latest numbers, which usually arrive within seconds (at most once every 2 minutes, and only with instant alerts).
+- An app's first letter shows until their phone has sent its icon.
+- Only the last **14 days** are kept. Unticking it deletes what was kept.
 - Nothing is blocked or limited. It only shows the time.
 - Their phone needs the latest app and **Usage access**, a special Android permission. Their Profile in the app has an **Allow usage access** button that opens the right Android page. On Android 15, an app installed outside Google Play may first need **Settings → Apps → Our Home → ⋮ → Allow restricted settings**.
 - If Usage access is turned off on their phone while their usage is shared, you get an alert, like the ones above.
@@ -250,7 +333,7 @@ Tick **Share app usage** to see how long they spend in each app. Under their nam
 ## What's stored and who sees it
 
 - **Only your latest spot** is kept: where you last arrived or left, or a live check's last fix. Each new one replaces the old one. There is no history of where you've been.
-- **Only your latest battery level** is kept too, and only while you share your location.
+- **Only your latest battery level** is kept too, and only while you share your location. For a child or teen an adult looks after, their phone's last battery level, network and signal are also kept with its check-in, for the adults who look after them (see [What their phone sends](#what-their-phone-sends)).
 - During a live check, only its latest fix is kept, and it's cleared when the check ends.
 - **Turning sharing off deletes** where you were.
 - Everyone in your household who can open the Map can see who's where. Live check fixes are only for the person who started the check (and you).
