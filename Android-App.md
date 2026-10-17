@@ -19,13 +19,11 @@
 
 ## The mobile experience
 
-<!-- IMAGE PLACEHOLDER: android-app-overview.png -->
-> 📷 **Image Placeholder: `android-app-overview.png`**  
-> *The Android app Home screen showing bottom navigation tabs, task cards with checklist badges, and quick-action buttons.*
+![The Android app Home screen: the greeting, shortcut buttons, Needs you with overdue tasks and requests, and the bottom bar](images/android-app-overview.png)
 
 The app is designed for one-handed use:
 - **Bottom bar**: **Home**, **Tasks**, **Shop**, **Stock** (inventory), **Bills** and **Requests**. Tabs for features your household doesn't use are hidden.
-- **Top bar**: the **bell** opens your notifications, and the **⋮** menu has **Profile**, **Points**, **Map**, **Activity**, **Household** (Head of House and Managers: add and manage members, see [Members & Roles](Members-and-Roles#on-the-android-app)), **Settings** (Head of House and Managers), **Report a bug**, the theme (**Dark**, **Light** or **System default**) and **Sign out**.
+- **Top bar**: the **bell** opens your notifications, and the **⋮** menu has **Profile**, **Points**, **Map**, **People you look after** (adults who look after a child or teen, see [Location & Map](Location-and-Map#people-you-look-after)), **Set up this phone** (a child or teen someone looks after, see [Location & Map](Location-and-Map#set-up-this-phone)), **Activity**, **Household** (Head of House and Managers: add and manage members, see [Members & Roles](Members-and-Roles#on-the-android-app)), **Settings** (Head of House and Managers), **Report a bug**, the theme (**Dark**, **Light** or **System default**) and **Sign out**.
 - **Your role counts**: buttons for things your role can't do are hidden, just like on the website.
 
 > [!NOTE]
@@ -54,6 +52,8 @@ The app is designed for one-handed use:
 6. Sign in with your **Username** and **Password**. If the app doesn't already know your server's address, a **Server** box appears: type your OurHome address (e.g. `https://home.example.com`). You can change it later from the sign-in screen.
 
 If you still have a temporary password, the app takes you to your Profile to choose your own first.
+
+On a child's or teen's phone, the app then opens **Set up this phone**, a checklist of what the adults who look after them asked for. See [Set up this phone](Location-and-Map#set-up-this-phone).
 
 ---
 

@@ -61,9 +61,7 @@ Sharing needs two permissions from Android, because the phone has to notice arri
    - If Android doesn't show that page, tap **Open app settings instead**, then **Permissions → Location → Allow all the time**.
 4. The card then says **All set. This phone is watching N map places.**
 
-<!-- IMAGE PLACEHOLDER: android-location-setup.png -->
-> 📷 **Image Placeholder: `android-location-setup.png`**  
-> *The Location card in the Android app's Profile: the sharing switch on, "Step 2 of 2" with the Allow all the time button, and the Allow live checks switch.*
+![The Location card in the Android app's Profile: the sharing switch on, "Step 2 of 2" with the Allow all the time button, and the Allow live checks switch](images/android-location-setup.png)
 
 **How arriving and leaving work:**
 - You count as **arrived** after about **2 minutes** inside a place, so driving past a store doesn't count.
@@ -94,9 +92,9 @@ The **Map** page is in your account menu (top-right) on a computer, under **More
 
 People who don't share, and people whose phone hasn't reported yet, aren't shown at all. Someone at a place is shown at the place, never at their exact spot inside it.
 
-<!-- IMAGE PLACEHOLDER: android-map.png -->
-> 📷 **Image Placeholder: `android-map.png`**  
-> *The Map screen in the Android app: the map on top with place circles and name labels, and the Live check, Who's where and Places lists below.*
+In the app, labels always stay inside the map and never cover each other or someone's dot: a person's label moves to the other side of their dot, or above or below it, when it would.
+
+![The Map screen in the Android app: the map on top with place circles and name labels, Riley's orange dot near School, and the Live check and Who's where lists below](images/android-map.png)
 
 ---
 
@@ -192,9 +190,13 @@ If their phone can't be reached at all, you're told straight away and nothing st
 
 ## People you look after
 
-Who looks after which child or teen is the Head of House's choice, on the Members page (see [Supervision](Members-and-Roles#supervision)). If you look after anyone, you get a **People you look after** page with each of them, their phone's status, a **Ring** button, and the **Location required** and **Share app usage** switches. The page updates itself about once a minute. On the website it's in your account menu (tap your picture) and, on a phone, under **More**. In the app, it's in the **⋮** menu at the top. It only shows up for people who look after someone, and children can't use it on anyone.
+Who looks after which child or teen is the Head of House's choice, on the Members page (see [Supervision](Members-and-Roles#supervision)). If you look after anyone, you get a **People you look after** page with each of them, their phone's status, a **Ring** button, the **Location required** and **Share app usage** switches, and their [phone protections](#choosing-their-phone-protections). The page updates itself about once a minute. On the website it's in your account menu (tap your picture) and, on a phone, under **More**. In the app, it's in the **⋮** menu at the top. It only shows up for people who look after someone, and children can't use it on anyone.
 
-![The People you look after page: each child with their phone's status, a Ring button, and the Location required and Share app usage switches](images/location-look-after.png)
+![The People you look after page: each child with their phone's status, a Ring button, the Location required and Share app usage switches, and the three Require switches for their phone's protections](images/location-look-after.png)
+
+The app's page has the same switches:
+
+![People you look after in the Android app: Riley with app usage shared and all three protections required, and Mia below](images/android-look-after.png)
 
 ### Ringing their phone
 
@@ -221,6 +223,41 @@ Normally sharing is each person's own choice. For a child or teen you look after
 - Their phone still needs the app with location allowed **all the time** (see [Setting up your phone](#setting-up-your-phone)). Requiring it can't grant that permission, so check that they appear on the Map.
 
 Untick it to stop requiring it: their sharing stays on, and they can turn it off themselves again. It also stops by itself if nobody looks after them any more (the Head of House changes the list, or they become an Adult).
+
+### Choosing their phone protections
+
+Three switches under each child or teen choose what their phone must have turned on:
+
+| Switch | What it asks their phone for |
+| --- | --- |
+| **Require Keep Our Home running** | [Keep Our Home running](#keeping-ourhome-running-on-their-phone), so OurHome can't be closed. |
+| **Require Prevent uninstall** | [Prevent uninstall](#preventing-uninstall-on-their-phone), so OurHome can't be removed without the parent PIN. |
+| **Require Unrestricted battery** | Battery set to **Unrestricted**, so battery saving doesn't hold back rings and alerts. |
+
+- All three are **on** for every child and teen until an adult who looks after them turns one off. The adults who look after a child share the same switches.
+- Each one that's on is a step in [Set up this phone](#set-up-this-phone) on their phone, and you're [alerted](#other-alerts-about-their-phone) if it's turned off there later.
+- Turning one **off** only removes that step and its alert. Whatever is already on their phone stays on: to take Prevent uninstall off, use the parent PIN on their phone.
+- Each change shows in **Activity**, like "Alex stopped requiring Unrestricted battery on Mia's phone", and their phone updates its checklist straight away.
+
+### Set up this phone
+
+When a child or teen signs in to the [Android app](Android-App) on their phone, the app opens **Set up this phone**: a checklist of everything the adults who look after them asked for, in the order to do it. It shows how many are done, like **1 of 5 done**, and ticks each step off as soon as it's done.
+
+![Set up this phone in the Android app: 1 of 5 done, with Allow notifications ticked, and buttons for unrestricted battery, usage access and the parent PIN](images/android-phone-setup.png)
+
+| Step | When it's on the list | What to do |
+| --- | --- | --- |
+| **Allow notifications** | Always | Tap **Allow notifications** and allow them, so alerts arrive and a ring can be stopped. If Android doesn't ask, tap **Open notification settings**. |
+| **Allow location all the time** | Their [location is required](#requiring-their-location) | Tap **Allow location** and choose **While using the app** with **Precise** on. Then tap **Allow all the time** and choose it on the next screen (or tap **Open app settings instead**). |
+| **Allow unrestricted battery** | **Require Unrestricted battery** is on | Tap **Allow unrestricted battery** and allow it. |
+| **Allow usage access** | Their [app usage is shared](#their-app-usage) | Tap **Open Usage access**, find **Our Home** and turn it on. |
+| **Prevent uninstall** | **Require Prevent uninstall** is on | A parent does this one: tap **Set parent PIN**, choose the PIN and the forgot-PIN timer, then **Activate Device admin** (see [Preventing uninstall](#preventing-uninstall-on-their-phone)). |
+| **Keep Our Home running** | **Require Keep Our Home running** is on | Always last, because once it's on, App info, Device admin and Accessibility can't be opened on that phone. Tap **Open Accessibility**, open **Keep Our Home running** (it may be under **Downloaded apps** or **Installed apps**) and turn it on. |
+
+- If Android says a setting is **restricted** (OurHome isn't from the Play Store), the step says what to do: tap **OK**, open **App info**, tap **⋮** at the top and choose **Allow restricted settings**, then try again.
+- When every step is done, tap **Done**. Otherwise **Finish later** (or the back arrow) closes it. It opens by itself again each time the app starts while a step is still to do, and it's always in the **⋮** menu as **Set up this phone**.
+- A new child or teen with a temporary password chooses their own password first; the checklist opens as soon as they leave Profile.
+- When you change their protections on People you look after, the checklist changes too.
 
 ### Their phone
 
@@ -254,11 +291,14 @@ An app can't announce its own removal, so these are best guesses from what the p
 
 You're also alerted while their phone is still checking in, if:
 
+- **notifications are off for OurHome on their phone.** They'd miss the household's alerts, and a ring couldn't show **Stop**.
 - **their location is required, but their phone no longer lets OurHome use location all the time.**
 - **their app usage is shared, but their phone no longer gives OurHome Usage access.**
-- **battery saving may hold OurHome back on their phone.** Battery isn't **Unrestricted**, which can delay rings, live checks and alerts. Fix it in **Profile → Instant alerts** in the app on their phone (see [Phone Notifications](Phone-Notifications#the-instant-alerts-card)).
-- **they can close OurHome on their phone.** **Keep Our Home running** is off (see [below](#keeping-ourhome-running-on-their-phone)).
-- **they can uninstall OurHome on their phone.** **Prevent uninstall** is off (see [below](#preventing-uninstall-on-their-phone)). You're also told at each step if a child starts the [emergency unlock](#preventing-uninstall-on-their-phone).
+- **battery saving may hold OurHome back on their phone**, while you require Unrestricted battery. Battery isn't **Unrestricted**, which can delay rings, live checks and alerts. Fix it in **Profile → Instant alerts** in the app on their phone (see [Phone Notifications](Phone-Notifications#the-instant-alerts-card)).
+- **they can close OurHome on their phone**, while you require Keep Our Home running. **Keep Our Home running** is off (see [below](#keeping-ourhome-running-on-their-phone)).
+- **they can uninstall OurHome on their phone**, while you require Prevent uninstall. **Prevent uninstall** is off (see [below](#preventing-uninstall-on-their-phone)).
+
+You're always told at each step if a child starts the [emergency unlock](#preventing-uninstall-on-their-phone), whatever the protections say. Turning a protection off on People you look after also clears its alert.
 
 Only the adults who look after them get these alerts. Tapping one opens People you look after. Each one goes away by itself once the problem is fixed, and the page shows the problem in red until then.
 
@@ -283,11 +323,11 @@ So that you can always reach their phone, OurHome keeps it connected while an ad
 2. Tap **Accessibility**, open **Keep Our Home running**, and turn it on. Android asks you to confirm. The page then closes by itself: that's Keep Our Home running at work.
 3. If the switch is greyed out, Android calls it a restricted setting (OurHome isn't from the Play Store). Tap **App info** in the card, then **⋮ → Allow restricted settings**, and go back to step 2.
 
-Once it's on, the card says so, and OurHome's App info can't be opened on that phone. To change OurHome's permissions there later, untick them in **Supervision** first, or turn Keep Our Home running off.
+Once it's on, the card says so, and OurHome's App info can't be opened on that phone. To change OurHome's permissions there later, untick the adults under **Who supervises them** on the Members page first, or turn Keep Our Home running off.
 
-<!-- IMAGE PLACEHOLDER: android-keep-running.png -->
-> 📷 **Image Placeholder: `android-keep-running.png`**  
-> *The Instant alerts card on a child's Profile in the Android app: Stay connected locked on, with Keep Our Home running and Prevent uninstall below it.*
+It's also the last step of [Set up this phone](#set-up-this-phone), while **Require Keep Our Home running** is on.
+
+![The Instant alerts card on a child's Profile in the Android app: Stay connected locked on, with Keep Our Home running and Prevent uninstall below it, both still off](images/android-keep-running.png)
 
 **What it can't do:**
 - It can't stop the phone being started in **safe mode**, or Keep Our Home running being turned off before it has started.
