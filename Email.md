@@ -28,9 +28,36 @@ Email is completely optional. If SMTP credentials are not configured, OurHome gr
 
 OurHome sends emails for four distinct household workflows:
 
-<!-- IMAGE PLACEHOLDER: email-password-reset-preview.png -->
-> 📷 **Image Placeholder: `email-password-reset-preview.png`**  
-> *Preview of the password reset email and automated household reminder summary on desktop and mobile clients.*
+Password reset and reminder emails are short plain text, so they look the same in every mail app. Here are both as they arrive, from the demo household (the address in the links is your OurHome address):
+
+```text
+From: Our Home <ourhome@maplehouse.example>
+Subject: Reset your Our Home password
+
+Hi Alex Morgan,
+
+Someone requested a password reset for your Our Home account. Use the link
+below to set a new password. It expires in 1 hour.
+
+https://home.example.com/api/auth/reset-password/...?callbackURL=%2Freset-password
+
+If you didn't request this, you can safely ignore this email.
+```
+
+```text
+From: Our Home <ourhome@maplehouse.example>
+Subject: Reminder: Cat food
+
+Cat food
+
+Predicted to run out soon - consider restocking.
+
+View in the app: https://home.example.com/inventory
+
+- Our Home
+```
+
+Each reminder is its own email, sent once when it first appears; there's no daily summary.
 
 ```mermaid
 flowchart TD

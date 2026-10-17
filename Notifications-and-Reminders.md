@@ -107,9 +107,7 @@ When the problem goes away (the task is done, the item is restocked, the bill is
 
 OurHome reaches you wherever you are:
 
-<!-- IMAGE PLACEHOLDER: notifications-mobile-push.png -->
-> 📷 **Image Placeholder: `notifications-mobile-push.png`**  
-> *Android notification shade displaying grouped OurHome alerts with task titles and quick-action buttons.*
+![OurHome's notifications grouped in the Android notification shade: a test alert, and 4 requests are waiting for you with each request listed](images/notifications-mobile-push.png)
 
 ### 1. The bell
 The 🔔 in the top corner, with a red count of your unread notifications. It checks for new ones every minute.

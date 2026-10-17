@@ -12,7 +12,7 @@
 | **NFC tag scanning** | Tap NFC stickers on pantry shelves or doorways to update stock or open a room. |
 | **Phone notifications** | Reminders on your phone: about once an hour by default, or instantly if your server has [instant alerts](Phone-Notifications) turned on. |
 | **Location (optional)** | Share whether you're home or out, get store reminders, and see everyone on the Map. Off until you turn it on. |
-| **Lock-screen privacy** | Notification details are hidden on a locked phone, and anything that changes data needs the phone unlocked. |
+| **Lock-screen privacy** | Notification details can be hidden on a locked phone ([how](Phone-Notifications#your-lock-screen)), and anything that changes data needs the phone unlocked. |
 | **Dark by default** | A dark theme using your phone's colours (Material You). You can switch to Light or follow your phone's setting. |
 
 ---
@@ -33,9 +33,7 @@ The app is designed for one-handed use:
 
 ## Installation & Setup
 
-<!-- IMAGE PLACEHOLDER: android-app-install-qr.png -->
-> 📷 **Image Placeholder: `android-app-install-qr.png`**  
-> *The Android app card on the web Profile page showing the Download for Android button.*
+![The Android app card on the Profile page, on a phone, with the Download for Android button](images/android-app-install-qr.png)
 
 ### System requirements
 - Android 12 or newer.
@@ -61,9 +59,7 @@ On a child's or teen's phone, the app then opens **Set up this phone**, a checkl
 
 One of the biggest advantages of the mobile companion app is physical NFC interaction.
 
-<!-- IMAGE PLACEHOLDER: android-app-nfc-scan.png -->
-> 📷 **Image Placeholder: `android-app-nfc-scan.png`**  
-> *The NFC Scan bottom sheet appearing on an Android phone, displaying item details and quantity adjustment buttons.*
+![The scan sheet in the Android app after scanning a tag: Laundry detergent with 25 loads on hand, Use one and Add one buttons, an amount box, and what the tag does when scanned with the app closed](images/android-app-nfc-scan.png)
 
 Stick inexpensive NFC tags around your home:
 - **Pantry & fridge tags**: Tap a tag on a shelf to use some up, restock, or add the item to the shopping list.
@@ -92,7 +88,7 @@ Your phone tells you about the things that need you:
 - **What you're told about**: requests waiting for you, tasks that become yours or go overdue, stock running low, bills coming due, bug reports (Head of House), new app versions, and, if you share your location, store reminders, chores due when you get home, and live checks on you.
 - **How fast**: the app checks about **once an hour** in the background. With instant alerts it alerts you **straight away** instead: either whoever runs your server has set up Firebase, or you turn on **Stay connected** in **⋮ → Profile → Instant alerts**.
 - **Privacy first**: even with Firebase, Google only passes on a "something changed" signal. Your phone then fetches the details from your own server. Stay connected doesn't involve Google at all.
-- **Lock-screen safety**: notification details are hidden while your phone is locked, and anything that changes data needs the phone unlocked.
+- **Lock-screen safety**: notification details can be hidden while your phone is locked (turn off Android's **Show sensitive content**, see [Your lock screen](Phone-Notifications#your-lock-screen)), and anything that changes data needs the phone unlocked.
 
 To check alerts reach your phone, or to fix them, see [Phone Notifications](Phone-Notifications#the-instant-alerts-card). For setting up Firebase on the server, see [Instant Phone Alerts](Push-Notifications).
 

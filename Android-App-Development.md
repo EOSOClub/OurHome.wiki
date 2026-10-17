@@ -163,7 +163,7 @@ Remember that people update the app when they choose to, so the server must keep
 
 ### 2. Lock-screen safety guarantees
 Every notification displayed by OurHomeApp must uphold user privacy:
-- Notifications must be created with `lockScreenSafe(...)`, masking private titles and hiding details behind "Unlock to see details".
+- Notifications with private details must be created with `lockScreenSafe(...)`: `VISIBILITY_PRIVATE` plus a public version with a general title and "Unlock to see details". Android shows that public version on a secure lock screen only when the user has turned off **Show sensitive content** (it's on by default), so the user docs point people to that setting.
 - Any notification action that changes server data (today: the quick-scan **−1**, **Amount…** and **Add to list**, and **Stop** on a live check) must set `.setAuthenticationRequired(true)` so it can't run from a locked device.
 - Tapping a notification opens `MainActivity`, which must never use `showWhenLocked`, `turnScreenOn` or `requestDismissKeyguard`.
 

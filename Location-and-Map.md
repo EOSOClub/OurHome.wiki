@@ -114,7 +114,7 @@ Tap it to open **Shopping**.
 - It only comes when you **arrive**, not again while you're still in the store.
 - If your phone was offline and reports the arrival more than 15 minutes late, there's no reminder (you've probably left by then).
 - Nothing on the lists, no reminder.
-- On a locked phone it just says **Shopping reminder**; the store and the lists show once you unlock.
+- On a locked phone it just says **Shopping reminder** (if your phone hides sensitive content, see [Your lock screen](Phone-Notifications#your-lock-screen)); the store and the lists show once you unlock.
 - Store reminders don't need instant alerts: they work on any OurHome server.
 
 ---
@@ -135,7 +135,7 @@ Tap it to open **Tasks**.
 - It counts the same tasks as **Needs you** on your Home screen: tasks assigned to you, not done yet, due by the end of today.
 - It comes **at most once every 4 hours**, so popping out for a few minutes doesn't bring it again.
 - Nothing due, no reminder. It also needs your household to use Tasks.
-- As with store reminders, a late report (more than 15 minutes) brings no reminder, and a locked phone only shows **Chores reminder**.
+- As with store reminders, a late report (more than 15 minutes) brings no reminder, and a locked phone only shows **Chores reminder** (with sensitive content hidden on the lock screen).
 - Don't want it? Turn off **Home reminders** in Android **Settings → Apps → Our Home → Notifications**. Store reminders and everything else keep working.
 - Like store reminders, it works on any OurHome server, with or without instant alerts.
 
@@ -179,12 +179,10 @@ If their phone can't be reached at all, you're told straight away and nothing st
 
 - Your phone shows a notification for the **whole** check: *"Alex Morgan is checking where you are"*, until when, and how often your location is sent. Android requires it: the check can't run without it.
 - Tap **Stop** on the notification to end it. Android asks you to unlock first. If your sharing is required, a check by an adult who looks after you has no **Stop**.
-- On a locked phone the notification just says **Location check running**.
+- On a locked phone the notification just says **Location check running**, if your phone hides sensitive content on the lock screen ([how](Phone-Notifications#your-lock-screen)).
 - Your **Profile → Location** card shows the running check (with **Stop**) and a list of every check on you in the last 30 days: who checked, how long it ran, whether you stopped it, and whether your phone answered.
 
-<!-- IMAGE PLACEHOLDER: android-live-check-notification.png -->
-> 📷 **Image Placeholder: `android-live-check-notification.png`**  
-> *The Android notification "Alex Morgan is checking where you are: Until 3:15 PM. Your location is sent every 30 seconds." with a Stop button.*
+![The Android notification "Alex Morgan is checking where you are: Until 10:26 PM. Your location is sent every 30 seconds." with a Stop button](images/android-live-check-notification.png)
 
 ---
 
@@ -209,9 +207,7 @@ Their phone plays its alarm sound at full volume and vibrates, even on silent, u
 - Each ring shows in the household's **Activity**, like "Alex rang Mia's phone".
 - It doesn't need location sharing: it works whether or not they share where they are.
 
-<!-- IMAGE PLACEHOLDER: android-ring-notification.png -->
-> 📷 **Image Placeholder: `android-ring-notification.png`**  
-> *The ring notification on a child's Android phone: "Alex Morgan is ringing your phone" with a Stop button.*
+![The ring notification on a child's Android phone: "Alex Morgan is ringing your phone. Tap Stop when you've seen it." with a Stop button](images/android-ring-notification.png)
 
 ### Requiring their location
 

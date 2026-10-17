@@ -13,7 +13,7 @@ This page is about using tags day to day. Buying tags, setting them up from the 
 | **What a tag is for** | An **inventory item** (to use up or restock it) or a **room** (to open that room's tasks). |
 | **What a scan does** | For item tags you choose: **Open the app** (a scan screen) or **Quick notification** (buttons in a notification). |
 | **Who can set up tags** | In the app, anyone allowed to use Inventory (by default the Head of House, Managers, Adults and Teens). |
-| **Locked phone** | Every change needs the phone unlocked, and item details are hidden while it's locked. |
+| **Locked phone** | Every change needs the phone unlocked, and item details can be hidden while it's locked ([how](Phone-Notifications#your-lock-screen)). |
 | **Which tags to buy** | Ordinary NTAG213 stickers are fine. See [Buying tags](NFC-Tags#buying-tags). |
 
 **On this page:** [Why use NFC tags?](#why-use-nfc-tags) · [What happens when you scan](#what-happens-when-you-scan) · [Open the app, or a quick notification](#open-the-app-or-a-quick-notification) · [Setting up a tag](#setting-up-a-tag) · [Your lock screen](#your-lock-screen) · [Seeing past scans](#seeing-past-scans)
@@ -46,9 +46,7 @@ Instead of opening the app and searching for an item, you tap the sticker where 
 
 For item tags, you choose what happens when you scan the tag **while the app is closed**. (When the app is already open, it always shows the scan screen.) You pick this under **When scanned with the app closed** when you set up or change the tag.
 
-<!-- IMAGE PLACEHOLDER: nfc-scan-bottom-sheet.png -->
-> 📷 **Image Placeholder: `nfc-scan-bottom-sheet.png`**  
-> *The Scan Sheet bottom modal displaying item stock steppers, custom amount input, and scan action configuration.*
+![The scan sheet: the item and how many are on hand, Use one and Add one, Other amount with Use and Restock, and Open the app or Quick notification for when the app is closed](images/nfc-scan-bottom-sheet.png)
 
 ### 1. Open the app
 Tapping the tag opens the app on a **Tag scanned** screen for the item:
@@ -68,9 +66,7 @@ Scanning the tag pops up a notification instead of opening the app:
 
 Every button asks you to unlock your phone first.
 
-<!-- IMAGE PLACEHOLDER: nfc-quick-notification-actions.png -->
-> 📷 **Image Placeholder: `nfc-quick-notification-actions.png`**  
-> *Android heads-up quick notification showing the item title, stock level, -1 button, typed amount field, and Add to list button.*
+![A quick-scan notification: Coffee beans, 1 bags on hand, running low, with the -1, Amount... and Add to list buttons](images/nfc-quick-notification-actions.png)
 
 ---
 
@@ -103,7 +99,7 @@ To change a tag later, scan it and use **Change item for this tag** (or **Use th
 
 - **No getting past the lock screen**: the app never opens on top of a locked phone. Android asks for your PIN, fingerprint or face first.
 - **Unlock to act**: every quick-notification button (**−1**, **Amount…**, **Add to list**) asks you to unlock before it does anything.
-- **Nothing private shows**: on a locked phone, the notification only says *Tag scanned* and *Unlock to see details*.
+- **Nothing private shows**: on a locked phone, the notification only says *Tag scanned* and *Unlock to see details*, once your phone is set to hide sensitive content on the lock screen (see [Your lock screen](Phone-Notifications#your-lock-screen)).
 
 ---
 

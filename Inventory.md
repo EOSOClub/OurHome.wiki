@@ -145,9 +145,7 @@ When you fill in **Restock every (days)**:
 
 If you use the [Our Home Android app](Android-App), you can update inventory right at the pantry or fridge using NFC stickers.
 
-<!-- IMAGE PLACEHOLDER: inventory-mobile-nfc.png -->
-> 📷 **Image Placeholder: `inventory-mobile-nfc.png`**  
-> *Android companion app showing the inventory tab, NFC scan prompt, and quick adjustment bottom sheet.*
+![The scan sheet over the app's Stock tab after scanning a tag: the item, how many are on hand, Use one, Add one, Other amount, and the tag's setting](images/inventory-mobile-nfc.png)
 
 ### How NFC inventory tags work
 1. **Stick a tag:** Place an inexpensive NFC sticker on a shelf, container, or appliance (e.g., inside the pantry door next to the coffee beans).

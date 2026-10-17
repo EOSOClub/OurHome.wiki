@@ -103,9 +103,7 @@ Both are off until you turn them on. The card also shows a live check running on
 
 If whoever runs your server has built the Android app, an **Android app** card appears on your profile page.
 
-<!-- IMAGE PLACEHOLDER: profile-android-download.png -->
-> 📷 **Image Placeholder: `profile-android-download.png`**  
-> *The Android app download card displaying the version, size, build date and the Download for Android button.*
+![The Android app card on the Profile page: version, size, build date, the Download for Android button and install notes](images/profile-android-download.png)
 
 - It shows the version, file size, build date, and whether this build has instant alerts.
 - Open your Profile **on your phone** and tap **Download for Android**, then open the downloaded file. Android asks once to allow installs from your browser.

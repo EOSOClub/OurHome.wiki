@@ -10,7 +10,7 @@ The [Android app](Android-App) tells you about tasks, requests, low stock and bi
 | --- | --- |
 | **How fast** | About once an hour, or within seconds with instant alerts (Firebase on your server, or Stay connected on your phone). |
 | **What you get** | Requests waiting for you, your tasks and reminders, low stock, bills coming due, maintenance deadlines, tag scans, app updates, and, if you share your location, store reminders, chores due when you get home, and live location checks. |
-| **On a locked phone** | Only a general title like *Household reminder* and *Unlock to see details*. |
+| **On a locked phone** | Only a general title like *Household reminder* and *Unlock to see details*, once your phone is set to hide sensitive content ([how](#your-lock-screen)). |
 | **Turning types off** | Each type can be switched off or silenced in Android's settings. |
 | **Battery** | No always-on connection unless you turn on Stay connected. Otherwise the app wakes up briefly to check. |
 | **Checking it works** | **Profile → Instant alerts** in the app shows when the last alert arrived, and sends you a test. |
@@ -21,9 +21,7 @@ The [Android app](Android-App) tells you about tasks, requests, low stock and bi
 
 ## How alerts reach your phone
 
-<!-- IMAGE PLACEHOLDER: push-notification-shade.png -->
-> 📷 **Image Placeholder: `push-notification-shade.png`**  
-> *The Android notification shade displaying grouped household reminders, request notifications, and quick action tags.*
+![The Android notification shade with OurHome's notifications grouped: a test alert, and 4 requests are waiting for you with each request listed](images/push-notification-shade.png)
 
 There are three ways. The first is always on; the other two are instant alerts, and you can have either or both:
 
@@ -41,9 +39,7 @@ You can tell whether your server has Firebase on your OurHome **Profile** page: 
 
 In the app, open **⋮ → Profile** and find **Instant alerts**. It shows how alerts reach this phone, and lets you fix what slows them down.
 
-<!-- IMAGE PLACEHOLDER: android-instant-alerts-card.png -->
-> 📷 **Image Placeholder: `android-instant-alerts-card.png`**  
-> *The Instant alerts card on the Android app's Profile: when the last alert arrived, the battery line, the Stay connected switch with "Connected now", and the Send me a test notification button.*
+![The Instant alerts card on the Android app's Profile: when the last alert arrived, the battery line, the Stay connected switch with Connected now, and the Send me a test notification button](images/android-instant-alerts-card.png)
 
 - **When the last one arrived**, like *The last one arrived 5m ago, through Stay connected*, or *No instant alert has reached this phone yet.*
 - **Battery.** If battery saving still applies to OurHome, tap **Allow unrestricted battery** and choose **Allow** in Android's question. Battery saving can delay alerts, rings and live checks, or stop OurHome in the background. Once it's done, the card says *Battery is Unrestricted*.
@@ -60,9 +56,7 @@ In the app, open **⋮ → Profile** and find **Instant alerts**. It shows how a
 
 Each type is a separate Android "notification category", so you can decide how each one behaves.
 
-<!-- IMAGE PLACEHOLDER: push-android-notification-channels.png -->
-> 📷 **Image Placeholder: `push-android-notification-channels.png`**  
-> *Android System App Notification Settings screen showing granular channel toggles for Requests, Tag Scans, Household Reminders, and Deadlines.*
+![Android's notification settings for Our Home, listing its categories: Test notifications, Requests, Stay connected and Tag scans](images/push-android-notification-channels.png)
 
 | Category | What it's for |
 | --- | --- |
@@ -84,11 +78,10 @@ To turn a category off or make it silent, open Android **Settings → Apps → O
 
 ## Your lock screen
 
-<!-- IMAGE PLACEHOLDER: push-lock-screen-privacy.png -->
-> 📷 **Image Placeholder: `push-lock-screen-privacy.png`**  
-> *Side-by-side comparison of a notification on a locked screen showing generic placeholder text vs. unlocked screen showing full task details.*
+![The same live check notification on a locked phone (Location check running, Unlock to see details) and unlocked (Alex Morgan is checking where you are, until when, and a Stop button)](images/push-lock-screen-privacy.png)
 
-- **Nothing private shows while your phone is locked** (with a PIN, pattern, fingerprint or face). You only see a general title, such as *Household reminder*, *A request is waiting for you*, *Tag scanned*, *Shopping reminder*, *Chores reminder* or *Location check running*, and *Unlock to see details*.
+- **Private details can stay hidden while your phone is locked** (with a PIN, pattern, fingerprint or face). OurHome marks every alert with private details, and gives Android a general version to show instead: a title such as *Household reminder*, *A request is waiting for you*, *Tag scanned*, *Shopping reminder*, *Chores reminder* or *Location check running*, and *Unlock to see details*.
+- **Your phone's setting decides whether it uses it.** Out of the box, Android shows the full text even on a locked phone. To hide it, open Android **Settings → Notifications → Notifications on lock screen** and turn off **Show sensitive content**. (The wording can differ a little on Samsung and other phones.) It applies to every app on the phone, not only OurHome.
 - **Buttons that change something ask you to unlock first.** The only alert buttons that change anything are the tag-scan buttons (**−1**, **Amount…** and **Add to list**) and **Stop** on a live location check.
 - **Tapping an alert never skips your lock.** Android asks you to unlock before the app opens.
 
