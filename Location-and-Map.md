@@ -188,13 +188,13 @@ If their phone can't be reached at all, you're told straight away and nothing st
 
 ## People you look after
 
-Who looks after which child or teen is the Head of House's choice, on the Members page (see [Supervision](Members-and-Roles#supervision)). If you look after anyone, you get a **People you look after** page with each of them, their phone's status, a **Ring** button, the **Location required** and **Share app usage** switches, and their [phone protections](#choosing-their-phone-protections). The page updates itself about once a minute. On the website it's in your account menu (tap your picture) and, on a phone, under **More**. In the app, it's in the **⋮** menu at the top. It only shows up for people who look after someone, and children can't use it on anyone.
+Who looks after which child or teen is the Head of House's choice, on the Members page (see [Supervision](Members-and-Roles#supervision)). If you look after anyone, you get a **People you look after** page with each of them, their phone's status, a **Ring** button, the **Location required** and **Share app usage** switches, their [phone protections](#choosing-their-phone-protections), and how far [Set up this phone](#how-far-their-phone-setup-got) has got. The page updates itself about once a minute. On the website it's in your account menu (tap your picture) and, on a phone, under **More**. In the app, it's in the **⋮** menu at the top. It only shows up for people who look after someone, and children can't use it on anyone.
 
-![The People you look after page: each child with their phone's status, a Ring button, the Location required and Share app usage switches, and the three Require switches for their phone's protections](images/location-look-after.png)
+![The People you look after page: each child with their phone's status, a Ring button, the Location required and Share app usage switches, the three Require switches for their phone's protections, and how far Set up this phone has got](images/location-look-after.png)
 
-The app's page has the same switches:
+The app's page has the same switches, and the same line about their phone's setup:
 
-![People you look after in the Android app: Riley with app usage shared and all three protections required, and Mia below](images/android-look-after.png)
+![People you look after in the Android app: Riley with app usage shared, all three protections required and "Set up this phone: all 5 done", and Mia below](images/android-look-after.png)
 
 ### Ringing their phone
 
@@ -254,6 +254,12 @@ When a child or teen signs in to the [Android app](Android-App) on their phone, 
 - When every step is done, tap **Done**. Otherwise **Finish later** (or the back arrow) closes it. It opens by itself again each time the app starts while a step is still to do, and it's always in the **⋮** menu as **Set up this phone**.
 - A new child or teen with a temporary password chooses their own password first; the checklist opens as soon as they leave Profile.
 - When you change their protections on People you look after, the checklist changes too.
+
+#### How far their phone setup got
+
+On **People you look after**, on the website and in the app, the last line under each name says how far their phone has got, like **Set up this phone: 3 of 5 done**, **all 5 done**, or **not started** if their phone has never checked in. Tap it to see the list: their own password, the app signed in on their phone (with the phone's name), then each step above, ticked once their phone says it's done. Their phone checks in a few seconds after each step, so it fills in as they go. A step from a phone whose OurHome app is too old to report it says so; update the app on their phone.
+
+When the Head of House looks after them too, the same list is the last step of [Set up a child](Members-and-Roles#setting-up-a-childs-or-teens-phone) on the website and in the app, so they can watch it while setting the phone up.
 
 ### Their phone
 

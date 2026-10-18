@@ -51,6 +51,8 @@ The app is designed for one-handed use:
 
 If you still have a temporary password, the app takes you to your Profile to choose your own first.
 
+A child or teen can skip steps 1 to 3: the Head of House's **Set up a child** shows a QR code that downloads the app without signing in, and opens it with their username filled in. See [The setup link](Members-and-Roles#the-setup-link).
+
 On a child's or teen's phone, the app then opens **Set up this phone**, a checklist of what the adults who look after them asked for. See [Set up this phone](Location-and-Map#set-up-this-phone).
 
 ---

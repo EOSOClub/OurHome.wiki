@@ -12,13 +12,14 @@ The **Household members** page is the control room for your household. The Head 
 | **One Head of House** | Exactly one primary admin at all times. Leadership can be transferred cleanly. |
 | **Easy onboarding** | Create accounts with a temporary password; people must choose their own the first time they sign in. |
 | **Supervision** | Choose which adults look after each child and teen, right when you add them. They can ring that child's phone, require their location, see their app usage, choose their phone's protections, and are told if their phone goes quiet. |
+| **Set up a child** | One page, on the website or in the app, that walks the Head of House through adding a child or teen, choosing who looks after them, setting up the app on their phone, and watching their phone get set up. |
 | **Detailed permissions** | Choose what each role, or one particular person, can add, edit and delete on every page. |
 
 ---
 
 ## The Members screen
 
-![The Members page: the household name, the Add a member card, and everyone's role, with who supervises each child and teen](images/members-overview.png)
+![The Members page: the household name, the Add a member card with its Set up a child link, and everyone's role, with who supervises each child and teen](images/members-overview.png)
 
 Open your account menu (your emoji or initials, top right) and choose **Household members**.
 
@@ -27,7 +28,7 @@ Open your account menu (your emoji or initials, top right) and choose **Househol
 
 The page title is your household's name. The Head of House can tap the **pencil** next to it to rename the household (1 to 80 characters).
 
-Below that is the **Add a member** card, then everyone in the household. Each person shows their username, a role badge, a crown if they're the Head of House, and a **Temp password** badge if they still need to choose their own password. The Head of House also sees who supervises each child and teen, like **Supervised by Alex Morgan, Sam Morgan** (see [Supervision](#supervision)), and the [Permissions](#granular-permissions-grid) card below the list.
+Below that is the **Add a member** card (with a link to [Set up a child](#setting-up-a-childs-or-teens-phone) for the Head of House), then everyone in the household. Each person shows their username, a role badge, a crown if they're the Head of House, and a **Temp password** badge if they still need to choose their own password. The Head of House also sees who supervises each child and teen, like **Supervised by Alex Morgan, Sam Morgan** (see [Supervision](#supervision)), and the [Permissions](#granular-permissions-grid) card below the list.
 
 ---
 
@@ -93,13 +94,53 @@ If something you typed isn't allowed, that field turns red and the reason shows 
 
 ### Setting up a child's or teen's phone
 
-For a child or teen, setting up their phone comes next. Do it with their phone in your hand:
+The easiest way is **Set up a child**. On the **Add a member** card, tap **Set up a child** (only the Head of House sees it, because only the Head of House chooses who supervises a child). It's in the Android app too, under **Add a member** on the **Household** screen (see [Set up a child in the app](#set-up-a-child-in-the-app)). It takes you through five steps, and nothing is added until the end of step 3, so you can go **Back** and change anything before then.
 
-1. Add them as above, with the adults who supervise them ticked.
-2. Install the [Android app](Android-App#installing-the-apk) on their phone and sign in with their username and temporary password. They choose their own password straight away.
-3. The app opens **Set up this phone**: a checklist of what the adults who look after them asked for on this phone, like allowing notifications, unrestricted battery and **Prevent uninstall**. Work through it in order; a parent does some steps, like choosing the parent PIN. See [Set up this phone](Location-and-Map#set-up-this-phone) for each step.
+1. **Account**: their **Name**, **Username**, optional **Email**, **Child** or **Teen**, and a **Temporary password** (tap **Generate** for one). Fields turn red with the reason if something isn't allowed, as in Add a member.
+2. **Supervisors**: tick the adults who look after them. You're ticked to start with. At least one is needed: their phone only gets set up for the adults who look after them.
+3. **Their phone**: what their phone must do. Notifications are always needed. Then tick **Location required** and **Share app usage** if you want them, and choose the three [phone protections](Location-and-Map#choosing-their-phone-protections) (all ticked to start with). Tap **Add** and their name to add them.
 
-Which steps they get depends on the [phone protections](Location-and-Map#choosing-their-phone-protections) you choose on **People you look after**. All of them are on unless you turn them off.
+   ![Set up a child, step 3: what Noah's phone must do, with Location required, Share app usage and the three Require boxes ticked, and the Add Noah button](images/members-add-child-choices.png)
+
+   These are the choice of the adults who look after them, so this step only has tick boxes if you ticked yourself in step 2. If you didn't, it tells you what their phone will need until the adults you ticked change it on **People you look after**: notifications, unrestricted battery, Prevent uninstall and Keep Our Home running, with their location left as their own choice and their app usage not shared.
+4. **Install**: a **QR code** for their phone (see [The setup link](#the-setup-link) below). Scan it with their phone's camera, or send them the link under it. The page it opens downloads the app without signing in; after installing, **Open Our Home** on that page opens the app with their username filled in. They sign in with the temporary password (it's here to **Copy**) and choose their own straight away. **Set up this phone** then opens by itself on their phone. Do it together: for **Prevent uninstall**, you choose the parent PIN.
+
+   ![Set up a child, step 4: a QR code and setup link for their phone, then the steps to download the app, open it with their username filled in, and sign in](images/members-add-child-install.png)
+
+   If your server hasn't built the Android app, there's no QR code: step 4 says to sign in on the OurHome website on their phone instead, and to ask whoever runs your server for the app.
+
+5. **Progress** (only if you look after them): a list that ticks itself off as their phone does each step: their own password, the app signed in, then every step of [Set up this phone](Location-and-Map#set-up-this-phone). Their phone checks in a few seconds after each step. When everything is ticked, it says their phone is set up.
+
+   ![Set up a child, step 5: Riley's phone with every step ticked, from their own password to Keep Our Home running, and "Riley Morgan's phone is set up"](images/members-add-child-progress.png)
+
+You can leave the page at any point after step 3: the same list is under their name on [People you look after](Location-and-Map#people-you-look-after). Reloading the page brings you back to step 4 for them, with a new QR code, but the temporary password isn't shown again; if it's lost, set a new one on their row (see below). **Set up another child** starts again from step 1.
+
+#### The setup link
+
+The QR code in step 4 is a link to a page made for their phone. It needs no account, so a phone that has nothing on it yet can use it.
+
+![The page a setup link opens on a child's phone: Our Home for Riley Morgan, with Download for Android and Open Our Home buttons and what to do in between](images/members-setup-link-page.png)
+
+1. **Download for Android** downloads the app your server built.
+2. They open the downloaded file to install it. Android asks once to allow installs from the browser.
+3. Back on the page, **Open Our Home** opens the app with their username already typed in.
+4. They type the temporary password and sign in. The app asks them to choose their own password, then **Set up this phone** opens.
+
+![The app's sign-in screen opened from a setup link: the username ella filled in, and "Your username is filled in. Sign in with the temporary password from the adult setting up your phone, then choose your own."](images/android-setup-link-signin.png)
+
+How long it works, and what it can do:
+
+- It works for **24 hours**, until you make a new one (**Make a new link**, or opening step 4 again), or until they choose their own password, whichever comes first. After that the page says the link has ended.
+- It **only downloads the app** and shows their name and username. It can't sign anyone in: their account still needs the password. Anyone with the link could download the app, so send it only to them.
+- **Open Our Home** fills in the server only when the app doesn't have one yet. It never changes one that's already set: if the app has a different server, the sign-in screen says so and leaves it alone.
+- Each new link shows in **Activity**, like "Alex made a setup link for Riley's phone".
+
+**Without the guide:** add them with **New member** as above, with the adults who supervise them ticked, then:
+
+1. Install the [Android app](Android-App#installing-the-apk) on their phone and sign in with their username and temporary password. They choose their own password straight away.
+2. The app opens **Set up this phone**: a checklist of what the adults who look after them asked for on this phone, like allowing notifications, unrestricted battery and **Prevent uninstall**. Work through it in order; a parent does some steps, like choosing the parent PIN. See [Set up this phone](Location-and-Map#set-up-this-phone) for each step.
+
+Which steps they get depends on the [phone protections](Location-and-Map#choosing-their-phone-protections) chosen on **People you look after**. All of them are on unless an adult who looks after them turns them off.
 
 ---
 
@@ -124,7 +165,7 @@ If the **Head of House** is locked out, the person who runs the server can reset
 
 The Head of House and Managers can do all of the above from the [Android app](Android-App) too, including choosing who supervises each child and teen. Only the Permissions card (below) is still website-only.
 
-![The Household screen in the Android app: the household name with its pencil, the Add a member button, and everyone with their role, and who supervises each child and teen](images/android-household-screen.png)
+![The Household screen in the Android app: the household name with its pencil, the Add a member and Set up a child buttons, and everyone with their role, and who supervises each child and teen](images/android-household-screen.png)
 
 1. Tap **⋮** (top right), then **Household**.
 2. At the top is your household's name. The Head of House can tap the **pencil** to rename it.
@@ -149,13 +190,29 @@ If something you typed isn't allowed, the reason shows at the top of the form an
 
 The same rules apply as on the website: a Manager only manages people below Manager, and nobody can change their own role, reset their own password or remove themselves.
 
+### Set up a child in the app
+
+The Head of House sees **Set up a child** under **Add a member**. It's the same five steps as [on the website](#setting-up-a-childs-or-teens-phone), one under the other, with **Step 1 of 5** and so on at the top: their account, who supervises them, what their phone must do, then **Add** and their name. Turn on the choices you want with the switches; as on the website, they're only there if you ticked yourself in step 2.
+
+![Set up a child in the Android app, step 3: what Noah's phone must do, with Location required, Share app usage and the three Require switches on, and the Add Noah button](images/android-add-child-phone.png)
+
+Step 4 shows the same [setup link](#the-setup-link) as a QR code to scan with their phone, with **Copy** for the link and the temporary password, then what to do on their phone.
+
+![Set up a child in the Android app, step 4: the QR code for Ella's phone, the setup link with Copy, how long it works, and Make a new link](images/android-add-child-install.png)
+
+If you look after them, **Next: watch their phone** shows the list that ticks itself off as their phone does each step. It looks again every few seconds while it's open.
+
+![Set up a child in the Android app, step 5: Noah's phone with their password, the app, notifications and location ticked, and the rest still to do](images/android-add-child-progress.png)
+
+Leaving the screen keeps your place, temporary password included, for as long as the app stays open, so you can go to their phone and come back. **Done**, or **Set up another child**, starts again from step 1. If the app was closed in between, the progress is still under their name on [People you look after](Location-and-Map#how-far-their-phone-setup-got), and a lost temporary password can be set again from their row.
+
 ---
 
 ## Supervision
 
 Only the **Head of House** chooses which adults look after each child and teen. There are two places to do it:
 
-- **When you add them**: tick the adults under **Who supervises them** on the Add a member form (see [Adding a new member](#adding-a-new-member)).
+- **When you add them**: tick the adults under **Who supervises them** on the Add a member form (see [Adding a new member](#adding-a-new-member)), or in step 2 of [Set up a child](#setting-up-a-childs-or-teens-phone).
 - **Any time after**: open the child's or teen's row with the **gear** (Manage) button, and tick or untick adults under **Who supervises them**. It saves as soon as you tick.
 
 ![Riley's row opened on the Members page: a tick box for every adult who may supervise them](images/members-supervision.png)
