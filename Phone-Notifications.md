@@ -13,7 +13,7 @@ The [Android app](Android-App) tells you about tasks, requests, low stock and bi
 | **On a locked phone** | Only a general title like *Household reminder* and *Unlock to see details*, once your phone is set to hide sensitive content ([how](#your-lock-screen)). |
 | **Turning types off** | Each type can be switched off or silenced in Android's settings. |
 | **Battery** | No always-on connection unless you turn on Stay connected. Otherwise the app wakes up briefly to check. |
-| **Checking it works** | **Profile → Instant alerts** in the app shows when the last alert arrived, and sends you a test. |
+| **Checking it works** | **Profile → Phone and sharing → Instant alerts** in the app shows when the last alert arrived, and sends you a test. |
 
 **On this page:** [How alerts reach your phone](#how-alerts-reach-your-phone) · [The Instant alerts card](#the-instant-alerts-card) · [Types of alerts](#types-of-alerts) · [Your lock screen](#your-lock-screen) · [Not getting alerts?](#not-getting-alerts)
 
@@ -37,9 +37,9 @@ You can tell whether your server has Firebase on your OurHome **Profile** page: 
 
 ## The Instant alerts card
 
-In the app, open **⋮ → Profile** and find **Instant alerts**. It shows how alerts reach this phone, and lets you fix what slows them down.
+In the app, open **⋮ → Profile**, then **Phone and sharing**, and find **Instant alerts**. It shows how alerts reach this phone, and lets you fix what slows them down.
 
-![The Instant alerts card on the Android app's Profile: when the last alert arrived, the battery line, the Stay connected switch with Connected now, and the Send me a test notification button](images/android-instant-alerts-card.png)
+![The Instant alerts section of Phone and sharing on the Android app's Profile: when the last alert arrived, the battery line, the Stay connected switch with Connected now, and the Send me a test notification button](images/android-instant-alerts-card.png)
 
 - **When the last one arrived**, like *The last one arrived 5m ago, through Stay connected*, or *No instant alert has reached this phone yet.*
 - **Battery.** If battery saving still applies to OurHome, tap **Allow unrestricted battery** and choose **Allow** in Android's question. Battery saving can delay alerts, rings and live checks, or stop OurHome in the background. Once it's done, the card says *Battery is Unrestricted*.
@@ -70,7 +70,7 @@ Each type is a separate Android "notification category", so you can decide how e
 | **Home reminders** | You got home and some of your tasks are due today, at most once every 4 hours. Needs [location sharing](Location-and-Map#home-reminders). |
 | **Live location checks** | Shown the whole time someone in the household is [checking where you are](Location-and-Map#when-someone-checks-on-you), with a **Stop** button. |
 | **Stay connected** | The quiet notification shown while [Stay connected](#the-instant-alerts-card) is on. It never makes a sound. |
-| **Test notifications** | The test you send from **Profile → Instant alerts**. |
+| **Test notifications** | The test you send from **Profile → Phone and sharing → Instant alerts**. |
 
 To turn a category off or make it silent, open Android **Settings → Apps → Our Home → Notifications**.
 
@@ -92,7 +92,7 @@ To turn a category off or make it silent, open Android **Settings → Apps → O
 Work through these in order:
 
 1. **Are you signed in to the app?** Signing out stops alerts on that phone. If someone else signs in on the same phone, the alerts become theirs.
-2. **Send yourself a test.** In the app, **⋮ → Profile → Instant alerts → Send me a test notification**. If the test arrives, instant alerts work and the problem is elsewhere (steps 3 and 6).
+2. **Send yourself a test.** In the app, **⋮ → Profile → Phone and sharing → Instant alerts → Send me a test notification**. If the test arrives, instant alerts work and the problem is elsewhere (steps 3 and 6).
 3. **Is the category on?** Open Android **Settings → Apps → Our Home → Notifications** and check the type you're missing (for example **Household reminders** or **Requests**).
 4. **Let the app run in the background.** In the same card, tap **Allow unrestricted battery**, and follow **Steps for this phone** if the card shows it. Also make sure background data is allowed, including while Data saver is on.
 5. **Still slow?** Without instant alerts, Android can hold back the hourly check for a while when the phone is idle. Turn on **Stay connected** in the same card, or ask whoever runs your server about [setting up Firebase](Push-Notifications).

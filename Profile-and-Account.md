@@ -12,16 +12,18 @@ The **Profile** page is where you manage how you appear in OurHome. Pick your av
 | **Household directory** | See everyone's emoji, role, bio and birthday. |
 | **Your numbers** | Tasks you've completed, tasks waiting for you, and shopping items you've ticked off. |
 | **Account & password** | Change your display name, username, email or password. |
-| **Location** | Choose whether to share where you are, and whether adults may check where you are for a few minutes. |
+| **Phone and sharing** | Choose whether to share where you are, and whether adults may check where you are for a few minutes. Shows your app usage if an adult shares it. |
 | **Android app** | Download the Android app your server has built. |
 
 ---
 
 ## The Profile screen
 
-![The top of the Profile page: stats and the About me card](images/profile-overview.png)
+![The Profile page on a computer: stats, then two columns. On the left, About me and Household closed and the Account card; on the right, Phone and sharing closed, the Android app card, and Edit profile and Change password closed](images/profile-overview.png)
 
 Open your profile by tapping your emoji or initials in the top-right corner and choosing the first item (your name, with *Profile* under it).
+
+The longer cards (**About me**, **Household**, **Phone and sharing**, **Edit profile** and **Change password**) start closed, so the page fits on one screen. On a computer the cards sit in two columns; on a phone they're one list. Tap a card's title to open it, and again to close it. **Phone and sharing** opens by itself while an adult is checking where you are.
 
 ### Your numbers
 Three cards at the top show your own activity. Tap one to go to that page.
@@ -37,7 +39,7 @@ Make your profile recognizable to the rest of the household.
 
 ![The About me card: avatar emoji, colour, birthday and a short bio](images/profile-about-me-card.png)
 
-Fill in the **About me** card and tap **Save**. Everyone in your household can see it.
+Open the **About me** card, fill it in and tap **Save**. Everyone in your household can see it.
 
 | Field | Purpose | Example |
 | --- | --- | --- |
@@ -66,7 +68,7 @@ It's read-only: everyone changes their own details. There are no phone numbers o
 
 ## Account details & Security
 
-![The Account, Edit profile and Change password cards on the Profile page](images/profile-edit-security.png)
+![The Edit profile and Change password cards opened on the Profile page](images/profile-edit-security.png)
 
 ### 1. Account
 Shows your email, username, role (*Head of House*, *Manager*, *Adult*, etc.), household name, and the date you joined (**Member since**).
@@ -85,17 +87,31 @@ You can change your **Display name**, **Username** (at least 3 characters, and n
 4. Leave **Sign out of other devices** ticked to sign out everywhere else (recommended if you think someone else knows your old password).
 5. Tap **Update password**.
 
-When your account is new or the Head of House has reset your password, OurHome makes you choose a new one before you can do anything else.
+When your account is new or the Head of House has reset your password, OurHome makes you choose a new one before you can do anything else: right after you sign in, on the website and in the Android app (see [Getting Started](Getting-Started#1-sign-in)).
 
 ---
 
-## Location
+## Phone and sharing
 
-If your household uses Location, a **Location** card lets you decide, for yourself only:
+This card gathers what you share with the household. Its line under the title says what's inside for you.
+
+### Location
+
+If your household uses Location, the **Location** part lets you decide, for yourself only:
 - **Share my location with the household**: with the Android app, your phone tells the household when you get to or leave home, a store or another saved place. Only your latest spot is kept.
 - **Allow live checks**: an adult can see where you are for a few minutes. Your phone shows it the whole time.
 
-Both are off until you turn them on. The card also shows a live check running on you (with **Stop**) and every check on you in the last 30 days. Everything else is on [Location & Map](Location-and-Map).
+Both are off until you turn them on. It also shows a live check running on you (with **Stop**) and every check on you in the last 30 days. Everything else is on [Location & Map](Location-and-Map).
+
+### Your app usage is shared
+
+Only for a child or teen whose app usage an adult shares: what's shared, and your own last 7 days. See [Location & Map](Location-and-Map#their-app-usage).
+
+### In the Android app
+
+In the app, **Phone and sharing** also holds **Instant alerts**: how alerts reach your phone, **Stay connected**, and, on a child's or teen's phone, **Keep Our Home running** and **Prevent uninstall**. See [Phone Notifications](Phone-Notifications#the-instant-alerts-card).
+
+![The Android app's Profile with every long card closed: About me, Household, Phone and sharing, Edit profile and Change password](images/android-profile-closed.png)
 
 ---
 

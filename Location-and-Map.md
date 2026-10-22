@@ -26,7 +26,7 @@ See who's home, get reminded about the shopping list when you walk into a store,
 | **Store reminders** | Walk into a store and your phone shows what's still on that store's shopping lists. |
 | **Home reminders** | Get home and your phone tells you how many of your chores are due today. |
 | **Live checks** | If you allow it, an adult can see where you are right now for a few minutes. Your phone shows it the whole time. |
-| **People you look after** | An adult who looks after a child or teen can ring their phone loudly, even on silent, make their location sharing required, see their app usage, and is told if their phone goes quiet, and why. Their phone stays connected to the server so it can always be reached. |
+| **People you look after** | An adult who looks after a child or teen can ring their phone loudly, even on silent, and see whether it rang and if someone tapped Stop, make their location sharing required, see their app usage and new apps, and is told if their phone goes quiet, and why. Their phone stays connected to the server so it can always be reached. |
 | **No history** | Only your latest spot is kept, never a trail of where you've been. |
 
 You need the [Android app](Android-App) for your location to be shared. Without it, you can still see the Map and who's where on the website.
@@ -40,7 +40,7 @@ You need the [Android app](Android-App) for your location to be shared. Without 
 
 Open your **Profile** (your emoji or initials in the top-right corner, then your name) and find the **Location** card.
 
-![The Location card on a teen's Profile: a live check running with a Stop button, the two switches, and the list of live checks on them](images/location-profile-card.png)
+![Phone and sharing on a teen's Profile, opened by itself because a live check is running: the Location section with the check with a Stop button, the two switches, and the list of live checks on them](images/location-profile-card.png)
 
 - **Share my location with the household**: your phone tells the household when you get to or leave one of the household's map places, and where you were at that moment.
 - **Allow live checks** (shows once sharing is on): lets an adult in the household see where you are for a few minutes. See [Live location checks](#live-location-checks).
@@ -53,7 +53,7 @@ If an adult who looks after you has made your sharing **required**, the card say
 
 ## Setting up your phone
 
-Sharing needs two permissions from Android, because the phone has to notice arriving and leaving even while the app is closed. The app walks you through them in **Profile → Location**:
+Sharing needs two permissions from Android, because the phone has to notice arriving and leaving even while the app is closed. The app walks you through them in **Profile → Phone and sharing → Location**:
 
 1. Turn on **Share my location with the household**.
 2. **Step 1 of 2:** tap **Allow location** and choose **Precise**. (Approximate location can't tell whether you're at home or next door.)
@@ -61,7 +61,7 @@ Sharing needs two permissions from Android, because the phone has to notice arri
    - If Android doesn't show that page, tap **Open app settings instead**, then **Permissions → Location → Allow all the time**.
 4. The card then says **All set. This phone is watching N map places.**
 
-![The Location card in the Android app's Profile: the sharing switch on, "Step 2 of 2" with the Allow all the time button, and the Allow live checks switch](images/android-location-setup.png)
+![The Location section of Phone and sharing in the Android app's Profile: the sharing switch on, "Step 2 of 2" with the Allow all the time button, and the Allow live checks switch](images/android-location-setup.png)
 
 **How arriving and leaving work:**
 - You count as **arrived** after about **2 minutes** inside a place, so driving past a store doesn't count.
@@ -180,7 +180,7 @@ If their phone can't be reached at all, you're told straight away and nothing st
 - Your phone shows a notification for the **whole** check: *"Alex Morgan is checking where you are"*, until when, and how often your location is sent. Android requires it: the check can't run without it.
 - Tap **Stop** on the notification to end it. Android asks you to unlock first. If your sharing is required, a check by an adult who looks after you has no **Stop**.
 - On a locked phone the notification just says **Location check running**, if your phone hides sensitive content on the lock screen ([how](Phone-Notifications#your-lock-screen)).
-- Your **Profile → Location** card shows the running check (with **Stop**) and a list of every check on you in the last 30 days: who checked, how long it ran, whether you stopped it, and whether your phone answered.
+- Your **Profile → Phone and sharing → Location** shows the running check (with **Stop**) and a list of every check on you in the last 30 days: who checked, how long it ran, whether you stopped it, and whether your phone answered.
 
 ![The Android notification "Alex Morgan is checking where you are: Until 10:26 PM. Your location is sent every 30 seconds." with a Stop button](images/android-live-check-notification.png)
 
@@ -194,7 +194,7 @@ Who looks after which child or teen is the Head of House's choice, on the Member
 
 The app's page has the same switches, and the same line about their phone's setup:
 
-![People you look after in the Android app: Riley with app usage shared, all three protections required and "Set up this phone: all 5 done", and Mia below](images/android-look-after.png)
+![People you look after in the Android app: Riley with app usage shared, their top three apps and All apps and the last 7 days, all three protections required and "Set up this phone: all 5 done", and Mia below](images/android-look-after.png)
 
 ### Ringing their phone
 
@@ -203,11 +203,32 @@ Can't get through to them? Tap **Ring** next to their name to make their phone r
 Their phone plays its alarm sound at full volume and vibrates, even on silent, until they tap **Stop** on the notification or 30 seconds pass. **Stop** works straight from the lock screen. Once their phone is unlocked, the notification says who rang. Afterwards the phone's alarm volume goes back to what it was.
 
 - It needs the [Android app](Android-App) signed in on their phone, and instant alerts: Firebase on your server, or [Stay connected](#keeping-ourhome-running-on-their-phone) on their phone. Without either, the page says so, or you're told their phone couldn't be reached.
-- You can ring the same phone again after 30 seconds.
+- You can ring the same phone again after 30 seconds, or straight away once their phone says **Stop** was tapped.
 - Each ring shows in the household's **Activity**, like "Alex rang Mia's phone".
 - It doesn't need location sharing: it works whether or not they share where they are.
 
 ![The ring notification on a child's Android phone: "Alex Morgan is ringing your phone. Tap Stop when you've seen it." with a Stop button](images/android-ring-notification.png)
+
+#### Did it ring?
+
+Their phone tells the server when it starts ringing and how it stopped. A line under their name shows you how it went, and the page checks every few seconds until the ring is over:
+
+| What you see | What it means |
+| --- | --- |
+| **waiting for their phone to say it's ringing** | The ring is on its way. |
+| **ringing on their phone now** | Their phone is ringing. |
+| **Stop was tapped on their phone after 8 seconds** | Someone tapped **Stop** on the notification. It can't say who: anyone holding the phone can tap it, even while it's locked. |
+| **it rang for 30 seconds and nobody tapped Stop** | It rang the whole time, and nobody stopped it. |
+| **it rang on their phone** | It started ringing, but the phone didn't say how it stopped (it may have lost signal). |
+| **their phone didn't say it rang** (in red) | Nothing came back within about a minute. Their phone may be off or out of signal, or need the latest OurHome app. |
+
+Only the adult who rang sees this line, for 10 minutes after the ring. If the server restarts in that time, the line goes away; the ring still shows in Activity.
+
+![Riley's row on People you look after after Alex rang their phone: You rang 3m ago: Stop was tapped on their phone after 15 seconds, next to the Ring button](images/location-ring-stopped.png)
+
+The app shows the same line:
+
+![Riley's row in the Android app's People you look after: You rang 3m ago: Stop was tapped on their phone after 15 seconds, next to Ring](images/android-ring-stopped.png)
 
 ### Requiring their location
 
@@ -252,7 +273,7 @@ When a child or teen signs in to the [Android app](Android-App) on their phone, 
 
 - If Android says a setting is **restricted** (OurHome isn't from the Play Store), the step says what to do: tap **OK**, open **App info**, tap **⋮** at the top and choose **Allow restricted settings**, then try again.
 - When every step is done, tap **Done**. Otherwise **Finish later** (or the back arrow) closes it. It opens by itself again each time the app starts while a step is still to do, and it's always in the **⋮** menu as **Set up this phone**.
-- A new child or teen with a temporary password chooses their own password first; the checklist opens as soon as they leave Profile.
+- A new child or teen with a temporary password chooses their own password first, on the screen that opens right after they sign in; the checklist opens straight after.
 - When you change their protections on People you look after, the checklist changes too.
 
 #### How far their phone setup got
@@ -296,7 +317,7 @@ You're also alerted while their phone is still checking in, if:
 - **notifications are off for OurHome on their phone.** They'd miss the household's alerts, and a ring couldn't show **Stop**.
 - **their location is required, but their phone no longer lets OurHome use location all the time.**
 - **their app usage is shared, but their phone no longer gives OurHome Usage access.**
-- **battery saving may hold OurHome back on their phone**, while you require Unrestricted battery. Battery isn't **Unrestricted**, which can delay rings, live checks and alerts. Fix it in **Profile → Instant alerts** in the app on their phone (see [Phone Notifications](Phone-Notifications#the-instant-alerts-card)).
+- **battery saving may hold OurHome back on their phone**, while you require Unrestricted battery. Battery isn't **Unrestricted**, which can delay rings, live checks and alerts. Fix it in **Profile → Phone and sharing → Instant alerts** in the app on their phone (see [Phone Notifications](Phone-Notifications#the-instant-alerts-card)).
 - **they can close OurHome on their phone**, while you require Keep Our Home running. **Keep Our Home running** is off (see [below](#keeping-ourhome-running-on-their-phone)).
 - **they can uninstall OurHome on their phone**, while you require Prevent uninstall. **Prevent uninstall** is off (see [below](#preventing-uninstall-on-their-phone)).
 
@@ -312,7 +333,7 @@ A check-in sends only a random id for that install, the app version, the phone's
 
 So that you can always reach their phone, OurHome keeps it connected while an adult looks after them.
 
-**Stay connected is kept on.** On their phone, **Profile → Instant alerts → Stay connected** is switched on and locked, with *An adult who looks after you keeps this on*. It holds a connection to your server, so rings and live checks arrive within seconds, even without Firebase. If the connection is stopped, the app starts it again within about 15 minutes. (Adults' own phones are different: if an adult stops OurHome, it stays stopped until they open it again.)
+**Stay connected is kept on.** On their phone, **Profile → Phone and sharing → Instant alerts → Stay connected** is switched on and locked, with *An adult who looks after you keeps this on*. It holds a connection to your server, so rings and live checks arrive within seconds, even without Firebase. If the connection is stopped, the app starts it again within about 15 minutes. (Adults' own phones are different: if an adult stops OurHome, it stays stopped until they open it again.)
 
 **Keep Our Home running** goes further. It's an Android Accessibility setting, turned on once on their phone:
 
@@ -321,7 +342,7 @@ So that you can always reach their phone, OurHome keeps it connected while an ad
 
 **To turn it on**, on their phone:
 
-1. Open OurHome, then **⋮ → Profile**, and find **Keep Our Home running** in the **Instant alerts** card.
+1. Open OurHome, then **⋮ → Profile**, open **Phone and sharing**, and find **Keep Our Home running** under **Instant alerts**.
 2. Tap **Accessibility**, open **Keep Our Home running**, and turn it on. Android asks you to confirm. The page then closes by itself: that's Keep Our Home running at work.
 3. If the switch is greyed out, Android calls it a restricted setting (OurHome isn't from the Play Store). Tap **App info** in the card, then **⋮ → Allow restricted settings**, and go back to step 2.
 
@@ -329,7 +350,7 @@ Once it's on, the card says so, and OurHome's App info can't be opened on that p
 
 It's also the last step of [Set up this phone](#set-up-this-phone), while **Require Keep Our Home running** is on.
 
-![The Instant alerts card on a child's Profile in the Android app: Stay connected locked on, with Keep Our Home running and Prevent uninstall below it, both still off](images/android-keep-running.png)
+![The Instant alerts section on a child's Profile in the Android app: Stay connected locked on, with Keep Our Home running and Prevent uninstall below it, both still off](images/android-keep-running.png)
 
 **What it can't do:**
 - It can't stop the phone being started in **safe mode**, or Keep Our Home running being turned off before it has started.
@@ -342,13 +363,13 @@ It's also the last step of [Set up this phone](#set-up-this-phone), while **Requ
 
 **To turn it on**, on their phone:
 
-1. Open OurHome, then **⋮ → Profile**, and find **Prevent uninstall** in the **Instant alerts** card.
+1. Open OurHome, then **⋮ → Profile**, open **Phone and sharing**, and find **Prevent uninstall** under **Instant alerts**.
 2. Tap **Prevent uninstall**. The first time, it asks you to set a **parent PIN** (4 to 8 digits) and to choose how long the **forgot-PIN unlock timer** takes: **1 hour**, **5 hours** (the default) or **10 hours** (see [below](#if-the-pin-is-lost)). Choose a PIN the child doesn't know, and keep it somewhere safe.
 3. Android then shows its own **Activate device admin app** screen. Tap **Activate**. (Keep Our Home running leaves this screen open on purpose, so you can finish turning protection on.)
 
 Once it's on, the card says Android blocks uninstalling OurHome until a parent unlocks it with the PIN, and Android then refuses to remove OurHome from the home screen, App info, or anywhere else.
 
-**To uninstall or make changes later**, on their phone open **Profile → Instant alerts → Prevent uninstall**, tap **Unlock or uninstall…**, and enter the parent PIN. That removes Device admin, pauses Keep Our Home running for 2 minutes, and opens Android's normal uninstall prompt. To change the PIN or the timer instead, tap **Change PIN or timer…** and enter the current PIN first.
+**To uninstall or make changes later**, on their phone open **Profile → Phone and sharing → Instant alerts → Prevent uninstall**, tap **Unlock or uninstall…**, and enter the parent PIN. That removes Device admin, pauses Keep Our Home running for 2 minutes, and opens Android's normal uninstall prompt. To change the PIN or the timer instead, tap **Change PIN or timer…** and enter the current PIN first.
 
 **Signing out needs the PIN too.** Signing out of OurHome turns Prevent uninstall off and forgets the PIN, so while it's on, **Sign out** on that phone asks for the parent PIN. If their sign-in ends some other way (for example their password is changed, or they sign out of other devices from the website), Prevent uninstall turns off without the PIN. You'd then get the alert that their phone has stopped checking in.
 
@@ -368,7 +389,26 @@ The parent PIN is separate from your OurHome account password. It's kept on the 
 
 Tick **Share app usage** to see how long they spend in each app. Under their name the page then shows the latest day their phone sent, like **Today: 2 h 14 min · updated 5m ago**, and below it their top three apps, each with its icon from their phone and its time. If their phone hasn't sent anything today yet, it says **Yesterday** instead.
 
-- Only the adults who look after them see it. Their Profile tells them it's shared, and only you (or another adult who looks after them) can turn it off.
+Tap **All apps and the last 7 days** to see more:
+
+- A bar for each of the last 7 days, and about how long a day they spent on average. A day with no bar is one their phone sent nothing for (it was off, or sharing wasn't on yet).
+- Every app they used on the chosen day, most used first. Today is chosen to start with; tap another day's bar to see that day.
+- **Show less** goes back to the top three.
+
+![Riley's app usage opened on People you look after: a bar for each of the last 7 days with the daily average, and every app used today with its icon and time](images/location-usage-week.png)
+
+In the app it works the same way:
+
+![The same in the Android app: Riley's last 7 days as bars, Sunday chosen, and every app used today](images/android-usage-week.png)
+
+**They see the same numbers.** Their Profile tells them their app usage is shared, says who can turn it off, and shows them their own last 7 days and every app, on the website and in the app.
+
+![The Your app usage is shared section on a teen's Profile: what's shared and why, and their own last 7 days with every app used today](images/profile-app-usage.png)
+
+![The same section in the Android app, on Riley's Profile, with the Allow usage access button above their week](images/android-profile-usage.png)
+
+- Only they and the adults who look after them see it. Only you (or another adult who looks after them) can turn it off.
+- Only the **20 most used apps** are kept for each day. When a day has that many, the list says so.
 - Their phone sends today and yesterday **every 15 minutes**. Opening the page also asks their phone for the latest numbers, which usually arrive within seconds (at most once every 2 minutes, and only with instant alerts).
 - An app's first letter shows until their phone has sent its icon.
 - Only the last **14 days** are kept. Unticking it deletes what was kept.
@@ -376,6 +416,17 @@ Tick **Share app usage** to see how long they spend in each app. Under their nam
 - Their phone needs the latest app and **Usage access**, a special Android permission. Their Profile in the app has an **Allow usage access** button that opens the right Android page. On Android 15, an app installed outside Google Play may first need **Settings → Apps → Our Home → ⋮ → Allow restricted settings**.
 - If Usage access is turned off on their phone while their usage is shared, you get an alert, like the ones above.
 - It stops by itself if nobody looks after them any more.
+
+#### New apps on their phone
+
+While their app usage is shared, you're also told when a new app turns up on their phone, like **Riley Morgan installed Maps**. Every adult who looks after them gets it, in the bell and on their phone. Tap it to open People you look after.
+
+![A notification for Alex: Riley Morgan installed a new app, on their phone, with a link to People you look after](images/location-new-app-alert.png)
+
+- Their phone looks every 15 minutes, so the alert can take that long. It doesn't need Usage access.
+- The first look after sharing is turned on only notes the apps already there, so you aren't told about all of them at once. Turning sharing off and on again starts afresh.
+- An app removed and later installed again counts as new again.
+- It covers apps that show on their home screen or app list. Their Profile tells them you're told.
 
 ---
 
@@ -395,7 +446,7 @@ Tick **Share app usage** to see how long they spend in each app. Under their nam
 ## Questions
 
 ### Why does it say I'm away when I'm home?
-Your phone reports arriving after about 2 minutes inside the circle. Check that **Profile → Location** in the app says **All set**, that location is on, and that the home place's circle covers your home (the Head of House can make it bigger in Settings).
+Your phone reports arriving after about 2 minutes inside the circle. Check that **Profile → Phone and sharing → Location** in the app says **All set**, that location is on, and that the home place's circle covers your home (the Head of House can make it bigger in Settings).
 
 ### My phone stopped reporting
 Android forgets the watched places when location is switched off, and the app picks them up again within an hour. Open the app to make it check straight away.

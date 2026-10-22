@@ -11,7 +11,9 @@ New to OurHome? This page walks you through your first few minutes: signing in, 
 
 1. Open the OurHome address you were given in your web browser. It works on phones, tablets and computers.
 2. Type your **username** and **temporary password**, then sign in.
-3. OurHome will ask you to **choose your own password** straight away: type the **Temporary password** once more, then your new one (at least 8 characters).
+3. OurHome will ask you to **choose your own password** straight away: type the **Temporary password** once more, then your new one (at least 8 characters), and tap **Set password & continue**. Nothing else opens until you have. The Android app asks the same way, right after you sign in.
+
+![Choose your password: the temporary password, a new password and the confirmation, then Set password & continue](images/getting-started-choose-password.png)
 
 > [!IMPORTANT]
 > **Use a new password that you don't use anywhere else.** OurHome runs on a computer looked after by someone in or near your household, not a big company. A unique password keeps your other accounts safe whatever happens. [Why?](FAQ#should-my-ourhome-password-be-the-same-as-my-other-passwords)

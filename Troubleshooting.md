@@ -107,7 +107,7 @@ The Settings page is only for the **Head of House** and **Managers**. Everyone e
 
 ### I'm not on the Map, or it says I'm away when I'm home
 
-- Sharing needs the **Android app**: open **⋮ → Profile → Location** in the app. It should say **All set**. If it asks for a step, follow it; location must be **Precise** and **Allow all the time**.
+- Sharing needs the **Android app**: open **⋮ → Profile → Phone and sharing → Location** in the app. It should say **All set**. If it asks for a step, follow it; location must be **Precise** and **Allow all the time**.
 - Arriving counts after about **2 minutes** inside the place's circle. If your home's circle is too small or in the wrong spot, the Head of House or a Manager can fix it in **Settings → Map places**.
 - If location was switched off on the phone, open the app once so it starts watching again.
 

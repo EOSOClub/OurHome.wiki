@@ -49,7 +49,9 @@ The app is designed for one-handed use:
 5. Open the **Our Home** app.
 6. Sign in with your **Username** and **Password**. If the app doesn't already know your server's address, a **Server** box appears: type your OurHome address (e.g. `https://home.example.com`). You can change it later from the sign-in screen.
 
-If you still have a temporary password, the app takes you to your Profile to choose your own first.
+If you still have a temporary password, the app asks you to choose your own straight after you sign in, before anything else opens. Type the temporary password once more, then your new one twice, and tap **Set password & continue**. On a child's or teen's phone that an adult looks after, **Set up this phone** opens next.
+
+![The app's Choose your password screen: Temporary password, New password and Confirm new password, then Set password & continue and Sign out](images/android-choose-password.png)
 
 A child or teen can skip steps 1 to 3: the Head of House's **Set up a child** shows a QR code that downloads the app without signing in, and opens it with their username filled in. See [The setup link](Members-and-Roles#the-setup-link).
 
@@ -76,7 +78,7 @@ For a complete step-by-step tutorial on buying, placing, and programming tags, s
 
 ## Location
 
-If you turn it on in **⋮ → Profile → Location**, your phone tells the household when you get to or leave home and the household's other saved places, reminds you about the shopping list when you walk into a store, and tells you how many of your chores are due when you get home. It needs **precise** location **all the time**; the Location card walks you through both permissions. Nothing is shared until you turn it on, and only your latest spot is kept.
+If you turn it on in **⋮ → Profile → Phone and sharing → Location**, your phone tells the household when you get to or leave home and the household's other saved places, reminds you about the shopping list when you walk into a store, and tells you how many of your chores are due when you get home. It needs **precise** location **all the time**; the Location section walks you through both permissions. Nothing is shared until you turn it on, and only your latest spot is kept.
 
 **⋮ → Map** shows the household's places and who is where. If you allow **live checks**, an adult can see where you are for a few minutes; your phone shows a notification the whole time.
 
@@ -88,7 +90,7 @@ Everything about it, including the permission steps: [Location & Map](Location-a
 
 Your phone tells you about the things that need you:
 - **What you're told about**: requests waiting for you, tasks that become yours or go overdue, stock running low, bills coming due, bug reports (Head of House), new app versions, and, if you share your location, store reminders, chores due when you get home, and live checks on you.
-- **How fast**: the app checks about **once an hour** in the background. With instant alerts it alerts you **straight away** instead: either whoever runs your server has set up Firebase, or you turn on **Stay connected** in **⋮ → Profile → Instant alerts**.
+- **How fast**: the app checks about **once an hour** in the background. With instant alerts it alerts you **straight away** instead: either whoever runs your server has set up Firebase, or you turn on **Stay connected** in **⋮ → Profile → Phone and sharing → Instant alerts**.
 - **Privacy first**: even with Firebase, Google only passes on a "something changed" signal. Your phone then fetches the details from your own server. Stay connected doesn't involve Google at all.
 - **Lock-screen safety**: notification details can be hidden while your phone is locked (turn off Android's **Show sensitive content**, see [Your lock screen](Phone-Notifications#your-lock-screen)), and anything that changes data needs the phone unlocked.
 

@@ -89,9 +89,12 @@ A **recurring** task comes back on a schedule: daily, weekly, monthly or every f
 When you complete it:
 
 1. It's recorded in the history and you get your points.
-2. The next due date is set: the next time on the schedule that's still ahead (or the one after the old due date, if you finished early). For example, a daily chore that was due yesterday and done this morning is due again later today. If the task has reached its **Ends on** date, it's finished for good instead.
-3. Any checklist steps are cleared, ready for next time.
-4. If people **take turns**, it passes to the next person (for chores that [run in cycles](#runs-in-cycles), that happens when the cycle ends instead).
+2. The next due date is set: the next time on the schedule after today (or after the old due date, if you finished early). For example, a daily chore that was due yesterday and done this morning counts for today too, so it's next due tomorrow. If the task has reached its **Ends on** date, it's finished for good instead.
+3. It shows **Done · next opens** and a date, and its round button is greyed out until then. The next one opens at midnight after the day it was due (or after today, if you were late), so one completion counts once: you can't tick it off again straight away to get ahead or earn its points twice.
+4. Any checklist steps are cleared, ready for next time.
+5. If people **take turns**, it passes to the next person (for chores that [run in cycles](#runs-in-cycles), that happens when the cycle ends instead).
+
+![A daily chore just done: Done · next opens tomorrow, with its round button greyed out](images/task-done-next-opens.png)
 
 ### Taking turns
 
@@ -163,7 +166,7 @@ To change a task, tap the **pencil**. To delete it, tap the **bin**. Deleting al
 Not needed right now, but don't want to lose it? For example, *Clean the pool* over winter. Tap the **archive box** on the task instead of deleting it.
 
 - An archived task disappears from the list and stops repeating. Its checklist and history are kept.
-- To find it again, set **Status** to **Archived**. Then tap the **restore** button on the task to bring it back.
+- To find it again, set **Status** to **Archived**. Then tap the **restore** button on the task to bring it back. A task that was already done comes back done (its points were paid); use **Undo** if it needs doing again.
 
 ---
 

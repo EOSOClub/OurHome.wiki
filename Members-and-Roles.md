@@ -19,7 +19,7 @@ The **Household members** page is the control room for your household. The Head 
 
 ## The Members screen
 
-![The Members page: the household name, the Add a member card with its Set up a child link, and everyone's role, with who supervises each child and teen](images/members-overview.png)
+![The Members page: the household name, the Add a member card with its Set up a child and New member buttons, and everyone's role, with who supervises each child and teen](images/members-overview.png)
 
 Open your account menu (your emoji or initials, top right) and choose **Household members**.
 
@@ -28,7 +28,7 @@ Open your account menu (your emoji or initials, top right) and choose **Househol
 
 The page title is your household's name. The Head of House can tap the **pencil** next to it to rename the household (1 to 80 characters).
 
-Below that is the **Add a member** card (with a link to [Set up a child](#setting-up-a-childs-or-teens-phone) for the Head of House), then everyone in the household. Each person shows their username, a role badge, a crown if they're the Head of House, and a **Temp password** badge if they still need to choose their own password. The Head of House also sees who supervises each child and teen, like **Supervised by Alex Morgan, Sam Morgan** (see [Supervision](#supervision)), and the [Permissions](#granular-permissions-grid) card below the list.
+Below that is the **Add a member** card, with its **New member** button and, for the Head of House, a [Set up a child](#setting-up-a-childs-or-teens-phone) button next to it. Then comes everyone in the household. Each person shows their username, a role badge, a crown if they're the Head of House, and a **Temp password** badge if they still need to choose their own password. The Head of House also sees who supervises each child and teen, like **Supervised by Alex Morgan, Sam Morgan** (see [Supervision](#supervision)), and the [Permissions](#granular-permissions-grid) card below the list.
 
 ---
 
@@ -94,7 +94,7 @@ If something you typed isn't allowed, that field turns red and the reason shows 
 
 ### Setting up a child's or teen's phone
 
-The easiest way is **Set up a child**. On the **Add a member** card, tap **Set up a child** (only the Head of House sees it, because only the Head of House chooses who supervises a child). It's in the Android app too, under **Add a member** on the **Household** screen (see [Set up a child in the app](#set-up-a-child-in-the-app)). It takes you through five steps, and nothing is added until the end of step 3, so you can go **Back** and change anything before then.
+The easiest way is **Set up a child**. On the **Add a member** card, tap the **Set up a child** button next to **New member** (only the Head of House sees it, because only the Head of House chooses who supervises a child). It's in the Android app too, under **Add a member** on the **Household** screen (see [Set up a child in the app](#set-up-a-child-in-the-app)). It takes you through five steps, and nothing is added until the end of step 3, so you can go **Back** and change anything before then.
 
 1. **Account**: their **Name**, **Username**, optional **Email**, **Child** or **Teen**, and a **Temporary password** (tap **Generate** for one). Fields turn red with the reason if something isn't allowed, as in Add a member.
 2. **Supervisors**: tick the adults who look after them. You're ticked to start with. At least one is needed: their phone only gets set up for the adults who look after them.
@@ -221,7 +221,7 @@ Adults, Managers and the Head of House can be ticked; a child can have several. 
 
 **Why it's a list and not a role:** being an Adult or a Manager doesn't make someone a parent. A roommate or a grandparent may be an Adult in your household without looking after the children. Only the Head of House can change the list, so nobody can add themselves.
 
-**What it's for:** the adults ticked here can [ring that child's phone](Location-and-Map#ringing-their-phone), loudly, even on silent, and [make their location sharing required](Location-and-Map#requiring-their-location). They're also the ones [told if that child's phone goes quiet, and why](Location-and-Map#when-their-phone-goes-quiet), and the only ones who can [see their app usage](Location-and-Map#their-app-usage). They choose [which protections the child's phone needs](Location-and-Map#choosing-their-phone-protections), which become the steps of [Set up this phone](Location-and-Map#set-up-this-phone) in the app on that phone. While anyone looks after a child, that child's phone [stays connected](Location-and-Map#keeping-ourhome-running-on-their-phone) so these adults can always reach it.
+**What it's for:** the adults ticked here can [ring that child's phone](Location-and-Map#ringing-their-phone), loudly, even on silent, and see whether it rang, and [make their location sharing required](Location-and-Map#requiring-their-location). They're also the ones [told if that child's phone goes quiet, and why](Location-and-Map#when-their-phone-goes-quiet), and the only adults who can [see their app usage](Location-and-Map#their-app-usage) (the child sees their own on their Profile). They choose [which protections the child's phone needs](Location-and-Map#choosing-their-phone-protections), which become the steps of [Set up this phone](Location-and-Map#set-up-this-phone) in the app on that phone. While anyone looks after a child, that child's phone [stays connected](Location-and-Map#keeping-ourhome-running-on-their-phone) so these adults can always reach it.
 
 **When roles change:** if a child or teen becomes an Adult, or an adult becomes a Teen, Child or Guest, they leave the list. Changing the role back doesn't put them back; tick them again.
 

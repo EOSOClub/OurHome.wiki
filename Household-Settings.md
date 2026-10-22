@@ -1,6 +1,6 @@
 # ⚙️ Household Settings
 
-The **Settings** page is where the Head of House and Managers set up the household: the time zone and points rate, rooms and floors, map places and live location checks, categories, the Paperless bill import, Home Assistant, NFC tags, and downloading a copy of everything.
+The **Settings** page is where the Head of House and Managers set up the household: the time zone and points rate, rooms and floors, map places and live location checks, categories, request types, the Paperless bill import, Home Assistant, NFC tags, and downloading a copy of everything.
 
 Turning whole features on or off (Bills, Requests and so on) isn't done here: that's up to whoever runs the server, on the **Server** page (see [below](#the-server-page-server-admin-only)). Renaming the household and setting permissions are on [Household members](Members-and-Roles).
 
@@ -16,6 +16,7 @@ Turning whole features on or off (Bills, Requests and so on) isn't done here: th
 | **Map places** | Home, stores and other spots, for who's where and store reminders. | Head & Managers |
 | **Live location checks** | How long a check may run and how often it may update. | Head of House |
 | **Categories** | Create and colour-code categories for tasks, shopping and inventory. | Head & Managers |
+| **Request types** | Which kinds of request the household can make, and how each one works. | Head of House |
 | **Paperless bill import** | Connect your document archive so bills import themselves. | Head connects; Managers can check status |
 | **Home Assistant connection** | Create tokens so Home Assistant can read stock or send scans. | Head & Managers |
 | **NFC tags** | Link NFC tags to inventory items or rooms. | Head & Managers |
@@ -25,22 +26,26 @@ Turning whole features on or off (Bills, Requests and so on) isn't done here: th
 
 ## The Settings screen
 
-![The top of the Settings page, with the Time zone and week and Task points cards](images/settings-overview.png)
+![The top of the Settings page on a computer: the Time zone and week and Task points cards, then two columns of closed cards, Rooms & floors (with its Floor and Room buttons) and Map places on the left, Paperless bill import, Home Assistant connection and NFC tags on the right](images/settings-overview.png)
+
+On a computer the cards sit in two columns, so the page needs less scrolling; on a phone they're one list.
 
 Open your account menu (your emoji or initials, top right) and choose **Settings**.
 
 > [!NOTE]
 > Only the **Head of House** and **Managers** can use Settings. This comes with the role and can't be changed in the permissions grid. Everyone else sees a short note saying so.
 
-Some cards only appear when they're useful: **Rooms & floors** while your household uses Tasks or Inventory, **Map places** and **Live location checks** while it uses Location, **Paperless bill import** while it uses Bills, and **NFC tags** while it uses Inventory.
+Some cards only appear when they're useful: **Rooms & floors** while your household uses Tasks or Inventory, **Map places** and **Live location checks** while it uses Location, **Request types** while it uses Requests, **Paperless bill import** while it uses Bills, and **NFC tags** while it uses Inventory.
+
+The longer cards (**Rooms & floors**, **Map places**, **Categories**, **Request types**, **Paperless bill import**, **Home Assistant connection** and **NFC tags**) start closed, so the page stays short. Tap a card's title to open or close it. Their add buttons (**Room**, **Place**, **New**) work while closed and open the card. **Map places** opens by itself when you arrive from the Map page's **Edit**, and **Paperless bill import** opens by itself when its last check failed. The Android app's Settings folds the same cards.
 
 ---
 
 ## Time zone, week start and points
 
-Two cards at the top of Settings, both for the Head of House only, set the rhythm of your household. Change the values and tap **Save** on that card.
+Two cards at the top of Settings, both for the Head of House only, set the rhythm of your household. On a wide screen they sit side by side. Change the values and tap **Save** on that card.
 
-![The Time zone and week card (time zone and the day weeks start on), and the Task points card (minutes per point)](images/settings-points-timezone.png)
+![Side by side: the Time zone and week card (time zone and the day weeks start on), and the Task points card (minutes per point, with "45 min of work = 9 pts" as the example)](images/settings-points-timezone.png)
 
 ### Time zone and week
 
@@ -53,7 +58,7 @@ Two cards at the top of Settings, both for the Head of House only, set the rhyth
 ### Task points
 
 **Minutes per point:** how many minutes of work earn one point.
-- Default: **10** (so a 45-minute task is worth 4.5 points; the card shows this example as you type).
+- Default: **10** (so a 45-minute task is worth 4.5 points; the card's **For example** box works this out as you type).
 - New tasks work out their points from their time to complete. People can still type their own points on a task.
 - Changing it only affects points worked out from now on. Existing tasks keep their points.
 
@@ -112,6 +117,34 @@ Inventory categories can also be added from the Inventory page itself (**Manage 
 
 ---
 
+## Request types
+
+![The Request types card: Media and Maintenance, each with an On switch, a name, a note, who can ask and how it's handled](images/settings-request-types.png)
+
+The **Request types** card (Head of House only) decides what people can ask for on the [Requests](Requests) page. There are two types, **Media** and **Maintenance**. Out of the box both are on and work as described on the Requests page; nothing changes until you change something here.
+
+For each type you can set:
+- **On**: untick it and the type disappears from the Requests page, the Home screen and the app. Its requests aren't deleted: tick it again and they come back as they were.
+- **Name**: what the Requests page calls it, for example *Movies & TV* instead of *Media*. Leave it empty for the usual name.
+- **Note on the form**: a line people see when they pick this type, for example *We add new movies on weekends*.
+- **Who can ask**: tick the roles that may ask for this type. They also need the Requests **Add** switch in [Household members → Permissions](Members-and-Roles).
+
+**Media** also has:
+- **What can be asked for**: **Movies**, **TV shows**, or both.
+- **Who marks them added**: everyone with the Requests **Approve** switch (you and Managers, out of the box), or **Only the people I pick**. If everyone you picked later leaves the household, it goes back to the Approve switch, so requests never sit with nobody.
+- **They can decline a request, with a reason**: adds a **Decline** button next to **Mark as added**.
+
+**Maintenance** also has:
+- **Who can be asked**: anyone in the household, or **Only the people I pick**.
+- **Picked to start with**: someone already chosen on the form when a person picks Maintenance. They can still change it.
+- **Accepting needs a done-by date**: on by default. Untick it and people can accept a job without a date (then it has no deadline).
+
+Tap **Save** at the bottom of the card to keep your changes. A request someone already made keeps its type of media and its person, even if you stop offering them later.
+
+This card is only on the website. The Android app follows what you set here.
+
+---
+
 ## Integrations
 
 Connect OurHome to your existing home automation and self-hosted tools.
@@ -145,7 +178,7 @@ The Head of House can download a copy of everything the household has stored, at
 
 - Scroll to the **Export household data** card.
 - Click **Download export**.
-- You get one file (JSON, a plain-text data format) with your members, tasks and points, bills, shopping, stock, requests, calendar and activity. **Passwords and connection tokens are never included.** Neither is anyone's location or location sharing choice: after a restore, everyone turns sharing back on themselves.
+- You get one file (JSON, a plain-text data format) with your members, tasks and points, bills, shopping, stock, requests, calendar and activity, plus household settings such as the time zone, live location check limits and request types. **Passwords and connection tokens are never included.** Neither is anyone's location or location sharing choice: after a restore, everyone turns sharing back on themselves.
 
 The person who runs the server can load this file back in as a household (**Restore from export** on the Server page). For full server backups, see [MongoDB backups](MongoDB#backups--restoration).
 
@@ -161,6 +194,7 @@ The person who runs the server can load this file back in as a household (**Rest
 | **Map places** | ✅ | ✅ | ❌ |
 | **Live location checks** | ✅ | ❌ | ❌ |
 | **Categories** | ✅ | ✅ | ❌ |
+| **Request types** | ✅ | ❌ | ❌ |
 | **Paperless bill import** | ✅ | Status & Check now only | ❌ |
 | **Home Assistant connection** | ✅ | ✅ | ❌ |
 | **NFC tags** | ✅ | ✅ | ❌ |

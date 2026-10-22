@@ -106,7 +106,7 @@ In your copy of the `OurHomeApp` code:
 
 ## Stay connected (no Firebase needed)
 
-Each phone can turn on **Stay connected** in the app (**⋮ → Profile → Instant alerts**). The phone then keeps one connection open to your server, and every alert the server would send through Firebase also goes down that connection, the moment it happens. A phone that gets an alert both ways acts on it once. Phones of children and teens that an adult looks after have it on all the time (see [Keeping OurHome running on their phone](Location-and-Map#keeping-ourhome-running-on-their-phone)).
+Each phone can turn on **Stay connected** in the app (**⋮ → Profile → Phone and sharing → Instant alerts**). The phone then keeps one connection open to your server, and every alert the server would send through Firebase also goes down that connection, the moment it happens. A phone that gets an alert both ways acts on it once. Phones of children and teens that an adult looks after have it on all the time (see [Keeping OurHome running on their phone](Location-and-Map#keeping-ourhome-running-on-their-phone)).
 
 There's nothing to set up on the server, except that the connection has to pass through your **reverse proxy or tunnel** unharmed:
 
@@ -125,7 +125,7 @@ Without Firebase, the website and the app say ringing and live checks need "Fire
 
 1. Sign in to the Android app on a phone. The phone registers itself with your server.
 2. On the website, check that person's **Profile** page: the **Android app** card should say *Built for this server, with instant alerts.*
-3. In the app, open **⋮ → Profile → Instant alerts** and tap **Send me a test notification**. *Instant alerts work* should appear within a few seconds, saying whether it came through Firebase or Stay connected.
+3. In the app, open **⋮ → Profile → Phone and sharing → Instant alerts** and tap **Send me a test notification**. *Instant alerts work* should appear within a few seconds, saying whether it came through Firebase or Stay connected.
 4. To check real alerts: from **another account**, assign them a task or send them a maintenance request. (Nobody is alerted about their own changes.) Their phone should alert within a few seconds.
 5. Look at the server's log for lines starting `[push]` or `[stream]`:
    ```bash
@@ -172,6 +172,7 @@ Waking a phone doesn't always mean an alert: the phone checks for itself, and on
 | A live location check starts, or the person checking stops it | Only the phone of the person being checked. |
 | An adult rings a child's phone | Only that child's phones. |
 | An adult opens People you look after, or changes app usage sharing or location required | The phones of the children concerned, to send their usage or pick up the change. |
+| A child's phone finds a new app, while their app usage is shared | The phones of the adults who look after them. |
 | The Head of House changes who supervises whom | Those children's phones, so they know whether to stay connected. |
 | Someone taps **Send me a test notification** | Only their own phones. |
 | A supervised child's phone drops its Stay connected connection and doesn't come back within about 8 minutes | Only that phone (a silent ping). |

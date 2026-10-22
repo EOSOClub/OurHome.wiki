@@ -42,7 +42,17 @@ Tap **More options** to add extra details (**Hide options** folds them away agai
 | **Link** | A web address for the exact product |
 
 > [!TIP]
-> **Paste a product link and tap Fetch details.** OurHome visits the page and tries to find the name, price and a picture. It only fills in the name and price if you've left them empty, but a picture it finds replaces any picture already there. Many shop sites work, but some, **Amazon in particular**, often block it. If nothing comes back, you'll see *Couldn't read that link - fill the details in manually.* The link is still saved. If you save an item with a link but no picture, OurHome tries once more to find a picture for it.
+> **Paste a product link and tap Fetch details.** OurHome visits the page and tries to find the name, price and a picture. It only fills in the name and price if you've left them empty, but a picture it finds replaces any picture already there. Most shop sites work, Amazon and grocery stores included. A few block it, or only show the price inside a web browser, so the price or picture can be missing and you fill it in yourself. If nothing comes back, you'll see *Couldn't read that link - fill the details in manually.* The link is still saved. If you save an item with a link but no picture, OurHome tries once more to find a picture for it.
+
+### In the Android app
+
+The [Android app](Android-App)'s **Shop** tab has the same add box. Type a name and tap **+** to add it straight away, or tap **More options** under the box to open **New item** with every field above: quantity, priority, category, est. price, link (with **Fetch details** and the picture it finds), notes and **Recurring**. Whatever you typed in the box is already filled in as the name. Tap **Add** at the top to put it on the open list.
+
+![The app's New item form: name, quantity, priority, category, est. price, link with Fetch details, notes and Recurring](images/android-shopping-new-item.png)
+
+The app's list shows the same details as the website. Under each name, one line holds the price of **one**, *Recurring* and *High priority* if they apply, and then the notes. Notes too long for the line end in *...*: tap the line to read the rest. Tapping anywhere else on the item still ticks it off. Below that come the picture the link had and the link itself (*View on Amazon* and the product number, or the shop's address). Tap the link to open the product page in your browser.
+
+![The Hardware store list in the app: each item with its price and notes on one line under the name, like "$7.48 · For Riley's new shelves", and Shelf brackets with a View on Amazon link](images/android-shopping-rows.png)
 
 ---
 
@@ -50,7 +60,7 @@ Tap **More options** to add extra details (**Hide options** folds them away agai
 
 Items still to buy are grouped by **category** (in A to Z order, with **Uncategorized** last), so things that go together are listed together. If nothing on the list has a category, there are no headings. Within a group, items are in the order they were added; priority doesn't change the order.
 
-Each item shows its notes, the price of **one**, and a picture if the link had one. It also shows its quantity if it's more than one (for example *×2*), and its priority while it's still to buy.
+Each item shows its notes, the price of **one**, and a picture if the link had one. It also shows its quantity if it's more than one (for example *×2*), and its priority while it's still to buy. On a phone, the price and the notes share one line under the item's name, so long names have room. Notes too long for one line end in *...*: tap them to read the rest, and tap again to fold them away.
 
 - **Tap the round button** next to an item when it's in your basket. It moves down to **In cart**.
 - Tapped the wrong one? Tap it again to put it back.
@@ -75,7 +85,7 @@ Items marked **Recurring** (shown with a repeat icon, two arrows in a loop) neve
 
 ## Changing or removing an item
 
-- Tap the **pencil** to change an item's name, quantity, price, notes, link, category (or **None**) and whether it's **Recurring**, then tap **Save**.
+- Tap the **pencil** to change an item's name, quantity, price, notes, link, category (or **None**) and whether it's **Recurring**, then tap **Save**. In the app, the pencil opens **Edit item** with the same fields, plus **Delete item**.
 - Tap the **bin** to remove it. It disappears straight away, but an **Undo** button pops up for about 5 seconds in case you didn't mean it.
 
 ---

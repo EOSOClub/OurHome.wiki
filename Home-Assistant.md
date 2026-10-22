@@ -70,7 +70,7 @@ flowchart TD
 Before configuring Home Assistant, generate a dedicated API bearer token in OurHome:
 
 1. Sign in to OurHome as the Head of House or a Manager.
-2. Go to **Settings → Home Assistant connection**.
+2. Go to **Settings** and tap **Home Assistant connection** to open it. The address to send scans to is at the top, with **Copy**.
 3. Type a **Connection name** (e.g. *Home Assistant (LAN)*) and click **Create token**.
 4. Copy the token straight away with **Copy token**, then click **Done**.
 
