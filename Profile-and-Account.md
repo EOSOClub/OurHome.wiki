@@ -23,7 +23,9 @@ The **Profile** page is where you manage how you appear in OurHome. Pick your av
 
 Open your profile by tapping your emoji or initials in the top-right corner and choosing the first item (your name, with *Profile* under it).
 
-The longer cards (**About me**, **Household**, **Phone and sharing**, **Edit profile** and **Change password**) start closed, so the page fits on one screen. On a computer the cards sit in two columns; on a phone they're one list. Tap a card's title to open it, and again to close it. **Phone and sharing** opens by itself while an adult is checking where you are.
+The longer cards (**About me**, **Household**, **Phone and sharing**, **Edit profile** and **Change password**) start closed, so the page fits on one screen. On a computer, or a phone or tablet turned sideways, the cards sit in two columns; on a phone held upright they're one list. In the Android app turned sideways, the cards go in pairs (**About me** beside **Edit profile**, **Household** beside **Change password**, then **Android app**), with **Phone and sharing** across the whole width underneath, its parts side by side.
+
+![The app's Profile turned sideways: About me beside Edit profile, Household beside Change password, and Phone and sharing across the width below](images/android-profile-sideways.png) Tap a card's title to open it, and again to close it. **Phone and sharing** opens by itself while an adult is checking where you are.
 
 ### Your numbers
 Three cards at the top show your own activity. Tap one to go to that page.

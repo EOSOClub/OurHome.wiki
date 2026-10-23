@@ -28,7 +28,7 @@ Turning whole features on or off (Bills, Requests and so on) isn't done here: th
 
 ![The top of the Settings page on a computer: the Time zone and week and Task points cards, then two columns of closed cards, Rooms & floors (with its Floor and Room buttons) and Map places on the left, Paperless bill import, Home Assistant connection and NFC tags on the right](images/settings-overview.png)
 
-On a computer the cards sit in two columns, so the page needs less scrolling; on a phone they're one list.
+On a computer, or a phone or tablet turned sideways, the cards sit in two columns, so the page needs less scrolling; on a phone held upright they're one list. The Android app does the same.
 
 Open your account menu (your emoji or initials, top right) and choose **Settings**.
 
@@ -43,7 +43,7 @@ The longer cards (**Rooms & floors**, **Map places**, **Categories**, **Request 
 
 ## Time zone, week start and points
 
-Two cards at the top of Settings, both for the Head of House only, set the rhythm of your household. On a wide screen they sit side by side. Change the values and tap **Save** on that card.
+Two cards at the top of Settings, both for the Head of House only, set the rhythm of your household. On a wide screen, or a phone turned sideways, they sit side by side. Change the values and tap **Save** on that card.
 
 ![Side by side: the Time zone and week card (time zone and the day weeks start on), and the Task points card (minutes per point, with "45 min of work = 9 pts" as the example)](images/settings-points-timezone.png)
 
@@ -138,10 +138,13 @@ For each type you can set:
 - **Who can be asked**: anyone in the household, or **Only the people I pick**.
 - **Picked to start with**: someone already chosen on the form when a person picks Maintenance. They can still change it.
 - **Accepting needs a done-by date**: on by default. Untick it and people can accept a job without a date (then it has no deadline).
+- **The person asked can decline, with a reason**: off by default. Tick it and the person asked gets a **Decline** button, before or after accepting.
 
 Tap **Save** at the bottom of the card to keep your changes. A request someone already made keeps its type of media and its person, even if you stop offering them later.
 
-This card is only on the website. The Android app follows what you set here.
+The Android app's Settings has the same card, with the same choices; a change made in either shows in both.
+
+![The Request types card in the Android app's Settings: Media with its On box, name, note and who can ask](images/android-settings-request-types.png)
 
 ---
 

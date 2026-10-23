@@ -60,7 +60,9 @@ The app's list shows the same details as the website. Under each name, one line 
 
 Items still to buy are grouped by **category** (in A to Z order, with **Uncategorized** last), so things that go together are listed together. If nothing on the list has a category, there are no headings. Within a group, items are in the order they were added; priority doesn't change the order.
 
-Each item shows its notes, the price of **one**, and a picture if the link had one. It also shows its quantity if it's more than one (for example *×2*), and its priority while it's still to buy. On a phone, the price and the notes share one line under the item's name, so long names have room. Notes too long for one line end in *...*: tap them to read the rest, and tap again to fold them away.
+Each item shows its notes, the price of **one**, and a picture if the link had one. It also shows its quantity if it's more than one (for example *×2*), and its priority while it's still to buy. On a phone, the item's name gets the whole width of the row, so a long name from **Fetch details** shows as much as fits. The link goes under it, and the price, the notes, the priority and the buttons share the bottom line. Notes too long for that line end in *...*: tap them to read the rest, and tap again to fold them away.
+
+![Shopping rows on a phone: a long item name across the whole row with ×20 beside it, the link under it, and the price, priority and buttons on the bottom line](images/shopping-phone-rows.png)
 
 - **Tap the round button** next to an item when it's in your basket. It moves down to **In cart**.
 - Tapped the wrong one? Tap it again to put it back.

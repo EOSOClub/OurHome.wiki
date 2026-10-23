@@ -188,17 +188,23 @@ If their phone can't be reached at all, you're told straight away and nothing st
 
 ## People you look after
 
-Who looks after which child or teen is the Head of House's choice, on the Members page (see [Supervision](Members-and-Roles#supervision)). If you look after anyone, you get a **People you look after** page with each of them, their phone's status, a **Ring** button, the **Location required** and **Share app usage** switches, their [phone protections](#choosing-their-phone-protections), and how far [Set up this phone](#how-far-their-phone-setup-got) has got. The page updates itself about once a minute. On the website it's in your account menu (tap your picture) and, on a phone, under **More**. In the app, it's in the **⋮** menu at the top. It only shows up for people who look after someone, and children can't use it on anyone.
+Who looks after which child or teen is the Head of House's choice, on the Members page (see [Supervision](Members-and-Roles#supervision)). If you look after anyone, you get a **People you look after** page. On the website it's in your account menu (tap your picture) and, on a phone, under **More**. In the app, it's in the **⋮** menu at the top. It only shows up for people who look after someone, and children can't use it on anyone. The page updates itself about once a minute.
 
-![The People you look after page: each child with their phone's status, a Ring button, the Location required and Share app usage switches, the three Require switches for their phone's protections, and how far Set up this phone has got](images/location-look-after.png)
+It opens on a card for each person, with a quick summary: whether their phone has checked in (in red, with a red edge on the card, when something is wrong with it), their location sharing, today's time in apps, how far [Set up this phone](#how-far-their-phone-setup-got) has got, and your last ring. Each card has its own **Ring** button, so ringing a lost phone is one tap.
 
-The app's page has the same switches, and the same line about their phone's setup:
+![The People you look after page: a card each for Riley and Mia, with their phone, location, time in apps, setup and last ring, and a Ring button on each](images/location-look-after.png)
 
-![People you look after in the Android app: Riley with app usage shared, their top three apps and All apps and the last 7 days, all three protections required and "Set up this phone: all 5 done", and Mia below](images/android-look-after.png)
+Tap a card to open that person's page. It has everything: their phone's status, **Ring**, the **Location required** and **Share app usage** switches, their app usage, their [phone protections](#choosing-their-phone-protections), and the steps of Set up this phone. **People you look after** at the top (or your browser's or phone's Back) returns to the cards. A phone alert about someone opens their page straight away.
+
+![Riley's page: their phone's status and last ring next to Ring, the Location required and Share app usage switches, today's top apps, the three Require switches and Set up this phone: all 5 done](images/location-look-after-person.png)
+
+The app works the same way, with the same cards and the same page for each person:
+
+![People you look after in the Android app: a card each for Riley and Mia with the same summary lines and a Ring button](images/android-look-after.png)
 
 ### Ringing their phone
 
-Can't get through to them? Tap **Ring** next to their name to make their phone ring loudly for up to **30 seconds**, even when it's on silent.
+Can't get through to them? Tap **Ring** on their card, or on their page, to make their phone ring loudly for up to **30 seconds**, even when it's on silent.
 
 Their phone plays its alarm sound at full volume and vibrates, even on silent, until they tap **Stop** on the notification or 30 seconds pass. **Stop** works straight from the lock screen. Once their phone is unlocked, the notification says who rang. Afterwards the phone's alarm volume goes back to what it was.
 
@@ -211,7 +217,7 @@ Their phone plays its alarm sound at full volume and vibrates, even on silent, u
 
 #### Did it ring?
 
-Their phone tells the server when it starts ringing and how it stopped. A line under their name shows you how it went, and the page checks every few seconds until the ring is over:
+Their phone tells the server when it starts ringing and how it stopped. A line on their card and on their page shows you how it went, and the page checks every few seconds until the ring is over:
 
 | What you see | What it means |
 | --- | --- |
@@ -224,11 +230,11 @@ Their phone tells the server when it starts ringing and how it stopped. A line u
 
 Only the adult who rang sees this line, for 10 minutes after the ring. If the server restarts in that time, the line goes away; the ring still shows in Activity.
 
-![Riley's row on People you look after after Alex rang their phone: You rang 3m ago: Stop was tapped on their phone after 15 seconds, next to the Ring button](images/location-ring-stopped.png)
+![The top of Riley's page after Alex rang their phone: You rang 1m ago: Stop was tapped on their phone after 15 seconds, next to the Ring button](images/location-ring-stopped.png)
 
 The app shows the same line:
 
-![Riley's row in the Android app's People you look after: You rang 3m ago: Stop was tapped on their phone after 15 seconds, next to Ring](images/android-ring-stopped.png)
+![The top of Riley's page in the Android app: You rang just now: Stop was tapped on their phone after 15 seconds, next to Ring](images/android-ring-stopped.png)
 
 ### Requiring their location
 
@@ -271,7 +277,8 @@ When a child or teen signs in to the [Android app](Android-App) on their phone, 
 | **Prevent uninstall** | **Require Prevent uninstall** is on | A parent does this one: tap **Set parent PIN**, choose the PIN and the forgot-PIN timer, then **Activate Device admin** (see [Preventing uninstall](#preventing-uninstall-on-their-phone)). |
 | **Keep Our Home running** | **Require Keep Our Home running** is on | Always last, because once it's on, App info, Device admin and Accessibility can't be opened on that phone. Tap **Open Accessibility**, open **Keep Our Home running** (it may be under **Downloaded apps** or **Installed apps**) and turn it on. |
 
-- If Android says a setting is **restricted** (OurHome isn't from the Play Store), the step says what to do: tap **OK**, open **App info**, tap **⋮** at the top and choose **Allow restricted settings**, then try again.
+- If Android says a setting is **restricted** (OurHome isn't from the Play Store), the step says what to do. The order matters, because Android only shows the **⋮** menu after it has said no once: first try to turn the setting on and tap **OK** on Android's message, then open **App info**, tap **⋮** at the top and choose **Allow restricted settings**, then go back and turn it on.
+- Android's settings pages open on their own, outside OurHome. When you're done there, tap OurHome's icon (or use the back button) to come back to the step.
 - When every step is done, tap **Done**. Otherwise **Finish later** (or the back arrow) closes it. It opens by itself again each time the app starts while a step is still to do, and it's always in the **⋮** menu as **Set up this phone**.
 - A new child or teen with a temporary password chooses their own password first, on the screen that opens right after they sign in; the checklist opens straight after.
 - When you change their protections on People you look after, the checklist changes too.
@@ -323,7 +330,7 @@ You're also alerted while their phone is still checking in, if:
 
 You're always told at each step if a child starts the [emergency unlock](#preventing-uninstall-on-their-phone), whatever the protections say. Turning a protection off on People you look after also clears its alert.
 
-Only the adults who look after them get these alerts. Tapping one opens People you look after. Each one goes away by itself once the problem is fixed, and the page shows the problem in red until then.
+Only the adults who look after them get these alerts. Tapping one opens their page on People you look after. Each one goes away by itself once the problem is fixed, and the page shows the problem in red until then.
 
 #### What their phone sends
 
@@ -344,7 +351,7 @@ So that you can always reach their phone, OurHome keeps it connected while an ad
 
 1. Open OurHome, then **⋮ → Profile**, open **Phone and sharing**, and find **Keep Our Home running** under **Instant alerts**.
 2. Tap **Accessibility**, open **Keep Our Home running**, and turn it on. Android asks you to confirm. The page then closes by itself: that's Keep Our Home running at work.
-3. If the switch is greyed out, Android calls it a restricted setting (OurHome isn't from the Play Store). Tap **App info** in the card, then **⋮ → Allow restricted settings**, and go back to step 2.
+3. If the switch is greyed out, Android calls it a restricted setting (OurHome isn't from the Play Store). Tap the greyed-out switch first and tap **OK** on Android's message: Android only adds the **⋮** menu to App info after that. Then go back to OurHome, tap **App info** in the card, then **⋮ → Allow restricted settings**, and go back to step 2.
 
 Once it's on, the card says so, and OurHome's App info can't be opened on that phone. To change OurHome's permissions there later, untick the adults under **Who supervises them** on the Members page first, or turn Keep Our Home running off.
 
@@ -395,7 +402,7 @@ Tap **All apps and the last 7 days** to see more:
 - Every app they used on the chosen day, most used first. Today is chosen to start with; tap another day's bar to see that day.
 - **Show less** goes back to the top three.
 
-![Riley's app usage opened on People you look after: a bar for each of the last 7 days with the daily average, and every app used today with its icon and time](images/location-usage-week.png)
+![Riley's app usage opened on their page in People you look after: a bar for each of the last 7 days with the daily average, and every app used today with its icon and time](images/location-usage-week.png)
 
 In the app it works the same way:
 
@@ -413,13 +420,13 @@ In the app it works the same way:
 - An app's first letter shows until their phone has sent its icon.
 - Only the last **14 days** are kept. Unticking it deletes what was kept.
 - Nothing is blocked or limited. It only shows the time.
-- Their phone needs the latest app and **Usage access**, a special Android permission. Their Profile in the app has an **Allow usage access** button that opens the right Android page. On Android 15, an app installed outside Google Play may first need **Settings → Apps → Our Home → ⋮ → Allow restricted settings**.
+- Their phone needs the latest app and **Usage access**, a special Android permission. Their Profile in the app has an **Allow usage access** button that opens the right Android page. On Android 15, an app installed outside Google Play may be refused at first: try to turn it on, tap **OK** on Android's message, then **Settings → Apps → Our Home → ⋮ → Allow restricted settings** (the **⋮** menu only shows up after that first refusal), and turn it on again.
 - If Usage access is turned off on their phone while their usage is shared, you get an alert, like the ones above.
 - It stops by itself if nobody looks after them any more.
 
 #### New apps on their phone
 
-While their app usage is shared, you're also told when a new app turns up on their phone, like **Riley Morgan installed Maps**. Every adult who looks after them gets it, in the bell and on their phone. Tap it to open People you look after.
+While their app usage is shared, you're also told when a new app turns up on their phone, like **Riley Morgan installed Maps**. Every adult who looks after them gets it, in the bell and on their phone. Tap it to open their page on People you look after.
 
 ![A notification for Alex: Riley Morgan installed a new app, on their phone, with a link to People you look after](images/location-new-app-alert.png)
 

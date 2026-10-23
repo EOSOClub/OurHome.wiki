@@ -113,7 +113,7 @@ The easiest way is **Set up a child**. On the **Add a member** card, tap the **S
 
    ![Set up a child, step 5: Riley's phone with every step ticked, from their own password to Keep Our Home running, and "Riley Morgan's phone is set up"](images/members-add-child-progress.png)
 
-You can leave the page at any point after step 3: the same list is under their name on [People you look after](Location-and-Map#people-you-look-after). Reloading the page brings you back to step 4 for them, with a new QR code, but the temporary password isn't shown again; if it's lost, set a new one on their row (see below). **Set up another child** starts again from step 1.
+You can leave the page at any point after step 3: the same list is on their page in [People you look after](Location-and-Map#people-you-look-after) (their card shows how many steps are done). Reloading the page brings you back to step 4 for them, with a new QR code, but the temporary password isn't shown again; if it's lost, set a new one on their row (see below). **Set up another child** starts again from step 1.
 
 #### The setup link
 
@@ -204,7 +204,7 @@ If you look after them, **Next: watch their phone** shows the list that ticks it
 
 ![Set up a child in the Android app, step 5: Noah's phone with their password, the app, notifications and location ticked, and the rest still to do](images/android-add-child-progress.png)
 
-Leaving the screen keeps your place, temporary password included, for as long as the app stays open, so you can go to their phone and come back. **Done**, or **Set up another child**, starts again from step 1. If the app was closed in between, the progress is still under their name on [People you look after](Location-and-Map#how-far-their-phone-setup-got), and a lost temporary password can be set again from their row.
+Leaving the screen keeps your place, temporary password included, for as long as the app stays open, so you can go to their phone and come back. **Done**, or **Set up another child**, starts again from step 1. If the app was closed in between, the progress is still on their page in [People you look after](Location-and-Map#how-far-their-phone-setup-got), and a lost temporary password can be set again from their row on the Household screen.
 
 ---
 
