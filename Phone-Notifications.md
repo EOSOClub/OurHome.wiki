@@ -9,7 +9,7 @@ The [Android app](Android-App) tells you about tasks, requests, low stock and bi
 | | |
 | --- | --- |
 | **How fast** | About once an hour, or within seconds with instant alerts (Firebase on your server, or Stay connected on your phone). |
-| **What you get** | Requests waiting for you, your tasks and reminders, low stock, bills coming due, maintenance deadlines, tag scans, app updates, and, if you share your location, store reminders, chores due when you get home, and live location checks. |
+| **What you get** | Requests waiting for you, answers to your own requests, your tasks and reminders, low stock, bills coming due, maintenance deadlines, tag scans, app updates, and, if you share your location, store reminders, chores due when you get home, and live location checks. |
 | **On a locked phone** | Only a general title like *Household reminder* and *Unlock to see details*, once your phone is set to hide sensitive content ([how](#your-lock-screen)). |
 | **Turning types off** | Each type can be switched off or silenced in Android's settings. |
 | **Battery** | No always-on connection unless you turn on Stay connected. Otherwise the app wakes up briefly to check. |
@@ -29,7 +29,7 @@ There are three ways. The first is always on; the other two are instant alerts, 
 2. **Firebase (if your server has it).** When something happens, the server sends your phone a tiny "check now" signal through Google's free Firebase service. The phone then checks straight away. The signal contains no names, amounts or task details: your phone fetches those directly from your own server, so Google never sees them.
 3. **Stay connected (your choice, on your phone).** Your phone keeps one connection open to your own server, and the server sends the same signals down it the moment they happen. It works even when your server has no Firebase, and nothing passes through Google at all. It uses a little more battery. Turn it on in [the Instant alerts card](#the-instant-alerts-card).
 
-Instant alerts are sent when a task becomes yours, a request is made, changed, accepted, finished or withdrawn, a bug report comes in, a new app version is ready, or OurHome's 15-minute check spots something new (an overdue task, low or running-out stock, a bill coming due). Changes you make yourself don't alert you. They also tell phones when the household's map places change, start or stop a [live location check](Location-and-Map#live-location-checks), and [ring a child's phone](Location-and-Map#ringing-their-phone). Those last two only work with instant alerts.
+Instant alerts are sent when a task becomes yours, a request is made, changed, accepted, approved, declined, finished or withdrawn, a bug report comes in, a new app version is ready, or OurHome's 15-minute check spots something new (an overdue task, low or running-out stock, a bill coming due). Changes you make yourself don't alert you. They also tell phones when the household's map places change, start or stop a [live location check](Location-and-Map#live-location-checks), and [ring a child's phone](Location-and-Map#ringing-their-phone). Those last two only work with instant alerts.
 
 You can tell whether your server has Firebase on your OurHome **Profile** page: the **Android app** card says *Built for this server, with instant alerts.*
 
@@ -62,7 +62,7 @@ Each type is a separate Android "notification category", so you can decide how e
 | --- | --- |
 | **Requests** | A request is waiting for you to accept (or, if you're allowed to approve requests, to mark added). Repeats about once an hour until you've dealt with it. |
 | **Tag scans** | The pop-up after you scan an NFC tag set to **Quick notification**. See [Scanning NFC Tags](Scanning-NFC-Tags#2-quick-notification). |
-| **Household reminders** | Everything under your bell in OurHome: overdue tasks, **Your turn**, low or running-out stock, and bills coming due. One alert per new reminder. |
+| **Household reminders** | Everything under your bell in OurHome: overdue tasks, **Your turn**, answers to your requests (approved, declined, accepted, done), low or running-out stock, and bills coming due. One alert per new reminder; with several, the alert names the new one and lists the rest when you open it out. |
 | **Maintenance deadlines** | For a maintenance request you accepted: when it's due tomorrow, due today, then once a day while it's overdue. The person who asked gets one alert when it goes overdue. |
 | **Bug reports** | For the Head of House, when someone sends a bug report. |
 | **App updates** | A newer version of the app is ready on your server. |

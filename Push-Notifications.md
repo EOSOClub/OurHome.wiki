@@ -164,7 +164,7 @@ Waking a phone doesn't always mean an alert: the phone checks for itself, and on
 | When this happens | Phones woken |
 | --- | --- |
 | A task becomes someone's (assigned to them, their turn, or a new cycle) | That person's, unless they did it themselves. |
-| A request is made, changed, accepted, finished or withdrawn | The person who asked and the person doing it (and the previous one, after a reassignment). For movie/TV requests: everyone allowed to approve requests. |
+| A request is made, changed, accepted, approved, declined, finished or withdrawn | The person who asked and the person doing it (and the previous one, after a reassignment). For movie/TV, purchase and permission requests: everyone who decides them (the asker's supervisors where they decide, the chosen people, or everyone allowed to approve requests). The person who asked is alerted when someone else answers. |
 | A bug report is sent | Everyone who handles bug reports (the Head of House). |
 | A new app version is built | Every signed-in phone in each household that hasn't been told about that version yet. |
 | The 15-minute check finds a new reminder (overdue task, low stock, bill due) | The people the reminder is for, plus whoever manages that page. |

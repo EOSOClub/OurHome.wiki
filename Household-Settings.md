@@ -119,9 +119,11 @@ Inventory categories can also be added from the Inventory page itself (**Manage 
 
 ## Request types
 
-![The Request types card: Media and Maintenance, each with an On switch, a name, a note, who can ask and how it's handled](images/settings-request-types.png)
+![The Request types card opened: Media unfolded, with its On box, name, note, who can ask, what can be asked for and who marks them added; Maintenance, Purchase and Permission folded, each with a green On label](images/settings-request-types.png)
 
-The **Request types** card (Head of House only) decides what people can ask for on the [Requests](Requests) page. There are two types, **Media** and **Maintenance**. Out of the box both are on and work as described on the Requests page; nothing changes until you change something here.
+The **Request types** card (Head of House only) decides what people can ask for on the [Requests](Requests) page. There are four types: **Media**, **Maintenance**, **Purchase** and **Permission**. Out of the box Media and Maintenance are on and work as described on the Requests page; Purchase and Permission are off until you tick **On**. Nothing changes until you change something here.
+
+On a computer the card is in the right-hand column. Each type starts folded; tap its name to open or close it. The label beside the name shows whether it's **On** or **Off** while folded. If something in a type needs fixing before you can save (for example, **Only the people I pick** with nobody ticked), the label reads **Needs fixing** and the type opens by itself.
 
 For each type you can set:
 - **On**: untick it and the type disappears from the Requests page, the Home screen and the app. Its requests aren't deleted: tick it again and they come back as they were.
@@ -140,11 +142,20 @@ For each type you can set:
 - **Accepting needs a done-by date**: on by default. Untick it and people can accept a job without a date (then it has no deadline).
 - **The person asked can decline, with a reason**: off by default. Tick it and the person asked gets a **Decline** button, before or after accepting.
 
+**Purchase** and **Permission** (a yes or no: whoever decides can always approve or decline, with a reason) also have:
+- **The asker's supervisors decide, when they have any**: on by default. A child's or teen's request goes only to the adults who supervise them (set on the [Members page](Members-and-Roles)), not to you or Managers unless you're one of them. Untick it and every request of that type goes to the people below.
+- **Who decides** (with supervisors on: **for everyone else**): everyone with the Requests **Approve** switch (you and Managers, out of the box), or **Only the people I pick**. This covers anyone nobody supervises, such as adults.
+- **Who can ask**: everyone for Purchase, only **Teens** and **Children** for Permission, out of the box.
+
+Approving a purchase can put it on a shopping list; see [Requests](Requests#approving-and-declining).
+
 Tap **Save** at the bottom of the card to keep your changes. A request someone already made keeps its type of media and its person, even if you stop offering them later.
 
-The Android app's Settings has the same card, with the same choices; a change made in either shows in both.
+The Android app's Settings has the same card, with the same choices and the same folding types; a change made in either shows in both.
 
-![The Request types card in the Android app's Settings: Media with its On box, name, note and who can ask](images/android-settings-request-types.png)
+![The Request types card in the Android app's Settings: Media opened, with an On label beside its name, its On box, name, note and who can ask](images/android-settings-request-types.png)
+
+![Purchase opened in the Android app's Request types card: an On label beside its name, then On, name, note, who can ask, the asker's supervisors decide, and who decides for everyone else](images/android-settings-purchase.png)
 
 ---
 

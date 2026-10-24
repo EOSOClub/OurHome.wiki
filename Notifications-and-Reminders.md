@@ -47,10 +47,11 @@ Each notification has a coloured label so you can spot urgent ones quickly:
 | ⏰ **Reminder** | An inventory item is predicted to run out within 3 days. | Same as Low stock | Blue |
 | 🧾 **Bill due** | An unpaid bill is due within 3 days, or is past its due date. | Whoever is responsible for it, whoever added it, and anyone who can edit everyone's bills (by default Head of House, Managers, Adults) | Amber |
 | 📋 **Your turn** | A task became yours to do: someone assigned it to you, it's your turn in a rotation, or a repeating task came back round. | Just you | Blue |
+| 📥 **Request** | Someone answered a request you made: approved, declined, accepted, done, added or fixed. | Just you | Blue |
 | 🐛 **Bug report** | Someone used **Report a bug**. | The Head of House | Red |
 | ℹ️ **System** | For example, a new version of the Android app is available. | Everyone | Grey |
 
-Requests don't use the bell; see [Requests](Requests#how-youre-told-about-requests) for how you're told about them.
+Requests waiting on you don't use the bell, but answers to your own requests do; see [Requests](Requests#how-youre-told-about-requests) for both.
 
 ---
 
