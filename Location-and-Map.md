@@ -79,7 +79,7 @@ Once someone shares and their phone has reported in, the **Who's where** card ap
 
 ![The Who's where card on the Home screen: each person who shares, their phone's battery, where they are and since when](images/location-whos-where.png)
 
-**Phone battery:** the level their phone last sent, like **64%**. It shows **charging** while the phone is plugged in, turns **red** at 20% or below (unless it's charging), and says how old it is when the phone hasn't sent one for over 2 hours (**41%, 3 h ago**), which usually means the phone is off, flat or out of signal. Phones send it about once an hour and whenever they arrive at or leave a place.
+**Phone battery:** the level their phone last sent, like **64%**. It shows **charging** while the phone is plugged in, turns **red** at 20% or below (unless it's charging), and says how old it is when the phone hasn't sent one for over 2 hours (**41%, 3 h ago**), which usually means the phone is off, flat or out of signal. Phones send it about once an hour and whenever they arrive at or leave a place. For a child or teen an adult looks after, it also comes with each of their phone's check-ins (every 15 minutes while their app usage is shared), so it's usually fresher.
 
 The **Map** page is in your account menu (top-right) on a computer, under **More** on a phone, and in the **⋮** menu of the Android app.
 
@@ -321,6 +321,10 @@ An app can't announce its own removal, so these are best guesses from what the p
 
 You're also alerted while their phone is still checking in, if:
 
+- **their phone battery is low**: 15% or less and not charging. A phone that keeps its connection tells the server the moment it gets there, so you hear within seconds; others say so at their next check-in. The alert goes as soon as they plug it in, or it climbs back over 15%. If it then runs flat, you get **probably ran out of battery** instead (above).
+
+  ![A bell alert: Riley Morgan's phone battery is low. Riley Morgan's phone is at 15% or less and not charging. Remind them to charge it, so they can still be reached.](images/location-battery-low-alert.png)
+
 - **notifications are off for OurHome on their phone.** They'd miss the household's alerts, and a ring couldn't show **Stop**.
 - **their location is required, but their phone no longer lets OurHome use location all the time.**
 - **their app usage is shared, but their phone no longer gives OurHome Usage access.**
@@ -334,7 +338,9 @@ Only the adults who look after them get these alerts. Tapping one opens their pa
 
 #### What their phone sends
 
-A check-in sends only a random id for that install, the app version, the phone's model, whether location, notifications and Usage access are allowed, and how instant alerts reach it (battery **Unrestricted**, Stay connected and Keep Our Home running on or off, and when the last alert arrived). While an adult looks after them, it also sends the phone's **battery level**, whether it's **charging**, whether it's on **Wi-Fi, mobile data or nothing**, and how strong its **mobile signal** is, so a quiet phone can be explained. Never where the phone is.
+A check-in sends only a random id for that install, the app version, the phone's model, whether location, notifications and Usage access are allowed, and how instant alerts reach it (battery **Unrestricted**, Stay connected and Keep Our Home running on or off, and when the last alert arrived). While an adult looks after them, it also sends the phone's **battery level**, whether it's **charging** (plugged in), whether it's on **Wi-Fi, mobile data or nothing**, and how strong its **mobile signal** is, so you're told when the battery runs low and a quiet phone can be explained. Never where the phone is.
+
+Their phone checks in about once an hour, and every **15 minutes** while their app usage is shared (with each usage report, and when you open People you look after). It also checks in straight away when its battery drops to 15%, again at 5%, and when it's plugged back in.
 
 ### Keeping OurHome running on their phone
 
