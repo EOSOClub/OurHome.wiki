@@ -73,6 +73,7 @@ Some tasks are broken into steps, like *Clean the bathroom: sink, mirror, floor*
 - Points are only handed out once the **whole task** is complete. Until then, you'll see them as *queued* (for example on your Home screen: "*3 waiting on unfinished tasks*").
 - Unticking a step you ticked drops its queued points. Ticking it again doesn't earn twice.
 - Some steps **reset** on their own: they untick themselves a set number of days after they were ticked (for example 1 day), even if the whole task doesn't. When a step resets and you tick it again, you get that step's points **straight away**. Untick it again within 10 minutes and those points are taken back.
+- A child or teen may be able to spend their points on more screen time, if an adult who looks after them turns it on (see [Points for screen time](Location-and-Map#points-for-screen-time)). Spending never changes the points they earned.
 
 If you're allowed to edit everyone's tasks, you can also add, rename, reorder and remove steps right there in **Details**, without opening the whole task.
 

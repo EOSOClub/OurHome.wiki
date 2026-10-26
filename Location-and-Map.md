@@ -26,7 +26,7 @@ See who's home, get reminded about the shopping list when you walk into a store,
 | **Store reminders** | Walk into a store and your phone shows what's still on that store's shopping lists. |
 | **Home reminders** | Get home and your phone tells you how many of your chores are due today. |
 | **Live checks** | If you allow it, an adult can see where you are right now for a few minutes. Your phone shows it the whole time. |
-| **People you look after** | An adult who looks after a child or teen can ring their phone loudly, even on silent, and see whether it rang and if someone tapped Stop, make their location sharing required, see their app usage and new apps, and is told if their phone goes quiet, and why. Their phone stays connected to the server so it can always be reached. |
+| **People you look after** | An adult who looks after a child or teen can ring their phone loudly, even on silent, and see whether it rang and if someone tapped Stop, make their location sharing required, see their app usage and new apps, block apps on their phone, give them a daily limit or set schedules, let them buy more time with their points, and is told if their phone goes quiet, and why. Their phone stays connected to the server so it can always be reached. |
 | **No history** | Only your latest spot is kept, never a trail of where you've been. |
 
 You need the [Android app](Android-App) for your location to be shared. Without it, you can still see the Map and who's where on the website.
@@ -194,17 +194,32 @@ It opens on a card for each person, with a quick summary: whether their phone ha
 
 ![The People you look after page: a card each for Riley and Mia, with their phone, location, time in apps, setup and last ring, and a Ring button on each](images/location-look-after.png)
 
-Tap a card to open that person's page. It has everything: their phone's status, **Ring**, the **Location required** and **Share app usage** switches, their app usage, their [phone protections](#choosing-their-phone-protections), and the steps of Set up this phone. **People you look after** at the top (or your browser's or phone's Back) returns to the cards. A phone alert about someone opens their page straight away.
+Tap a card to open that person's page. At the top is **Their phone**, with its status and **Ring**. Below it is a card for each subject:
 
-![Riley's page: their phone's status and last ring next to Ring, the Location required and Share app usage switches, today's top apps, the three Require switches and Set up this phone: all 5 done](images/location-look-after-person.png)
+| Card | What's in it |
+| --- | --- |
+| **Location** | The **Location required** switch ([Requiring their location](#requiring-their-location)). |
+| **App usage** | The **Share app usage** switch, their app usage with [Block](#blocking-an-app) next to each app, and the apps you've blocked. |
+| **Daily limits** | [Daily limits](#daily-limits) for all their apps, or one app. |
+| **Schedules** | [Schedules](#schedules), like bedtime or school. |
+| **Points for screen time** | Whether they can spend [points on more time](#points-for-screen-time), and **Give extra time**. |
+| **Phone protections** | The three **Require** switches ([Choosing their phone protections](#choosing-their-phone-protections)) and how far [Set up this phone](#how-far-their-phone-setup-got) has got. |
 
-The app works the same way, with the same cards and the same page for each person:
+The cards start folded, each showing how it stands in one line, like **3 h a day in apps, YouTube limited**. Tap a card's title to open it, and again to fold it. Inside, each switch and list has a short note under it explaining what it does. A card opens by itself when something in it isn't working on their phone, like blocked apps that open anyway because Keep Our Home running is off. On a wide screen, or a phone turned sideways, the cards sit in two columns.
+
+**People you look after** at the top (or your browser's or phone's Back) returns to the first page. A phone alert about someone opens their page straight away.
+
+![Riley's page: their phone's status and last ring next to Ring, then folded cards for Location, App usage, Daily limits, Schedules, Points for screen time and Phone protections, each with how it stands](images/location-look-after-person.png)
+
+The app works the same way, with the same cards on the first page and the same page for each person:
 
 ![People you look after in the Android app: a card each for Riley and Mia with the same summary lines and a Ring button](images/android-look-after.png)
 
+![Riley's page in the Android app: Their phone with Ring, then the same folded cards, one under another](images/android-look-after-person.png)
+
 ### Ringing their phone
 
-Can't get through to them? Tap **Ring** on their card, or on their page, to make their phone ring loudly for up to **30 seconds**, even when it's on silent.
+Can't get through to them? Tap **Ring** on their card, or in **Their phone** on their page, to make their phone ring loudly for up to **30 seconds**, even when it's on silent.
 
 Their phone plays its alarm sound at full volume and vibrates, even on silent, until they tap **Stop** on the notification or 30 seconds pass. **Stop** works straight from the lock screen. Once their phone is unlocked, the notification says who rang. Afterwards the phone's alarm volume goes back to what it was.
 
@@ -230,15 +245,15 @@ Their phone tells the server when it starts ringing and how it stopped. A line o
 
 Only the adult who rang sees this line, for 10 minutes after the ring. If the server restarts in that time, the line goes away; the ring still shows in Activity.
 
-![The top of Riley's page after Alex rang their phone: You rang 1m ago: Stop was tapped on their phone after 15 seconds, next to the Ring button](images/location-ring-stopped.png)
+![Their phone on Riley's page after Alex rang it: You rang 1m ago: Stop was tapped on their phone after 15 seconds, next to the Ring button](images/location-ring-stopped.png)
 
 The app shows the same line:
 
-![The top of Riley's page in the Android app: You rang just now: Stop was tapped on their phone after 15 seconds, next to Ring](images/android-ring-stopped.png)
+![Their phone on Riley's page in the Android app: You rang 3m ago: Stop was tapped on their phone after 15 seconds, next to Ring](images/android-ring-stopped.png)
 
 ### Requiring their location
 
-Normally sharing is each person's own choice. For a child or teen you look after, you can tick **Location required**:
+Normally sharing is each person's own choice. For a child or teen you look after, you can turn on **Location required** in the **Location** card on their page:
 
 - Their location sharing turns **on**, and they **can't turn it off**. Their Profile says it's required, and why.
 - The adults who look after them can start a [live check](#live-location-checks) on them **without** them allowing live checks, and they can't stop those checks.
@@ -249,7 +264,7 @@ Untick it to stop requiring it: their sharing stays on, and they can turn it off
 
 ### Choosing their phone protections
 
-Three switches under each child or teen choose what their phone must have turned on:
+Three switches in the **Phone protections** card on their page choose what their phone must have turned on:
 
 | Switch | What it asks their phone for |
 | --- | --- |
@@ -261,6 +276,10 @@ Three switches under each child or teen choose what their phone must have turned
 - Each one that's on is a step in [Set up this phone](#set-up-this-phone) on their phone, and you're [alerted](#other-alerts-about-their-phone) if it's turned off there later.
 - Turning one **off** only removes that step and its alert. Whatever is already on their phone stays on: to take Prevent uninstall off, use the parent PIN on their phone.
 - Each change shows in **Activity**, like "Alex stopped requiring Unrestricted battery on Mia's phone", and their phone updates its checklist straight away.
+
+![Riley's Phone protections card on the website: the three Require boxes ticked, each with what it does, then Set up this phone with every step done](images/location-phone-protections.png)
+
+![The same card in the Android app, with the three Require switches](images/android-phone-protections.png)
 
 ### Set up this phone
 
@@ -285,15 +304,15 @@ When a child or teen signs in to the [Android app](Android-App) on their phone, 
 
 #### How far their phone setup got
 
-On **People you look after**, on the website and in the app, the last line under each name says how far their phone has got, like **Set up this phone: 3 of 5 done**, **all 5 done**, or **not started** if their phone has never checked in. Tap it to see the list: their own password, the app signed in on their phone (with the phone's name), then each step above, ticked once their phone says it's done. Their phone checks in a few seconds after each step, so it fills in as they go. A step from a phone whose OurHome app is too old to report it says so; update the app on their phone.
+On **People you look after**, on the website and in the app, each person's card on the first page says how far their phone has got, like **Set up this phone: 3 of 5 done**, **all 5 done**, or **not started** if their phone has never checked in. The **Phone protections** card on their page says it too; open it to see the list (pictured above): their own password, the app signed in on their phone (with the phone's name), then each step above, ticked once their phone says it's done. Their phone checks in a few seconds after each step, so it fills in as they go. A step from a phone whose OurHome app is too old to report it says so; update the app on their phone.
 
 When the Head of House looks after them too, the same list is the last step of [Set up a child](Members-and-Roles#setting-up-a-childs-or-teens-phone) on the website and in the app, so they can watch it while setting the phone up.
 
 ### Their phone
 
-Every phone with the OurHome app checks in about once an hour. Under each name the page shows when their phone last checked in, like **Phone checked in 20m ago**, or **Their phone hasn't checked in yet** if it never has (no app, or an older one).
+Every phone with the OurHome app checks in about once an hour. Their card on the first page, and **Their phone** at the top of their page, show when their phone last checked in, like **Phone checked in 20m ago**, or **Their phone hasn't checked in yet** if it never has (no app, or an older one).
 
-A second line says how [instant alerts](Phone-Notifications#how-alerts-reach-your-phone) reach their phone:
+On their page, a second line says how [instant alerts](Phone-Notifications#how-alerts-reach-your-phone) reach their phone:
 
 | Line | What it means |
 | --- | --- |
@@ -400,7 +419,7 @@ The parent PIN is separate from your OurHome account password. It's kept on the 
 
 ### Their app usage
 
-Tick **Share app usage** to see how long they spend in each app. Under their name the page then shows the latest day their phone sent, like **Today: 2 h 14 min · updated 5m ago**, and below it their top three apps, each with its icon from their phone and its time. If their phone hasn't sent anything today yet, it says **Yesterday** instead.
+Turn on **Share app usage** in the **App usage** card on their page to see how long they spend in each app. The card's title line then shows the latest day's total, and inside it shows the latest day their phone sent, like **Today: 2 h 14 min · updated 5m ago**, and below it their top three apps, each with its icon from their phone and its time. If their phone hasn't sent anything today yet, it says **Yesterday** instead.
 
 Tap **All apps and the last 7 days** to see more:
 
@@ -408,11 +427,11 @@ Tap **All apps and the last 7 days** to see more:
 - Every app they used on the chosen day, most used first. Today is chosen to start with; tap another day's bar to see that day.
 - **Show less** goes back to the top three.
 
-![Riley's app usage opened on their page in People you look after: a bar for each of the last 7 days with the daily average, and every app used today with its icon and time](images/location-usage-week.png)
+![Riley's App usage card opened on their page in People you look after: a bar for each of the last 7 days with the daily average, and every app used today with its icon and time, YouTube and Block Builder blocked (red Unblock), Messages always open and Block next to Chrome](images/location-usage-week.png)
 
 In the app it works the same way:
 
-![The same in the Android app: Riley's last 7 days as bars, Sunday chosen, and every app used today](images/android-usage-week.png)
+![The same in the Android app: Riley's last 7 days as bars, today chosen, and every app used today with Unblock, Always open or Block](images/android-usage-week.png)
 
 **They see the same numbers.** Their Profile tells them their app usage is shared, says who can turn it off, and shows them their own last 7 days and every app, on the website and in the app.
 
@@ -425,7 +444,7 @@ In the app it works the same way:
 - Their phone sends today and yesterday **every 15 minutes**. Opening the page also asks their phone for the latest numbers, which usually arrive within seconds (at most once every 2 minutes, and only with instant alerts).
 - An app's first letter shows until their phone has sent its icon.
 - Only the last **14 days** are kept. Unticking it deletes what was kept.
-- Nothing is blocked or limited. It only shows the time.
+- It only shows the time. To limit it, give apps a [daily limit](#daily-limits); to stop an app opening at all, [block it](#blocking-an-app).
 - Their phone needs the latest app and **Usage access**, a special Android permission. Their Profile in the app has an **Allow usage access** button that opens the right Android page. On Android 15, an app installed outside Google Play may be refused at first: try to turn it on, tap **OK** on Android's message, then **Settings → Apps → Our Home → ⋮ → Allow restricted settings** (the **⋮** menu only shows up after that first refusal), and turn it on again.
 - If Usage access is turned off on their phone while their usage is shared, you get an alert, like the ones above.
 - It stops by itself if nobody looks after them any more.
@@ -440,6 +459,108 @@ While their app usage is shared, you're also told when a new app turns up on the
 - The first look after sharing is turned on only notes the apps already there, so you aren't told about all of them at once. Turning sharing off and on again starts afresh.
 - An app removed and later installed again counts as new again.
 - It covers apps that show on their home screen or app list. Their Profile tells them you're told.
+
+#### Blocking an app
+
+Each app in their app usage has a **Block** button, in the top three and in **All apps and the last 7 days**. Tap it and that app stops opening on their phone. Their phone hears about it within seconds and shows them a screen saying who blocked it, with **OK** to go back to the home screen. If the app is open when you block it, the screen covers it at once.
+
+![On their phone: YouTube is blocked. Alex Morgan blocked it on your phone. Ask them if you need it. With an OK button](images/android-app-blocked.png)
+
+A blocked app's button turns into a red **Unblock**, and the app is listed under **Blocked apps** in the App usage card, with who blocked it and when. **Unblock** there or in the list lets them open it again straight away. Their card on the first page, and the App usage card's title line, say what's blocked, like **YouTube blocked**.
+
+![Riley's App usage card on the website: today's apps with YouTube and Block Builder blocked (red Unblock) and Messages always open, the note on what Block does, then the Blocked apps list with who blocked each and when](images/location-blocked-apps.png)
+
+In the app it works the same way:
+
+![The same in the Android app: today's apps with Unblock and Always open, the note on Block, and the Blocked apps list](images/android-blocked-apps.png)
+
+- **Phone calls, messages, the home screen, Settings and OurHome always stay open.** Their phone tells the server which apps those are, and they show **Always open** instead of **Block**.
+- Blocking needs **Keep Our Home running** on their phone: it's what sees which app opens. If it's off there, the App usage card opens by itself and says in red that the blocked apps open anyway until it's back on. Requiring it (above) means you're told when it gets turned off.
+- Their phone keeps the list, so blocking works without internet too.
+- You can only block an app their phone has reported in their app usage. A blocked app stays blocked after it drops out of their usage, until someone unblocks it.
+- Any adult who looks after them can block or unblock, and each change is in Activity.
+- Every app is unblocked if nobody looks after them any more, or when they sign out of the app.
+
+#### Daily limits
+
+In the **Daily limits** card on their page you can give all their apps together, or one app, so much time a day, from 15 minutes to 6 hours. The card shows while their app usage is shared, or while a limit is left from before:
+
+- **All apps**: pick a time in its menu, like **3 h a day**. It counts every app together, apart from the ones that always stay open (calls, messages, the home screen, Settings and OurHome). **No limit** takes it off.
+- **One app**: choose it under **Add a limit for an app** (the apps their phone has reported in their app usage), pick its time, and tap **Add**. Change its time in its menu, or tap **Remove**.
+
+Each limit shows who set it and when. The card's title line, and their card on the first page, sum them up, like **3 h a day in apps, YouTube limited**.
+
+![Riley's Daily limits card on the website: what limits do, All apps at 3 h a day and YouTube at 15 min a day, each with who set it, and Add a limit for an app](images/location-daily-limits.png)
+
+In the app, each limit's time is a menu (with **No limit** or **Remove limit** at the top), and **Add a limit for an app** lists their apps; a new one starts at 1 h a day.
+
+![The same card in the Android app: All apps and YouTube with their times, and Add a limit for an app](images/android-daily-limits.png)
+
+On their phone:
+
+- **5 minutes before** a limit runs out, a notification tells them, like **5 minutes left on YouTube today**.
+- When the time is up, the app closes and a screen says so, like **Time's up for YouTube today**, with who set the limit. **OK** goes back to the home screen. The app stays closed until midnight; for **All apps**, every app does, while calls and messages still work.
+- You're told at once, in the bell and on your phone, like **Riley used up their YouTube time for today**. Once per limit each day.
+
+![On their phone: Time's up for YouTube today. Alex Morgan set 15 min a day for YouTube. It opens again tomorrow. With an OK button](images/android-limit-up.png)
+
+- Their phone counts the time itself, with **Usage access**, and does the closing with **Keep Our Home running**. If either is off there while they have a limit, the Daily limits card opens by itself and says so in red. Their phone keeps the limits, so they work without internet too.
+- A day runs from midnight to midnight on their phone. Changing a limit counts from what they've already used today: lowering it below that closes the app at once.
+- A blocked app stays blocked whatever its limit.
+- Any adult who looks after them can set, change or remove a limit, and each change is in Activity.
+- Every limit goes if nobody looks after them any more, or when they sign out of the app.
+
+#### Schedules
+
+**Schedules** close all their apps at set times, like bedtime or school. In the **Schedules** card on their page, tap **Add a schedule**:
+
+- Start from **Bedtime** (9:00 PM to 7:00 AM, every day), **School** (8:00 AM to 3:00 PM, weekdays) or **Homework** (4:00 PM to 6:00 PM, weekdays), or set your own.
+- Give it a **name**, pick its **days**, and its **From** and **To** times. A **To** earlier than **From** runs past midnight into the next morning; the days are the days it starts on.
+- Tick any apps that stay open during it under **Still open**, like music for falling asleep or a school app. Calls, messages, the home screen, Settings and OurHome always stay open.
+- Tap **Save**. Each schedule then shows its days and times, what's still open, and who set it, with **Edit** and **Remove**. The card's title line, and their card on the first page, say it too, like **Bedtime 8:00 PM to 7:00 AM** (or **2 schedules**).
+
+![Riley's Schedules card on the website: what schedules do, then School on weekdays from 8:00 AM to 3:30 PM with Maths Quest still open, and Bedtime every day from 8:00 PM to 7:00 AM with Music still open, each with who set it, Edit and Remove](images/location-schedules.png)
+
+In the app it's the same, with the form in a window:
+
+![The same card in the Android app: Riley's schedules with Edit and Remove, and Add a schedule](images/android-schedules.png)
+
+![Editing Bedtime in the Android app: its name, the days, From and To, and the apps still open](images/android-schedule-edit.png)
+
+On their phone:
+
+- **5 minutes before** a schedule starts, a notification tells them, like **Bedtime starts at 8:00 PM**.
+- While it's on, any other app closes and a screen says so, like **Bedtime until 7:00 AM**, with who set it. **OK** goes back to the home screen.
+
+![On their phone: Bedtime until 7:00 AM. Alex Morgan set Bedtime from 8:00 PM to 7:00 AM. Apps open again at 7:00 AM. Calls and messages still work. With an OK button](images/android-schedule-on.png)
+
+- The times are their phone's own clock. Schedules need **Keep Our Home running** on their phone (if it's off, the Schedules card opens by itself and says so in red), but not Usage access. Their phone keeps the schedules, so they work without internet too.
+- Saving a schedule that's on now closes their open app at once.
+- A child can have up to 10 schedules. Where two overlap, an app stays open only if both leave it open.
+- Any adult who looks after them can add, change or remove one, and each change is in Activity.
+- Every schedule goes if nobody looks after them any more, or when they sign out of the app.
+
+#### Points for screen time
+
+A child can spend the points they earn doing tasks on more time on their [daily limits](#daily-limits). In the **Points for screen time** card on their page, turn on **Let them spend points on more time**, then choose what **1 point buys** (1 minute to 30 minutes) and the most they can buy **a day** (15 minutes to 2 hours). The card's title line then says the rate, like **1 point buys 5 min, up to 30 min a day**, or **Off**. The line under the menus shows the points they have to spend, what they've bought and been given today, and who set it.
+
+![Riley's Points for screen time card on the website: what it does, spending turned on, 1 point buys 5 min, up to 30 min a day, their points to spend, and Give extra time today with +15 min, +30 min and +1 h buttons](images/location-points-time.png)
+
+In the app it's the same, with the times as menus:
+
+![The same card in the Android app: the switch, 1 point buys 5 min up to 30 min a day, and Give extra time today](images/android-points-time.png)
+
+On their phone (and their Profile on the website), **More screen time** on their Profile shows their points and buttons like **+15 min · 3 points**. Tapping one adds that time to every limit they have today, all apps and each app's own, at once. When a limit runs out, its screen has **Get more time**, which opens that card.
+
+![On their phone: Time's up for YouTube today, with OK and Get more time](images/android-limit-more-time.png)
+
+![More screen time on Riley's Profile in the app: 110 points to spend, 1 point = 5 min up to 30 min a day, and buttons to buy 15 minutes for 3 points or 30 minutes for 6](images/android-extra-time.png)
+
+- You're told each time they buy time, like **Riley spent 3 points on 15 min more**, in the bell and on your phone.
+- **Their earned points don't change.** The points stats and the leaderboard still show what they earned; spending only comes off the points they have left to spend.
+- **Give extra time today** (**+15 min**, **+30 min**, **+1 h**) adds minutes to their limits for today yourself, without their points. It doesn't count towards what they can buy.
+- Extra time only adds to daily limits: schedules and blocked apps aren't touched. It's only offered while they have a daily limit.
+- It needs the household's **Points**. Spending stops if nobody looks after them any more, and points already spent stay spent (they're kept in the household export with the points).
 
 ---
 
