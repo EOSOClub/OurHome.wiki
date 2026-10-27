@@ -11,7 +11,7 @@ The **Household members** page is the control room for your household. The Head 
 | **Six household roles** | Clear roles tailored for families: Head, Manager, Adult, Teen, Child, and Guest. |
 | **One Head of House** | Exactly one primary admin at all times. Leadership can be transferred cleanly. |
 | **Easy onboarding** | Create accounts with a temporary password; people must choose their own the first time they sign in. |
-| **Supervision** | Choose which adults look after each child and teen, right when you add them. They can ring that child's phone, require their location, see their app usage, block apps, give them daily limits, set schedules and let them buy time with points, choose their phone's protections, and are told if their phone goes quiet. |
+| **Supervision** | Choose which adults look after each child and teen, right when you add them. They can ring that child's phone, require their location, see their app usage, block apps, give them daily limits, set schedules and let them buy time with points, filter the websites their phone opens, choose their phone's protections, and are told if their phone goes quiet. |
 | **Set up a child** | One page, on the website or in the app, that walks the Head of House through adding a child or teen, choosing who looks after them, setting up the app on their phone, and watching their phone get set up. |
 | **Detailed permissions** | Choose what each role, or one particular person, can add, edit and delete on every page. |
 

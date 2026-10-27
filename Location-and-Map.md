@@ -26,7 +26,7 @@ See who's home, get reminded about the shopping list when you walk into a store,
 | **Store reminders** | Walk into a store and your phone shows what's still on that store's shopping lists. |
 | **Home reminders** | Get home and your phone tells you how many of your chores are due today. |
 | **Live checks** | If you allow it, an adult can see where you are right now for a few minutes. Your phone shows it the whole time. |
-| **People you look after** | An adult who looks after a child or teen can ring their phone loudly, even on silent, and see whether it rang and if someone tapped Stop, make their location sharing required, see their app usage and new apps, block apps on their phone, give them a daily limit or set schedules, let them buy more time with their points, and is told if their phone goes quiet, and why. Their phone stays connected to the server so it can always be reached. |
+| **People you look after** | An adult who looks after a child or teen can ring their phone loudly, even on silent, and see whether it rang and if someone tapped Stop, make their location sharing required, see their app usage and new apps, block apps on their phone, give them a daily limit or set schedules, let them buy more time with their points, filter the websites their phone opens, and is told if their phone goes quiet, and why. Their phone stays connected to the server so it can always be reached. |
 | **No history** | Only your latest spot is kept, never a trail of where you've been. |
 
 You need the [Android app](Android-App) for your location to be shared. Without it, you can still see the Map and who's where on the website.
@@ -200,6 +200,7 @@ Tap a card to open that person's page. At the top is **Their phone**, with its s
 | --- | --- |
 | **Location** | The **Location required** switch ([Requiring their location](#requiring-their-location)). |
 | **App usage** | The **Share app usage** switch, their app usage with [Block](#blocking-an-app) next to each app, and the apps you've blocked. |
+| **Web filter** | Which [web filter](#filtering-websites-on-their-phone) their phone uses, if any, and whether it's on there. |
 | **Daily limits** | [Daily limits](#daily-limits) for all their apps, or one app. |
 | **Schedules** | [Schedules](#schedules), like bedtime or school. |
 | **Points for screen time** | Whether they can spend [points on more time](#points-for-screen-time), and **Give extra time**. |
@@ -209,13 +210,13 @@ The cards start folded, each showing how it stands in one line, like **3 h a day
 
 **People you look after** at the top (or your browser's or phone's Back) returns to the first page. A phone alert about someone opens their page straight away.
 
-![Riley's page: their phone's status and last ring next to Ring, then folded cards for Location, App usage, Daily limits, Schedules, Points for screen time and Phone protections, each with how it stands](images/location-look-after-person.png)
+![Riley's page: their phone's status next to Ring, then folded cards for Location, App usage, Web filter, Daily limits, Schedules, Points for screen time and Phone protections, each with how it stands](images/location-look-after-person.png)
 
 The app works the same way, with the same cards on the first page and the same page for each person:
 
 ![People you look after in the Android app: a card each for Riley and Mia with the same summary lines and a Ring button](images/android-look-after.png)
 
-![Riley's page in the Android app: Their phone with Ring, then the same folded cards, one under another](images/android-look-after-person.png)
+![Riley's page in the Android app: Their phone with Ring, then the same folded cards one under another, Web filter among them](images/android-look-after-person.png)
 
 ### Ringing their phone
 
@@ -262,6 +263,43 @@ Normally sharing is each person's own choice. For a child or teen you look after
 
 Untick it to stop requiring it: their sharing stays on, and they can turn it off themselves again. It also stops by itself if nobody looks after them any more (the Head of House changes the list, or they become an Adult).
 
+### Filtering websites on their phone
+
+The **Web filter** card on their page filters the websites their phone can open, in every browser and app on it. Choose one:
+
+| Choice | What it blocks |
+| --- | --- |
+| **Off** | Nothing. This is where every child starts. |
+| **Family filter** | Adult sites, and the proxy and VPN sites used to get around a filter. It also keeps Google, Bing and YouTube on safe search. It comes from CleanBrowsing, a free filtering service. |
+| **Adult sites only** | Adult sites, and harmful ones (malware). It comes from Cloudflare's free 1.1.1.1 for Families. |
+
+![Riley's Web filter card on the website: Family filter on, what it does, the three choices with what each blocks, and that Keep Our Home running stops them changing it](images/location-web-filter.png)
+
+**How it gets onto their phone.** The filter works through an Android setting called **Private DNS**, which an app isn't allowed to change by itself. So once you choose a filter, [Set up this phone](#set-up-this-phone) on their phone gets a step, **Turn on the web filter**, with the filter's name to enter. They (or you) tap **Copy name**, then **Open settings**, open **Private DNS** (on some phones it's under **Connections**, then **More connection settings**), choose **Private DNS provider hostname**, paste the name and tap **Save**. The step ticks itself off a moment later.
+
+![The Turn on the web filter step in Set up this phone: what to do, the name family-filter-dns.cleanbrowsing.org, and the Copy name and Open settings buttons](images/android-setup-web-filter.png)
+
+**How you know it's on.** The card's title line says how it stands:
+
+| Line | What it means |
+| --- | --- |
+| **Family filter · on** | Their phone uses it. |
+| **Family filter · not on their phone** (the card opens by itself, in red) | Their phone isn't using it: it hasn't been set up yet, or Private DNS was changed. You also get an alert, **Riley's phone isn't filtering websites**. |
+| **Family filter · waiting for their phone** | Their phone hasn't said yet. It needs the latest OurHome app. |
+
+![Riley's Web filter card in the Android app, opened by itself: Family filter, not on their phone, with the red line saying their phone isn't using it and to follow Set up this phone](images/android-web-filter.png)
+
+**Keeping it on.** While [Keep Our Home running](#keeping-ourhome-running-on-their-phone) is on, Android's Private DNS box closes as soon as it's opened on their phone, with *An adult who looks after you chose this phone's web filter, so Private DNS can't be changed here.* It's only closed while the filter is set, so a filter you choose later can still be put in.
+
+- Each change shows in **Activity**, like "Alex set Riley's web filter to Family filter", and their phone hears about it straight away. The adults who look after a child share the same choice.
+- Choosing **Off** only removes the step and the alert. Whatever their phone's Private DNS is set to stays, and they can change it again. The same happens if nobody looks after them any more.
+
+**What it can't do:**
+- It filters by website name, so it can't see inside a page or an app, and some unsuitable things will get through. It's a safety net, not a guarantee.
+- A browser with its own "secure DNS" setting turned on may get around it. Keep Our Home running doesn't watch other apps' settings.
+- The filtering service (CleanBrowsing or Cloudflare) sees the names of the websites their phone opens, not the pages. OurHome doesn't see or store them.
+- Their phone then looks every website up through the filter, even at home. If you reach your OurHome server by a name that only your home router knows, their phone can't reach it with the filter on. Names that work from anywhere, and plain addresses like `192.168.1.20`, are fine.
+
 ### Choosing their phone protections
 
 Three switches in the **Phone protections** card on their page choose what their phone must have turned on:
@@ -293,6 +331,7 @@ When a child or teen signs in to the [Android app](Android-App) on their phone, 
 | **Allow location all the time** | Their [location is required](#requiring-their-location) | Tap **Allow location** and choose **While using the app** with **Precise** on. Then tap **Allow all the time** and choose it on the next screen (or tap **Open app settings instead**). |
 | **Allow unrestricted battery** | **Require Unrestricted battery** is on | Tap **Allow unrestricted battery** and allow it. |
 | **Allow usage access** | Their [app usage is shared](#their-app-usage) | Tap **Open Usage access**, find **Our Home** and turn it on. |
+| **Turn on the web filter** | You chose a [web filter](#filtering-websites-on-their-phone) | Tap **Copy name**, then **Open settings**, open **Private DNS**, choose **Private DNS provider hostname**, paste the name and tap **Save**. |
 | **Prevent uninstall** | **Require Prevent uninstall** is on | A parent does this one: tap **Set parent PIN**, choose the PIN and the forgot-PIN timer, then **Activate Device admin** (see [Preventing uninstall](#preventing-uninstall-on-their-phone)). |
 | **Keep Our Home running** | **Require Keep Our Home running** is on | Always last, because once it's on, App info, Device admin and Accessibility can't be opened on that phone. Tap **Open Accessibility**, open **Keep Our Home running** (it may be under **Downloaded apps** or **Installed apps**) and turn it on. |
 
@@ -300,7 +339,7 @@ When a child or teen signs in to the [Android app](Android-App) on their phone, 
 - Android's settings pages open on their own, outside OurHome. When you're done there, tap OurHome's icon (or use the back button) to come back to the step.
 - When every step is done, tap **Done**. Otherwise **Finish later** (or the back arrow) closes it. It opens by itself again each time the app starts while a step is still to do, and it's always in the **⋮** menu as **Set up this phone**.
 - A new child or teen with a temporary password chooses their own password first, on the screen that opens right after they sign in; the checklist opens straight after.
-- When you change their protections on People you look after, the checklist changes too.
+- When you change their protections or their web filter on People you look after, the checklist changes too.
 
 #### How far their phone setup got
 
@@ -347,6 +386,7 @@ You're also alerted while their phone is still checking in, if:
 - **notifications are off for OurHome on their phone.** They'd miss the household's alerts, and a ring couldn't show **Stop**.
 - **their location is required, but their phone no longer lets OurHome use location all the time.**
 - **their app usage is shared, but their phone no longer gives OurHome Usage access.**
+- **their phone isn't filtering websites**: you chose a [web filter](#filtering-websites-on-their-phone), but their phone's Private DNS isn't set to it.
 - **battery saving may hold OurHome back on their phone**, while you require Unrestricted battery. Battery isn't **Unrestricted**, which can delay rings, live checks and alerts. Fix it in **Profile → Phone and sharing → Instant alerts** in the app on their phone (see [Phone Notifications](Phone-Notifications#the-instant-alerts-card)).
 - **they can close OurHome on their phone**, while you require Keep Our Home running. **Keep Our Home running** is off (see [below](#keeping-ourhome-running-on-their-phone)).
 - **they can uninstall OurHome on their phone**, while you require Prevent uninstall. **Prevent uninstall** is off (see [below](#preventing-uninstall-on-their-phone)).
@@ -357,7 +397,7 @@ Only the adults who look after them get these alerts. Tapping one opens their pa
 
 #### What their phone sends
 
-A check-in sends only a random id for that install, the app version, the phone's model, whether location, notifications and Usage access are allowed, and how instant alerts reach it (battery **Unrestricted**, Stay connected and Keep Our Home running on or off, and when the last alert arrived). While an adult looks after them, it also sends the phone's **battery level**, whether it's **charging** (plugged in), whether it's on **Wi-Fi, mobile data or nothing**, and how strong its **mobile signal** is, so you're told when the battery runs low and a quiet phone can be explained. Never where the phone is.
+A check-in sends only a random id for that install, the app version, the phone's model, whether location, notifications and Usage access are allowed, and how instant alerts reach it (battery **Unrestricted**, Stay connected and Keep Our Home running on or off, and when the last alert arrived). It also sends what Android's **Private DNS** is set to (the filter's name, or off), for the [web filter](#filtering-websites-on-their-phone). While an adult looks after them, it also sends the phone's **battery level**, whether it's **charging** (plugged in), whether it's on **Wi-Fi, mobile data or nothing**, and how strong its **mobile signal** is, so you're told when the battery runs low and a quiet phone can be explained. Never where the phone is.
 
 Their phone checks in about once an hour, and every **15 minutes** while their app usage is shared (with each usage report, and when you open People you look after). It also checks in straight away when its battery drops to 15%, again at 5%, and when it's plugged back in.
 
@@ -371,6 +411,7 @@ So that you can always reach their phone, OurHome keeps it connected while an ad
 
 - Android's list of **Active apps** (with its **Stop** button) no longer includes OurHome, and the Stay connected notification goes away.
 - OurHome's **App info** page, where **Force stop** is, and its own Accessibility page close as soon as they're opened. They see *An adult who looks after you keeps Our Home running.*
+- While you've chosen a [web filter](#filtering-websites-on-their-phone) and it's on, Android's **Private DNS** box closes the same way, so the filter can't be turned off there.
 
 **To turn it on**, on their phone:
 
@@ -387,7 +428,7 @@ It's also the last step of [Set up this phone](#set-up-this-phone), while **Requ
 **What it can't do:**
 - It can't stop the phone being started in **safe mode**, or Keep Our Home running being turned off before it has started.
 - On its own it can't stop OurHome being **uninstalled**. For that, turn on [Prevent uninstall](#preventing-uninstall-on-their-phone) below. To stop a child removing other apps too, use Android's own parental controls, **Google Family Link**, alongside OurHome.
-- It reads what's on screen only to recognise those pages. Nothing it sees is stored or sent.
+- It reads what's on screen only to recognise those pages and boxes. Nothing it sees is stored or sent.
 
 ### Preventing uninstall on their phone
 
