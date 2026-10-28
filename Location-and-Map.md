@@ -333,7 +333,7 @@ When a child or teen signs in to the [Android app](Android-App) on their phone, 
 | **Allow usage access** | Their [app usage is shared](#their-app-usage) | Tap **Open Usage access**, find **Our Home** and turn it on. |
 | **Turn on the web filter** | You chose a [web filter](#filtering-websites-on-their-phone) | Tap **Copy name**, then **Open settings**, open **Private DNS**, choose **Private DNS provider hostname**, paste the name and tap **Save**. |
 | **Prevent uninstall** | **Require Prevent uninstall** is on | A parent does this one: tap **Set parent PIN**, choose the PIN and the forgot-PIN timer, then **Activate Device admin** (see [Preventing uninstall](#preventing-uninstall-on-their-phone)). |
-| **Keep Our Home running** | **Require Keep Our Home running** is on | Always last, because once it's on, App info, Device admin and Accessibility can't be opened on that phone. Tap **Open Accessibility**, open **Keep Our Home running** (it may be under **Downloaded apps** or **Installed apps**) and turn it on. |
+| **Keep Our Home running** | **Require Keep Our Home running** is on | Always last, because once it's on, App info, Device admin and Accessibility can't be opened on that phone without the parent PIN. Tap **Open Accessibility**, open **Keep Our Home running** (it may be under **Downloaded apps** or **Installed apps**) and turn it on. |
 
 - If Android says a setting is **restricted** (OurHome isn't from the Play Store), the step says what to do. The order matters, because Android only shows the **⋮** menu after it has said no once: first try to turn the setting on and tap **OK** on Android's message, then open **App info**, tap **⋮** at the top and choose **Allow restricted settings**, then go back and turn it on.
 - Android's settings pages open on their own, outside OurHome. When you're done there, tap OurHome's icon (or use the back button) to come back to the step.
@@ -395,9 +395,23 @@ You're always told at each step if a child starts the [emergency unlock](#preven
 
 Only the adults who look after them get these alerts. Tapping one opens their page on People you look after. Each one goes away by itself once the problem is fixed, and the page shows the problem in red until then.
 
+#### Parent PIN alerts
+
+You're also told when the [parent PIN](#preventing-uninstall-on-their-phone) is used on their phone, or entered wrong too often:
+
+| Alert | When |
+| --- | --- |
+| **Your PIN was used on Riley's phone** | The PIN opened a [protected page](#keeping-ourhome-running-on-their-phone): OurHome's App info, its Device admin page, Keep Our Home running in Accessibility, or Private DNS. The alert says which. |
+| **Your PIN unlocked OurHome on Riley's phone** | The PIN was entered in **Unlock or uninstall…**, which turns Prevent uninstall off so OurHome can be uninstalled. |
+| **Wrong parent PIN on Riley's phone** | The PIN was entered wrong 5 times in a row, anywhere their phone asks for it, so it made them wait 30 seconds before trying again. You get at most one an hour while it goes on. |
+
+These are things that happened, so they stay in your bell like any other notification instead of going away by themselves. If their phone is offline at the time, it sends them once it's back. The PIN screen on their phone tells them you're told.
+
+![Three bell alerts about Riley Morgan's phone: Your PIN unlocked OurHome, Your PIN was used (to open Private DNS), and Wrong parent PIN (5 times in a row)](images/location-parent-pin-alert.png)
+
 #### What their phone sends
 
-A check-in sends only a random id for that install, the app version, the phone's model, whether location, notifications and Usage access are allowed, and how instant alerts reach it (battery **Unrestricted**, Stay connected and Keep Our Home running on or off, and when the last alert arrived). It also sends what Android's **Private DNS** is set to (the filter's name, or off), for the [web filter](#filtering-websites-on-their-phone). While an adult looks after them, it also sends the phone's **battery level**, whether it's **charging** (plugged in), whether it's on **Wi-Fi, mobile data or nothing**, and how strong its **mobile signal** is, so you're told when the battery runs low and a quiet phone can be explained. Never where the phone is.
+A check-in sends only a random id for that install, the app version, the phone's model, whether location, notifications and Usage access are allowed, and how instant alerts reach it (battery **Unrestricted**, Stay connected and Keep Our Home running on or off, and when the last alert arrived). It also sends what Android's **Private DNS** is set to (the filter's name, or off), for the [web filter](#filtering-websites-on-their-phone), and what the parent PIN did there (opened a page, unlocked OurHome, or was entered wrong too often), never the PIN itself. While an adult looks after them, it also sends the phone's **battery level**, whether it's **charging** (plugged in), whether it's on **Wi-Fi, mobile data or nothing**, and how strong its **mobile signal** is, so you're told when the battery runs low and a quiet phone can be explained. Never where the phone is.
 
 Their phone checks in about once an hour, and every **15 minutes** while their app usage is shared (with each usage report, and when you open People you look after). It also checks in straight away when its battery drops to 15%, again at 5%, and when it's plugged back in.
 
@@ -410,16 +424,20 @@ So that you can always reach their phone, OurHome keeps it connected while an ad
 **Keep Our Home running** goes further. It's an Android Accessibility setting, turned on once on their phone:
 
 - Android's list of **Active apps** (with its **Stop** button) no longer includes OurHome, and the Stay connected notification goes away.
-- OurHome's **App info** page, where **Force stop** is, and its own Accessibility page close as soon as they're opened. They see *An adult who looks after you keeps Our Home running.*
-- While you've chosen a [web filter](#filtering-websites-on-their-phone) and it's on, Android's **Private DNS** box closes the same way, so the filter can't be turned off there.
+- OurHome's **App info** page, where **Force stop** is, its **Device admin** page and its own Accessibility page are protected. While [Prevent uninstall](#preventing-uninstall-on-their-phone) is set up, opening one shows the **parent PIN** screen over it, **Ask an adult**, saying what the page is for. Enter the PIN and tap **Open** to use the page. It stays open until they go to another app or the phone's screen turns off, then it's protected again. **Cancel**, the back button, or leaving any other way goes to the home screen. The PIN doesn't turn anything off: Prevent uninstall and Keep Our Home running stay on, and you're [told it was used](#parent-pin-alerts).
+- Without a parent PIN, those pages close as soon as they're opened instead, with *An adult who looks after you keeps Our Home on this phone.*
+- While you've chosen a [web filter](#filtering-websites-on-their-phone) and it's on, Android's **Private DNS** box is protected the same way, so the filter can't be changed there without the PIN.
+- Android's uninstall prompt for OurHome always closes. Uninstalling goes through **Unlock or uninstall…** ([below](#preventing-uninstall-on-their-phone)).
+
+![The parent PIN screen over OurHome's App info on a child's phone: Ask an adult, why the page is protected, the Parent PIN box, Cancel and Open, and that the adults who look after them are told](images/android-parent-pin.png)
 
 **To turn it on**, on their phone:
 
 1. Open OurHome, then **⋮ → Profile**, open **Phone and sharing**, and find **Keep Our Home running** under **Instant alerts**.
-2. Tap **Accessibility**, open **Keep Our Home running**, and turn it on. Android asks you to confirm. The page then closes by itself: that's Keep Our Home running at work.
+2. Tap **Accessibility**, open **Keep Our Home running**, and turn it on. Android asks you to confirm. The page then closes by itself, or the parent PIN screen covers it if Prevent uninstall is on: that's Keep Our Home running at work. Tap **Cancel** there.
 3. If the switch is greyed out, Android calls it a restricted setting (OurHome isn't from the Play Store). Tap the greyed-out switch first and tap **OK** on Android's message: Android only adds the **⋮** menu to App info after that. Then go back to OurHome, tap **App info** in the card, then **⋮ → Allow restricted settings**, and go back to step 2.
 
-Once it's on, the card says so, and OurHome's App info can't be opened on that phone. To change OurHome's permissions there later, untick the adults under **Who supervises them** on the Members page first, or turn Keep Our Home running off.
+Once it's on, the card says so, and OurHome's App info can't be opened on that phone without the parent PIN. To change OurHome's permissions there later, open App info and enter the PIN. Without a PIN, untick the adults under **Who supervises them** on the Members page first, or turn Keep Our Home running off.
 
 It's also the last step of [Set up this phone](#set-up-this-phone), while **Require Keep Our Home running** is on.
 
@@ -442,7 +460,7 @@ It's also the last step of [Set up this phone](#set-up-this-phone), while **Requ
 
 Once it's on, the card says Android blocks uninstalling OurHome until a parent unlocks it with the PIN, and Android then refuses to remove OurHome from the home screen, App info, or anywhere else.
 
-**To uninstall or make changes later**, on their phone open **Profile → Phone and sharing → Instant alerts → Prevent uninstall**, tap **Unlock or uninstall…**, and enter the parent PIN. That removes Device admin, pauses Keep Our Home running for 2 minutes, and opens Android's normal uninstall prompt. To change the PIN or the timer instead, tap **Change PIN or timer…** and enter the current PIN first.
+**To uninstall or make changes later**, on their phone open **Profile → Phone and sharing → Instant alerts → Prevent uninstall**, tap **Unlock or uninstall…**, and enter the parent PIN. That removes Device admin, pauses Keep Our Home running for 2 minutes, and opens Android's normal uninstall prompt, and the adults who look after them are [told](#parent-pin-alerts). To only open a protected page, like App info, you don't need this: open the page and enter the PIN on the screen that covers it. To change the PIN or the timer instead, tap **Change PIN or timer…** and enter the current PIN first.
 
 **Signing out needs the PIN too.** Signing out of OurHome turns Prevent uninstall off and forgets the PIN, so while it's on, **Sign out** on that phone asks for the parent PIN. If their sign-in ends some other way (for example their password is changed, or they sign out of other devices from the website), Prevent uninstall turns off without the PIN. You'd then get the alert that their phone has stopped checking in.
 
